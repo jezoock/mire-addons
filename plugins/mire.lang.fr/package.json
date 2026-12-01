@@ -1,0 +1,16 @@
+{
+  "name": "mire.lang.fr",
+  "private": true,
+  "description": "Pack de langue français de Mire (données seules)",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "languages/"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official && mire-plugin i18n check . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}
