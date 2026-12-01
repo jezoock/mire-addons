@@ -3,6 +3,8 @@
  * (`mire-plugin.json`) et son `package.json` d'espace de travail npm. Ce module vérifie les règles propres au dépôt
  * (le contrat du manifeste est vérifié par le SDK) et rassemble les fichiers qui partent dans le paquet.
  */
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { lstat, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -83,26 +85,66 @@ function checkPackageContent(files, manifest, official) {
   return needed.filter((f) => !names.has(f)).map((f) => issue('not-packaged', 'package.json#files', `${f} n'est pas dans « files » : il manquerait au paquet.`));
 }
 
+/** Outil `mire-plugin` du SDK (son `bin`), lancé par le Node courant : pas de lien `node_modules/.bin` nécessaire. */
+const SDK_PACKAGE = fileURLToPath(import.meta.resolve('@mire/plugin-sdk/package.json'));
+const SDK_CLI = path.join(path.dirname(SDK_PACKAGE), JSON.parse(readFileSync(SDK_PACKAGE, 'utf8')).bin['mire-plugin']);
+
+/** Lance `mire-plugin <args>` ; rend son code de sortie et ses lignes de sortie. */
+export function runMirePlugin(args) {
+  const r = spawnSync(process.execPath, [SDK_CLI, ...args], { encoding: 'utf8' });
+  const lines = (text) => (text ?? '').split('\n').filter(Boolean);
+  return { status: r.status, stdout: lines(r.stdout), stderr: lines(r.stderr) };
+}
+
+/**
+ * Pack de langue (contribution `languages`) : niveau `data`, puis l'outil du SDK tel qu'un auteur le lance,
+ * `mire-plugin validate` et `mire-plugin i18n check` (variables, forme des textes, couverture face au catalogue
+ * anglais de Mire, `sdk/reference/en.json`). Les deux doivent rendre 0 ; les clés inconnues de Mire sont des
+ * avertissements. Rend { issues, warnings }.
+ */
+export function checkLanguagePlugin(dir, manifest, { official }) {
+  const issues = [];
+  const warnings = [];
+  if (manifest.level !== 'data') issues.push(issue('language-not-data', 'level', 'Un pack de langue est un plugin de niveau « data ».'));
+  const flags = official ? ['--official'] : [];
+  for (const args of [['validate', dir, ...flags], ['i18n', 'check', dir, ...flags]]) {
+    const r = runMirePlugin(args);
+    const command = `mire-plugin ${args[0] === 'i18n' ? 'i18n check' : 'validate'}`;
+    warnings.push(...r.stderr.filter((l) => l.startsWith('avertissement : ')).map((l) => `${command} : ${l.slice('avertissement : '.length)}`));
+    if (r.status === 0) continue;
+    const errors = r.stderr.filter((l) => !l.startsWith('avertissement : '));
+    issues.push(issue('language-check', command, errors.length ? errors.join(' ; ') : `code de sortie ${r.status}.`));
+    break;
+  }
+  return { issues, warnings };
+}
+
 /**
  * Lit et vérifie un plugin du dépôt : SDK (manifeste, fichiers, textes), puis règles du dépôt et contenu du paquet.
- * Rend { ok, issues, manifest, pkg, files }.
+ * Rend { ok, issues, warnings, manifest, pkg, files }.
  */
 export async function loadPlugin(dir, { official }) {
   const result = await validatePluginDir(dir, { official });
-  if (!result.ok) return { ok: false, issues: result.issues };
+  if (!result.ok) return { ok: false, issues: result.issues, warnings: [] };
   const manifest = await readJson(path.join(dir, MANIFEST_FILE));
+  const warnings = [];
+  if (manifest.contributes.languages?.length) {
+    const lang = checkLanguagePlugin(dir, manifest, { official });
+    warnings.push(...lang.warnings);
+    if (lang.issues.length) return { ok: false, issues: lang.issues, warnings, manifest };
+  }
   const pkg = await readJson(path.join(dir, 'package.json')).catch((err) => ({ __error: err.message }));
-  if (pkg.__error) return { ok: false, issues: [issue('package-json', 'package.json', `package.json illisible (${pkg.__error}).`)], manifest };
+  if (pkg.__error) return { ok: false, issues: [issue('package-json', 'package.json', `package.json illisible (${pkg.__error}).`)], warnings, manifest };
   const issues = checkPackageJson(pkg, manifest, path.basename(dir));
-  if (issues.length) return { ok: false, issues, manifest, pkg };
+  if (issues.length) return { ok: false, issues, warnings, manifest, pkg };
   let files;
   try {
     files = await collectFiles(dir, pkg);
   } catch (err) {
-    return { ok: false, issues: [issue('package-files', 'package.json#files', err.message)], manifest, pkg };
+    return { ok: false, issues: [issue('package-files', 'package.json#files', err.message)], warnings, manifest, pkg };
   }
   issues.push(...checkPackageContent(files, manifest, official));
-  return { ok: issues.length === 0, issues, manifest, pkg, files };
+  return { ok: issues.length === 0, issues, warnings, manifest, pkg, files };
 }
 
 /** Nom du paquet d'une version : `<id>-<version>.tgz`. */

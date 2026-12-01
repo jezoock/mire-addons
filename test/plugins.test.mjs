@@ -74,6 +74,43 @@ describe('règles d’un plugin', () => {
   });
 });
 
+describe('packs de langue', () => {
+  const parent = tempDir();
+  // Pack de langue d'essai : quelques textes du catalogue anglais de Mire (sdk/reference/en.json).
+  const writeLanguagePack = (id, messages, edit = () => {}) =>
+    writePlugin(parent, {
+      id,
+      edit: (m, p) => {
+        m.contributes = { languages: [{ id: 'de', file: 'languages/de.json' }] };
+        p.files = ['mire-plugin.json', 'i18n/', 'languages/'];
+        edit(m, p);
+        mkdirSync(path.join(parent, id, 'languages'), { recursive: true });
+        writeFileSync(path.join(parent, id, 'languages', 'de.json'), JSON.stringify({ meta: { code: 'de', name: 'Deutsch', app: '1.0.0' }, messages }));
+      },
+    });
+
+  it('passe mire-plugin validate et i18n check ; les clés inconnues de Mire sont des avertissements', async () => {
+    const dir = writeLanguagePack('org.exemple.lang.de', { common: { ok: 'OK', cancel: 'Abbrechen' }, inconnu: { texte: 'x' } });
+    const r = await loadPlugin(dir, { official: true });
+    assert.deepEqual(r.issues, []);
+    assert.equal(r.ok, true);
+    assert.ok(r.warnings.some((w) => w.startsWith('mire-plugin i18n check') && w.includes('inconnu.texte')), JSON.stringify(r.warnings));
+  });
+
+  it('refuse un texte que Mire écarterait (variables différentes de l’anglais)', async () => {
+    const dir = writeLanguagePack('org.exemple.lang.vars', { common: { ok: 'OK' }, app: { sources: { addedBut: 'Quelle hinzugefügt, aber {grund}' } } });
+    const r = await loadPlugin(dir, { official: true });
+    assert.deepEqual(codes(r), ['language-check']);
+    assert.match(r.issues[0].message, /addedBut/);
+    assert.equal(r.issues[0].path, 'mire-plugin i18n check');
+  });
+
+  it('n’accepte qu’un plugin de niveau data', async () => {
+    const dir = writeLanguagePack('org.exemple.lang.code', { common: { ok: 'OK' } }, (m) => (m.level = 'code'));
+    assert.ok(codes(await loadPlugin(dir, { official: true })).includes('language-not-data'));
+  });
+});
+
 describe('étiquettes des versions', () => {
   it('s’écrivent <id>@<version> et se relisent', () => {
     assert.equal(releaseTag('org.a.b', '1.0.0-rc.1'), 'org.a.b@1.0.0-rc.1');

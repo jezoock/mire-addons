@@ -10,6 +10,9 @@
  * CI qui ne clone que ce dépôt puisse construire, tester et lire le contrat des plugins. Seuls `src/`, `schema/` et
  * `README.md` sont copiés ; `package.json` est réécrit pour pointer vers les sources TypeScript, que Node exécute
  * directement (suppression des types, Node 22.18 ou plus) : aucune construction, aucune dépendance.
+ *
+ * Comme l'archive du SDK (`prepack` de Mire), la copie contient aussi `reference/en.json`, le catalogue anglais de
+ * Mire au même commit : la référence de `mire-plugin i18n check` pour les packs de langue.
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -23,6 +26,9 @@ const SDK_DIR = path.join(ROOT, 'sdk');
 const DEFAULT_REPO = 'https://github.com/jezoock/mire';
 const SDK_PATH = 'packages/plugin-sdk';
 const COPIED = ['src', 'schema', 'README.md'];
+// Catalogue anglais de Mire, copié dans `reference/en.json` (comme `scripts/copy-reference.mjs` du SDK).
+const REFERENCE_SOURCE = 'packages/shared/src/i18n/locales/en.json';
+const REFERENCE = 'reference';
 
 const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 
@@ -41,6 +47,7 @@ export function vendoredPackage(upstream) {
       './validate': './src/validate-dir.ts',
       './mire-plugin.schema.json': './schema/mire-plugin.schema.json',
       './package.json': './package.json',
+      './theme': './src/theme-client.ts',
     },
     bin: { 'mire-plugin': 'src/cli.ts' },
     engines,
@@ -58,7 +65,7 @@ export function sdkFingerprints(dir = SDK_DIR) {
     if (statSync(abs).isDirectory()) for (const e of readdirSync(abs).sort()) walk(rel ? `${rel}/${e}` : e);
     else out[rel] = createHash('sha256').update(readFileSync(abs)).digest('hex');
   };
-  for (const entry of COPIED) walk(entry);
+  for (const entry of [...COPIED, REFERENCE]) if (existsSync(path.join(dir, entry))) walk(entry);
   return out;
 }
 
@@ -66,8 +73,11 @@ export function sdkFingerprints(dir = SDK_DIR) {
 export function copySdk(mireDir, commit, repo, dest = SDK_DIR) {
   const src = path.join(mireDir, SDK_PATH);
   if (!existsSync(path.join(src, 'package.json'))) throw new Error(`${SDK_PATH} introuvable dans ${mireDir}.`);
-  for (const entry of COPIED) rmSync(path.join(dest, entry), { recursive: true, force: true });
+  for (const entry of [...COPIED, REFERENCE]) rmSync(path.join(dest, entry), { recursive: true, force: true });
   for (const entry of COPIED) cpSync(path.join(src, entry), path.join(dest, entry), { recursive: true });
+  const reference = path.join(mireDir, REFERENCE_SOURCE);
+  if (!existsSync(reference)) throw new Error(`${REFERENCE_SOURCE} introuvable dans ${mireDir} (référence des packs de langue).`);
+  cpSync(reference, path.join(dest, REFERENCE, 'en.json'));
   const upstream = JSON.parse(readFileSync(path.join(src, 'package.json'), 'utf8'));
   // L'outil `mire-plugin` se lance directement (lien de node_modules/.bin) : il doit être exécutable.
   if (existsSync(path.join(dest, 'src', 'cli.ts'))) chmodSync(path.join(dest, 'src', 'cli.ts'), 0o755);
@@ -82,7 +92,7 @@ function fetchCommit(repo, commit) {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'mire-sdk-'));
   git(['init', '-q'], tmp);
   git(['fetch', '-q', '--depth', '1', repo, commit], tmp);
-  git(['checkout', '-q', 'FETCH_HEAD', '--', SDK_PATH], tmp);
+  git(['checkout', '-q', 'FETCH_HEAD', '--', SDK_PATH, REFERENCE_SOURCE], tmp);
   return tmp;
 }
 
@@ -93,7 +103,7 @@ function main(argv) {
   if (fromIndex >= 0) {
     const dir = path.resolve(argv[fromIndex + 1] ?? '');
     const commit = git(['rev-parse', 'HEAD'], dir);
-    if (git(['status', '--porcelain', '--', SDK_PATH], dir)) throw new Error(`${SDK_PATH} a des modifications non commitées dans ${dir}.`);
+    if (git(['status', '--porcelain', '--', SDK_PATH, REFERENCE_SOURCE], dir)) throw new Error(`${SDK_PATH} ou ${REFERENCE_SOURCE} a des modifications non commitées dans ${dir}.`);
     return copySdk(dir, commit, repo);
   }
   const commit = argv.find((a) => !a.startsWith('--') && a !== repo);
