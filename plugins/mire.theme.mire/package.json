@@ -1,0 +1,16 @@
+{
+  "name": "mire.theme.mire",
+  "private": true,
+  "description": "Thème Mire (données seules)",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "theme.json"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}
