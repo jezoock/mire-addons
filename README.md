@@ -73,7 +73,8 @@ l'utilisateur avec sa propre clé, dont Mire affiche l'empreinte, et ses plugins
 ## Le SDK : une copie versionnée
 
 `@mire/plugin-sdk` est privé dans Mire et n'est pas publié sur npm. `sdk/` en est une copie exacte (`src/`,
-`schema/`, `README.md`) prise à un commit précis de Mire (`sdk/source.json`), avec un `package.json` qui pointe vers
+`schema/`, `README.md`, et `reference/en.json`, le catalogue anglais de Mire qui sert de référence aux packs de
+langue, comme dans l'archive du SDK) prise à un commit précis de Mire (`sdk/source.json`), avec un `package.json` qui pointe vers
 les sources TypeScript, que Node exécute directement. Ainsi, un agent ou une CI qui ne clone que ce dépôt peut
 construire, tester et lire le contrat des plugins, sans accès à Mire, sans construction ni dépendance. Un test vérifie
 que la copie n'a pas été modifiée à la main.

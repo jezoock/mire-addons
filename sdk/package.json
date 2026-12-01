@@ -9,7 +9,8 @@
     ".": "./src/index.ts",
     "./validate": "./src/validate-dir.ts",
     "./mire-plugin.schema.json": "./schema/mire-plugin.schema.json",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./theme": "./src/theme-client.ts"
   },
   "bin": {
     "mire-plugin": "src/cli.ts"

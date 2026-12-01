@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Valide tous les plugins du dépôt (ou ceux donnés en argument) : manifeste, fichiers et textes par le validateur
- * du SDK (`mire-plugin validate`), puis les règles du dépôt (dossier, package.json, contenu du paquet).
+ * du SDK (`mire-plugin validate`), puis les règles du dépôt (dossier, package.json, contenu du paquet) ; un pack de
+ * langue passe en plus `mire-plugin i18n check`, dont les avertissements (clés inconnues) sont affichés.
  * Code de sortie : 0 si tout est valide, 1 sinon.
  */
 import path from 'node:path';
@@ -21,6 +22,7 @@ async function main(args) {
     const r = await loadPlugin(dir, { official });
     if (r.manifest && ids.has(r.manifest.id)) r.issues.push({ code: 'duplicate-id', path: 'id', message: `Identifiant déjà pris par ${ids.get(r.manifest.id)}.` });
     if (r.manifest) ids.set(r.manifest.id, name);
+    for (const w of r.warnings ?? []) console.warn(`  avertissement (${name}) : ${w}`);
     if (r.ok && r.issues.length === 0) {
       console.log(`✓ ${name} ${r.manifest.version}`);
       continue;

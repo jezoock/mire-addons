@@ -84,6 +84,18 @@ npm run pack                # dist/packages/<id>-<version>.tgz et SHA256SUMS
 npm run index:test          # chaîne complète, signée par une clé de test
 ```
 
+## Pack de langue
+
+Un pack de langue traduit l'interface de Mire : un plugin de niveau `data` avec une contribution `languages`, qui
+désigne un catalogue au format de ceux de Mire. Format, identifiant de la contribution et outils
+(`mire-plugin i18n init`, `mire-plugin i18n check`) : section « Pack de langue » de `sdk/README.md`.
+
+Dans ce dépôt, `npm run validate` lance pour chaque pack `mire-plugin validate <dossier> --official` puis
+`mire-plugin i18n check <dossier> --official`, contre le catalogue anglais de la version de Mire du SDK
+(`sdk/reference/en.json`). Les deux doivent réussir : un texte que Mire écarterait (variables ou forme différentes
+de l'anglais, texte refusé) bloque la PR ; une clé que Mire ne connaît pas est un simple avertissement. Exemple :
+`plugins/mire.lang.fr/`.
+
 ## 7. Publier
 
 Ouvrir une PR : la CI refait ces vérifications. À la fusion sur `main`, elle publie la version (Release

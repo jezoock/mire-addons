@@ -41,7 +41,9 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci
-      - name: Validation des manifestes (validateur du SDK)
+      # Packs de langue (contribution `languages`) : en plus, `mire-plugin validate --official` puis
+      # `mire-plugin i18n check --official` contre sdk/reference/en.json, code 0 exigé (scripts/lib/plugins.mjs).
+      - name: Validation des manifestes (validateur du SDK, packs de langue)
         run: npm run validate
       - run: npm run build
       - run: npm test

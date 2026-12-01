@@ -17,6 +17,12 @@ describe('copie de @mire/plugin-sdk', () => {
     assert.deepEqual(sdkFingerprints(), source.files, 'sdk/ diffère de sa copie : corriger le SDK dans Mire, puis npm run update-sdk');
   });
 
+  it('contient la référence des packs de langue (catalogue anglais de Mire)', () => {
+    const en = JSON.parse(readFileSync(path.join(ROOT, 'sdk', 'reference', 'en.json'), 'utf8'));
+    assert.equal(en.meta.code, 'en');
+    assert.ok(source.files['reference/en.json']);
+  });
+
   it('s’importe et valide sans construction ni dépendance', async () => {
     assert.ok(CONTRIBUTION_KINDS.includes('packs'));
     assert.equal(validateManifest({}).ok, false);
@@ -33,9 +39,12 @@ describe('copie de @mire/plugin-sdk', () => {
 });
 
 describe('mise à jour de la copie', () => {
-  it('copie src/, schema/ et le README, et réécrit package.json vers les sources', () => {
+  it('copie src/, schema/, le README et le catalogue anglais de Mire, et réécrit package.json vers les sources', () => {
     const mire = tempDir();
     const sdk = path.join(mire, 'packages', 'plugin-sdk');
+    const locales = path.join(mire, 'packages', 'shared', 'src', 'i18n', 'locales');
+    mkdirSync(locales, { recursive: true });
+    writeFileSync(path.join(locales, 'en.json'), '{"meta":{},"messages":{}}');
     mkdirSync(path.join(sdk, 'src'), { recursive: true });
     mkdirSync(path.join(sdk, 'schema'));
     mkdirSync(path.join(sdk, 'dist'));
@@ -48,9 +57,10 @@ describe('mise à jour de la copie', () => {
     writeFileSync(path.join(dest, 'ancien.txt'), '');
     const s = copySdk(mire, 'a'.repeat(40), 'https://github.com/jezoock/mire', dest);
     assert.equal(s.version, '9.9.9');
-    assert.deepEqual(Object.keys(s.files), ['src/index.ts', 'schema/s.json', 'README.md']);
+    assert.deepEqual(Object.keys(s.files), ['src/index.ts', 'schema/s.json', 'README.md', 'reference/en.json']);
     const pkg = JSON.parse(readFileSync(path.join(dest, 'package.json'), 'utf8'));
     assert.equal(pkg.exports['.'], './src/index.ts');
+    assert.equal(pkg.exports['./theme'], './src/theme-client.ts');
     assert.equal(pkg.scripts, undefined);
     assert.deepEqual(JSON.parse(readFileSync(path.join(dest, 'source.json'), 'utf8')).files, s.files);
   });
