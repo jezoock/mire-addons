@@ -1,12 +1,12 @@
 {
   "repository": "https://github.com/jezoock/mire",
   "path": "packages/plugin-sdk",
-  "commit": "87bab45136d100d38bcbbfe16a37615c6bc787d6",
+  "commit": "f50461dd23c8324a5d65e366028295cb199da67a",
   "version": "0.1.0",
   "files": {
     "src/cli.ts": "6d38996d56414746e3c700a9e6ab68f0df5071a791e0ef3be615effcdb232686",
     "src/context.ts": "49f0adaf34ee180dd8fcc569999a73c8250cfbca3acec80c846620268f04bc5f",
-    "src/contributions.ts": "aafafc3c316696659e000127e4aa79680c6201b9721d8a58978bff1e40def43b",
+    "src/contributions.ts": "dd4c0750904d369cf2e89af2fd76b04e55c6a8adb034e97521b3f4c68135bae8",
     "src/element.ts": "5da4836451c3d398699559b22c6783ce6d08c83e794cea92d9ab669d8cf5e2c8",
     "src/i18n-tools.ts": "5cb10fe3630eca19f005d12e687e8a13d7e62981a52906437610456fcfa2a66b",
     "src/index.ts": "f9c9fb9184e020763d7321ce7e8069d2421be5e8ab504fd1d89151c45c0b5044",
@@ -17,9 +17,9 @@
     "src/theme-api.ts": "f663a4ac7485b22c8b5fd487571bb4f77717c7ba5bceebf3526f153f0d024f74",
     "src/theme-client.ts": "0f6f2fa6dce6b08c8bc1e8785534491dc6f112144529df418db88f9b284aab76",
     "src/validate-dir.ts": "43fb1fc71d1e69ee113e1ed4e9629cef03390b2b2c1b08ad78c0dcda6dec447a",
-    "src/validate.ts": "aa12c27ae03b4aadfce4edca748dd9167b930a29eb6e0bae3359f71b84e24dd0",
+    "src/validate.ts": "2091b3defead885c02ec171d464c7a563d090808dd9bd1e056ae82dfa606f16d",
     "schema/mire-plugin.schema.json": "f5360e9be404a1c283bc0aca85591b9b04cb80cc9a3725f8c4cbb25b0423ad0e",
-    "README.md": "d810d5e8fc89ce7464c1b0cc89e9a7f8024d10ac733fe8128146db29dfaefcd6",
+    "README.md": "1813b12e529e4430703ecc5776310daa83fe67892a3f5096920301200fc31a60",
     "reference/en.json": "249cbec1034137abbe93bb7401edcf68da051a3daea9dc40c8b60f42621e8af7"
   }
 }
