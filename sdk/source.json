@@ -1,12 +1,12 @@
 {
   "repository": "https://github.com/jezoock/mire",
   "path": "packages/plugin-sdk",
-  "commit": "1d6d638b087c0eb2e5d44be7025d4a81ac36b9cb",
+  "commit": "19bc76187be1bfe9c65abbc0b3dba76c41d3c75d",
   "version": "0.1.0",
   "files": {
     "src/cli.ts": "6d38996d56414746e3c700a9e6ab68f0df5071a791e0ef3be615effcdb232686",
-    "src/context.ts": "49f0adaf34ee180dd8fcc569999a73c8250cfbca3acec80c846620268f04bc5f",
-    "src/contributions.ts": "dd4c0750904d369cf2e89af2fd76b04e55c6a8adb034e97521b3f4c68135bae8",
+    "src/context.ts": "a79def6acece04f9cff7120b26878ff35a929f34c5dd16aa4ff0750b1f8a5549",
+    "src/contributions.ts": "1f0e91c04b2a8119786e8bd969377d15d93b2095006fb8005d1fd6d2913ea202",
     "src/element.ts": "5da4836451c3d398699559b22c6783ce6d08c83e794cea92d9ab669d8cf5e2c8",
     "src/i18n-tools.ts": "5cb10fe3630eca19f005d12e687e8a13d7e62981a52906437610456fcfa2a66b",
     "src/index.ts": "f9c9fb9184e020763d7321ce7e8069d2421be5e8ab504fd1d89151c45c0b5044",
@@ -19,7 +19,7 @@
     "src/validate-dir.ts": "43fb1fc71d1e69ee113e1ed4e9629cef03390b2b2c1b08ad78c0dcda6dec447a",
     "src/validate.ts": "2091b3defead885c02ec171d464c7a563d090808dd9bd1e056ae82dfa606f16d",
     "schema/mire-plugin.schema.json": "f5360e9be404a1c283bc0aca85591b9b04cb80cc9a3725f8c4cbb25b0423ad0e",
-    "README.md": "1813b12e529e4430703ecc5776310daa83fe67892a3f5096920301200fc31a60",
-    "reference/en.json": "fd6739b1121b4c0bf4ff4deebd6f5577af8da6718aa8001d1a475e49b92d5995"
+    "README.md": "8a6d14ba671a47c58b013506dff6aa1d70252777758d984382c9b67eb2505612",
+    "reference/en.json": "66441d7844d783ebf8b317f6e23586a29605a5c47fd6e5805ed59f619da5cd11"
   }
 }
