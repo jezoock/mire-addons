@@ -1,12 +1,20 @@
 # Vérification de chaque PR et publication des plugins à chaque fusion sur main.
 #
-# - « verifier » (toutes les PR, main, lancement manuel) : validation des manifestes par le SDK, build, tests,
-#   empaquetage .tgz et sha256, puis toute la chaîne de publication dans un dossier local, signée par une clé de test
-#   générée pour l'occasion. Lecture seule, aucun secret.
-# - « publier » (main seulement, jamais sur une PR) : Releases GitHub des nouvelles versions, index signé par la clé du
-#   secret MIRE_ADDONS_SIGNING_KEY (qui doit correspondre à la clé publique versionnée dans keys/), puis relecture de
-#   l'index publié à son adresse publique, vérifiée avec cette clé versionnée.
+# - « verifier » (toutes les PR, main, lancement manuel) : installation sans script, construction, validation des
+#   manifestes par le SDK, tests, empaquetage .tgz et sha256, toute la chaîne de publication dans un dossier local
+#   (signée par une clé de test générée pour l'occasion, plugin construit d'essai compris), et comparaison aux versions
+#   déjà publiées. Lecture seule, aucun secret.
+# - « publier » (main seulement, jamais sur une PR) : construit et valide lui-même les plugins (jamais un artefact
+#   construit ailleurs), puis publie les nouvelles versions en Releases GitHub. Aucune clé : ce job exécute les outils
+#   de construction des plugins (code tiers).
+# - « signer » (après « publier ») : relit tous les paquets publiés, vérifie qu'aucune version de l'index précédent n'a
+#   changé, signe l'index avec la clé du secret MIRE_ADDONS_SIGNING_KEY (qui doit correspondre à la clé publique
+#   versionnée dans keys/), le publie, puis le relit à son adresse publique. Ne construit rien et n'exécute aucun code
+#   tiers (installation sans script, aucun script d'installation permis lancé) : la clé reste hors de portée des
+#   dépendances.
 #
+# Installation : `npm ci --ignore-scripts` partout (aussi réglé par .npmrc) ; seuls les scripts d'installation cités
+# avec "run": true dans install-scripts.json sont lancés (`npm run install-scripts`), jamais dans « signer ».
 # Les actions sont épinglées par SHA de commit (la version est en commentaire).
 name: CI et publication
 
@@ -40,12 +48,17 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ matrix.node }}
-      - run: npm ci
+      - name: Installation sans script (verrou package-lock.json)
+        run: npm ci --ignore-scripts
+      - name: Scripts d'installation permis (install-scripts.json)
+        run: npm run install-scripts
+      # Avant tout le reste : validation, tests et paquets portent sur la sortie construite (« files »).
+      - name: Construction des plugins
+        run: npm run build
       # Packs de langue (contribution `languages`) : en plus, `mire-plugin validate --official` puis
       # `mire-plugin i18n check --official` contre sdk/reference/en.json, code 0 exigé (scripts/lib/plugins.mjs).
-      - name: Validation des manifestes (validateur du SDK, packs de langue)
+      - name: Validation (manifestes, dépendances, verrou, modules du code)
         run: npm run validate
-      - run: npm run build
       - run: npm test
       - name: Empaquetage et sha256
         run: npm run pack
@@ -54,6 +67,16 @@ jobs:
           npm run index:test
           node scripts/verify-index.mjs dist/test-repo/releases/index/index.json --key dist/test-repo/test.pub.pem \
             $(node -p "require('./repository.json').official ? '--official' : ''")
+      - name: Chaîne de publication du plugin construit d'essai (dépendance npm, esbuild)
+        run: |
+          npm run index:test -- --out dist/test-repo-construit test/fixtures/org.exemple.construit
+          node scripts/verify-index.mjs dist/test-repo-construit/releases/index/index.json \
+            --key dist/test-repo-construit/test.pub.pem --official
+      # Une version publiée ne change jamais : un plugin construit dont la sortie change (verrou mis à jour…) sans
+      # changer de version est refusé ici, avant la fusion. Lecture publique de l'index, vérifié avec keys/.
+      - name: Comparaison aux versions déjà publiées
+        if: matrix.node == 24
+        run: npm run check:published
       - name: Paquets et index de test
         if: matrix.node == 24
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -66,12 +89,12 @@ jobs:
           retention-days: 14
 
   publier:
-    name: Publication (Releases et index signé)
+    name: Publication des paquets (Releases)
     needs: verifier
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     permissions:
-      # Créer les Releases et remplacer l'index : le seul job qui écrit.
+      # Créer les Releases des nouvelles versions. Pas de secret dans ce job.
       contents: write
     concurrency:
       group: publication
@@ -83,14 +106,41 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
-      - run: npm ci
+      - run: npm ci --ignore-scripts
+      - run: npm run install-scripts
+      - run: npm run build
       - run: npm run validate
-      - name: Publication
+      - name: Releases des nouvelles versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run publish:packages
+
+  signer:
+    name: Index signé
+    needs: publier
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      # Remplacer l'asset index.json de la Release « index ».
+      contents: write
+    concurrency:
+      group: signature
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      # Seulement pour relier @mire/plugin-sdk (sdk/) : aucun script d'installation, aucune construction ici.
+      - run: npm ci --ignore-scripts
+      - name: Signature et publication de l'index
         env:
           # La clé n'est donnée qu'à cette étape, et le script ne l'affiche jamais.
           MIRE_ADDONS_SIGNING_KEY: ${{ secrets.MIRE_ADDONS_SIGNING_KEY }}
           GH_TOKEN: ${{ github.token }}
-        run: npm run publish:release
+        run: npm run publish:index
       - name: Lecture publique de l'index et des paquets
         run: |
           node scripts/verify-index.mjs "https://github.com/${GITHUB_REPOSITORY}/releases/download/index/index.json" \

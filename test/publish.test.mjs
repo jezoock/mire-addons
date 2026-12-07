@@ -1,10 +1,10 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { readPackage, sha256, verifyIndex } from '../scripts/lib/index-file.mjs';
-import { publish } from '../scripts/lib/publish.mjs';
+import { publish, publishIndex } from '../scripts/lib/publish.mjs';
 import { FolderStore } from '../scripts/lib/store.mjs';
 import { createTgz, readTgz } from '../scripts/lib/tar.mjs';
 import { packAll } from '../scripts/pack.mjs';
@@ -93,6 +93,25 @@ describe('chaîne de publication', () => {
     const { privateKey } = generateKeyPairSync('ed25519');
     mkdirSync(path.join(ctx.store.dir, 'org.exemple.a@1.0.0'), { recursive: true });
     await assert.rejects(run(ctx, { dirs: [writePlugin(ctx.plugins, { id: 'org.exemple.a' })], privateKey }), /sans le paquet/);
+  });
+
+  it('l’étape qui signe vérifie l’index précédent avec la clé du dépôt', async () => {
+    const ctx = setup();
+    const a = generateKeyPairSync('ed25519');
+    await run(ctx, { dirs: [writePlugin(ctx.plugins, { id: 'org.exemple.a' })], privateKey: a.privateKey });
+    const b = generateKeyPairSync('ed25519');
+    await assert.rejects(publishIndex({ store: ctx.store, privateKey: b.privateKey, official: false, repositoryName: NAME }), /ne se vérifie pas avec la clé du dépôt/);
+  });
+
+  it('une version dont la Release a été supprimée sort de l’index, sans erreur', async () => {
+    const ctx = setup();
+    const { privateKey, publicKey } = generateKeyPairSync('ed25519');
+    await run(ctx, { dirs: [writePlugin(ctx.plugins, { id: 'org.exemple.a' }), writePlugin(ctx.plugins, { id: 'org.exemple.b' })], privateKey });
+    rmSync(path.join(ctx.store.dir, 'org.exemple.b@1.0.0'), { recursive: true });
+    const logs = [];
+    await publishIndex({ store: ctx.store, privateKey, official: false, repositoryName: NAME, log: (l) => logs.push(l) });
+    assert.deepEqual(verifyIndex(readIndex(ctx), publicKey).plugins.map((p) => p.id), ['org.exemple.a']);
+    assert.ok(logs.some((l) => l.includes('org.exemple.b@1.0.0 n\'est plus publié')));
   });
 
   it('n’empaquette pas un plugin invalide', async () => {
