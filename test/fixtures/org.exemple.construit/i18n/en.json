@@ -1,0 +1,10 @@
+{
+  "meta": { "code": "en", "name": "English", "app": "1.0.0" },
+  "messages": {
+    "plugin": {
+      "name": "Built test plugin",
+      "description": "Test plugin of the publishing chain: one npm dependency and a build step."
+    },
+    "tags": { "cpp": "C++" }
+  }
+}

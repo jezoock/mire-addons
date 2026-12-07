@@ -125,39 +125,77 @@ vérifications (avec `--packages`, aussi le téléchargement de chaque paquet).
 Un client refuse toute entrée qui ne respecte pas ces règles (`readTar` de `scripts/lib/tar.mjs` le fait) : il peut
 alors extraire dans `userData/plugins/<id>/<version>/` sans autre contrôle de chemin.
 
-Le contenu du paquet est la liste `files` du `package.json` du plugin (fichiers ou dossiers), plus le manifeste. La
-validation vérifie que le manifeste, les fichiers qu'il déclare et les catalogues obligatoires y sont.
+Le contenu du paquet est la liste `files` du `package.json` du plugin (fichiers ou dossiers), plus le manifeste ; jamais
+de `node_modules`. Pour un plugin construit (script `build`), c'est la **sortie** de la construction (`dist/`…) : le
+paquet est fait après `npm run build`. La validation vérifie que le manifeste, les fichiers qu'il déclare et les
+catalogues obligatoires y sont, et suit les imports du code depuis chaque `main` (niveau `code` : fichiers relatifs du
+paquet seulement ; `privileged` : en plus les modules de Node et `electron`).
+
+Reproductibilité : l'archive ne dépend que des fichiers (voir ci-dessus) ; une construction ne met ni date ni chemin
+absolu (`npm run build` fixe `SOURCE_DATE_EPOCH`). Deux constructions des mêmes sources, avec le même verrou, donnent
+donc le même `.tgz` (un test le vérifie sur le plugin construit d'essai).
 
 ## Chaîne de publication
 
-À chaque fusion sur `main` (workflow `.github/workflows/ci.yml`, job `publier`) :
+À chaque fusion sur `main` (workflow `.github/workflows/ci.yml`), trois jobs à la suite. Règle : **aucun job qui a
+un droit d'écriture ou un secret n'exécute de code tiers** (outils de construction, dépendances des plugins, scripts
+d'installation) ; ce code ne tourne que dans un job en lecture seule.
 
-1. validation de tous les plugins par le SDK (`npm run validate`) ;
-2. lecture de la clé privée dans le secret `MIRE_ADDONS_SIGNING_KEY` ; sans secret, échec avec un message clair, avant
-   tout accès à GitHub ; la clé publique tirée du secret doit être identique à `keys/mire-addons-signing.pub.pem`, sinon arrêt avec un
-   message clair (empreintes seulement, jamais la clé privée) ;
-3. empaquetage de chaque plugin ;
+Job `construire` (`contents: read`, aucun secret) :
+
+1. installation sans script (`npm ci --ignore-scripts`, puis les seuls scripts permis par `install-scripts.json`),
+   construction des plugins (`npm run build`), validation (`npm run validate`) ;
+2. empaquetage (`npm run pack`) ; les paquets et `SHA256SUMS` sont transmis en artefact de ce passage.
+
+Job `publier` (`contents: write`, aucun secret ; installation sans script, aucune construction) :
+
+3. relecture des paquets reçus (`readPacked` de `scripts/pack.mjs`) : `SHA256SUMS` cite exactement les `.tgz`
+   présents avec leur empreinte ; un paquet par plugin de `plugins/` (identifiant et version du manifeste source), et
+   rien d'autre ; archive lue avec les règles ci-dessus ; manifeste validé par le SDK et identique, octet pour octet,
+   au `mire-plugin.json` des sources ; textes présents ; imports du code permis ;
 4. pour chaque paquet : si la Release `<id>@<version>` existe, son contenu doit être identique (mêmes fichiers, mêmes
    octets), sinon la publication s'arrête (« augmentez la version ») ; sinon la Release est créée, puis le paquet est
-   relu et son empreinte comparée ;
-5. **relecture de tous les paquets publiés**, anciennes versions comprises : téléchargement, empreinte calculée sur
+   relu et son empreinte comparée.
+
+Job `signer` (`contents: write`, seul job qui a la clé ; installation sans script, aucune construction) :
+
+5. lecture de la clé privée dans le secret `MIRE_ADDONS_SIGNING_KEY` ; sans secret, échec avec un message clair, avant
+   tout accès à GitHub ; la clé publique tirée du secret doit être identique à `keys/mire-addons-signing.pub.pem`, sinon
+   arrêt avec un message clair (empreintes seulement, jamais la clé privée) ;
+6. **relecture de tous les paquets publiés**, anciennes versions comprises : téléchargement, empreinte calculée sur
    les octets téléchargés, archive lue avec les règles ci-dessus, manifeste validé par le SDK et cohérent avec
    l'étiquette ;
-6. construction de l'index d'après ce qui a été relu, contrôle de sa structure, signature, vérification de la
+7. lecture de l'index publié, vérifié avec la clé : chaque version qu'il cite et qui est encore publiée doit avoir la
+   même empreinte et la même taille (une version publiée ne change jamais, même si une Release a été modifiée entre
+   deux publications) ; une version absente a été retirée exprès et sort de l'index ;
+8. construction de l'index d'après ce qui a été relu, contrôle de sa structure, signature, vérification de la
    signature, publication dans la Release `index` ;
-7. relecture de l'index à son adresse publique et vérification complète (`verify-index.mjs --packages`).
+9. relecture de l'index à son adresse publique et vérification complète (`verify-index.mjs --packages`).
 
-L'index ne dépend que des Releases : il est reconstruit en entier à chaque publication, sans état caché. Une version
-ne se retire pas en la supprimant du dossier `plugins/` (elle reste dans les Releases, donc dans l'index) : on
-supprime sa Release, puis on relance la publication (Actions → CI et publication → Run workflow, sur `main`).
+Pourquoi cette séparation : un outil de construction compromis (dépendance d'un plugin) ne tourne que dans
+`construire`, sans droit d'écriture ni secret. Il ne peut ni pousser un commit (qui changerait `scripts/` et serait
+exécuté plus tard avec la clé), ni toucher aux Releases, ni atteindre la clé. Dans un job qui écrit, il pourrait
+s'exécuter dans les étapes suivantes (par `$GITHUB_ENV`, `NODE_OPTIONS`…) et utiliser leur jeton. **Risque restant** :
+une construction compromise peut altérer une **nouvelle** version (comme toute construction : c'est ce que relisent
+la PR, l'audit des dépendances et la sortie construite non minifiée) ; une version déjà publiée, elle, ne peut pas
+changer sans que l'étape 4 ou 7 le refuse. Si la clé a été changée exprès, l'index précédent ne se vérifie plus :
+supprimer l'asset `index.json` de la Release `index`, puis relancer la publication.
 
-Sur une PR, le job `verifier` fait les étapes 1, 3 et 5 à 6 dans un dossier local (`npm run index:test`), avec une
-paire de clés générée pour l'occasion, puis vérifie l'index obtenu. Aucun secret n'est utilisé. Le dossier
+Protection recommandée de la branche `main` (Settings → Rules) : PR obligatoire, vérification `verifier` exigée, et
+aucun contournement, en particulier pour GitHub Actions (`GITHUB_TOKEN`) : un jeton `contents: write` ne peut alors pas
+pousser directement sur `main`.
+
+Sur une PR, le job `verifier` fait les étapes 1, 2, 4 et 6 à 8 dans un dossier local (`npm run index:test`), avec une
+paire de clés générée pour l'occasion, puis vérifie l'index obtenu ; de même pour le plugin construit d'essai
+(`test/fixtures/org.exemple.construit`). Il compare aussi chaque plugin aux versions de l'index public
+(`npm run check:published`) : une sortie construite qui change sans changement de version est refusée avant la
+fusion. Aucun secret n'est utilisé. Le dossier
 `dist/test-repo/` produit (paquets, index signé, clé publique de test) sert aussi de dépôt de test sans réseau.
 
 ## Reprendre la chaîne pour un dépôt tiers
 
-1. Copier ce dépôt (ou le créer à partir de lui) ; garder `sdk/`, `scripts/`, `test/`, `.github/`, `package.json`.
+1. Copier ce dépôt (ou le créer à partir de lui) ; garder `sdk/`, `scripts/`, `test/`, `.github/`, `package.json`,
+   `.npmrc`, `install-scripts.json` (puis `npm install` pour refaire `package-lock.json`).
 2. Dans `repository.json` : le nom du dépôt, et `"official": false` (préfixe `mire.` refusé, textes français
    facultatifs).
 3. Remplacer les plugins de `plugins/` par les siens (identifiants hors `mire.`).

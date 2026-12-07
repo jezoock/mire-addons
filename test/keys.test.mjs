@@ -21,7 +21,7 @@ describe('clé de signature de la CI', () => {
 
   it('le script de publication échoue sans le secret, avant tout accès au réseau, sans afficher de clé', () => {
     const env = { ...process.env, MIRE_ADDONS_SIGNING_KEY: '', GITHUB_REPOSITORY: 'exemple/depot', GH_TOKEN: '' };
-    const r = spawnSync(process.execPath, ['scripts/publish.mjs'], { cwd: ROOT, env, encoding: 'utf8' });
+    const r = spawnSync(process.execPath, ['scripts/publish.mjs', 'index'], { cwd: ROOT, env, encoding: 'utf8' });
     assert.equal(r.status, 1);
     assert.match(r.stderr, /^::error::Le secret MIRE_ADDONS_SIGNING_KEY est absent/);
   });
@@ -72,7 +72,7 @@ describe('clé de signature de la CI', () => {
       GITHUB_REPOSITORY: 'exemple/depot',
       GH_TOKEN: '',
     };
-    const r = spawnSync(process.execPath, ['scripts/publish.mjs'], { cwd: ROOT, env, encoding: 'utf8' });
+    const r = spawnSync(process.execPath, ['scripts/publish.mjs', 'index'], { cwd: ROOT, env, encoding: 'utf8' });
     assert.equal(r.status, 1);
     assert.match(r.stderr, /^::error::La clé du secret MIRE_ADDONS_SIGNING_KEY .* n'est pas la clé publique versionnée/);
     assert.ok(!r.stdout.includes('PRIVATE KEY') && !r.stderr.includes('PRIVATE KEY'));

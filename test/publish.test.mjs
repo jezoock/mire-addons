@@ -1,13 +1,13 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { readPackage, sha256, verifyIndex } from '../scripts/lib/index-file.mjs';
-import { publish } from '../scripts/lib/publish.mjs';
+import { publish, publishIndex } from '../scripts/lib/publish.mjs';
 import { FolderStore } from '../scripts/lib/store.mjs';
 import { createTgz, readTgz } from '../scripts/lib/tar.mjs';
-import { packAll } from '../scripts/pack.mjs';
+import { packAll, readPacked } from '../scripts/pack.mjs';
 import { tempDir, writePlugin } from './helpers.mjs';
 
 const NAME = { en: 'Test repository' };
@@ -95,9 +95,68 @@ describe('chaîne de publication', () => {
     await assert.rejects(run(ctx, { dirs: [writePlugin(ctx.plugins, { id: 'org.exemple.a' })], privateKey }), /sans le paquet/);
   });
 
+  it('l’étape qui signe vérifie l’index précédent avec la clé du dépôt', async () => {
+    const ctx = setup();
+    const a = generateKeyPairSync('ed25519');
+    await run(ctx, { dirs: [writePlugin(ctx.plugins, { id: 'org.exemple.a' })], privateKey: a.privateKey });
+    const b = generateKeyPairSync('ed25519');
+    await assert.rejects(publishIndex({ store: ctx.store, privateKey: b.privateKey, official: false, repositoryName: NAME }), /ne se vérifie pas avec la clé du dépôt/);
+  });
+
+  it('une version dont la Release a été supprimée sort de l’index, sans erreur', async () => {
+    const ctx = setup();
+    const { privateKey, publicKey } = generateKeyPairSync('ed25519');
+    await run(ctx, { dirs: [writePlugin(ctx.plugins, { id: 'org.exemple.a' }), writePlugin(ctx.plugins, { id: 'org.exemple.b' })], privateKey });
+    rmSync(path.join(ctx.store.dir, 'org.exemple.b@1.0.0'), { recursive: true });
+    const logs = [];
+    await publishIndex({ store: ctx.store, privateKey, official: false, repositoryName: NAME, log: (l) => logs.push(l) });
+    assert.deepEqual(verifyIndex(readIndex(ctx), publicKey).plugins.map((p) => p.id), ['org.exemple.a']);
+    assert.ok(logs.some((l) => l.includes('org.exemple.b@1.0.0 n\'est plus publié')));
+  });
+
   it('n’empaquette pas un plugin invalide', async () => {
     const ctx = setup();
     const dir = writePlugin(ctx.plugins, { id: 'mire.exemple.a' });
     await assert.rejects(packAll([dir], ctx.out, { official: false }), /invalide/);
+  });
+});
+
+describe('paquets reçus du job construire', () => {
+  const setupPacked = async () => {
+    const ctx = setup();
+    const dirs = [writePlugin(ctx.plugins, { id: 'org.exemple.a' }), writePlugin(ctx.plugins, { id: 'org.exemple.b', version: '0.2.0' })];
+    const built = await packAll(dirs, ctx.out, { official: false });
+    return { ctx, dirs, built };
+  };
+
+  it('relit exactement ce que packAll a écrit, prêt à publier', async () => {
+    const { ctx, dirs, built } = await setupPacked();
+    const read = await readPacked(ctx.out, dirs, { official: false });
+    assert.deepEqual(read.map((b) => [b.file, b.sha256]), built.map((b) => [b.file, b.sha256]));
+    const { privateKey } = generateKeyPairSync('ed25519');
+    await publish({ store: ctx.store, built: read, privateKey, official: false, repositoryName: NAME });
+  });
+
+  it('refuse un paquet altéré, en trop, manquant, ou dont le manifeste n’est pas celui des sources', async () => {
+    const { ctx, dirs, built } = await setupPacked();
+    const a = path.join(ctx.out, built[0].file);
+    const original = readFileSync(a);
+    writeFileSync(a, Buffer.concat([original, Buffer.from([0])]));
+    await assert.rejects(readPacked(ctx.out, dirs, { official: false }), /empreinte différente de SHA256SUMS/);
+    writeFileSync(a, original);
+
+    writeFileSync(path.join(ctx.out, 'intrus.tgz'), original);
+    await assert.rejects(readPacked(ctx.out, dirs, { official: false }), /différents de SHA256SUMS/);
+    rmSync(path.join(ctx.out, 'intrus.tgz'));
+
+    await assert.rejects(readPacked(ctx.out, [dirs[0]], { official: false }), /sans plugin correspondant : org\.exemple\.b-0\.2\.0\.tgz/);
+    await assert.rejects(readPacked(ctx.out, [...dirs, writePlugin(ctx.plugins, { id: 'org.exemple.c' })], { official: false }), /org\.exemple\.c-1\.0\.0\.tgz manque/);
+
+    // Même identifiant et version, manifeste réécrit (permission ajoutée, par exemple) : refusé.
+    const files = built[0].files.map((f) => (f.path === 'mire-plugin.json' ? { ...f, data: Buffer.from(JSON.stringify({ ...JSON.parse(f.data), $schema: 'x' })) } : f));
+    const tgz = createTgz(files);
+    writeFileSync(a, tgz);
+    writeFileSync(path.join(ctx.out, 'SHA256SUMS'), `${sha256(tgz)}  ${built[0].file}\n${built[1].sha256}  ${built[1].file}\n`);
+    await assert.rejects(readPacked(ctx.out, dirs, { official: false }), /différent de celui des sources/);
   });
 });

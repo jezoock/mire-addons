@@ -1,22 +1,29 @@
 #!/usr/bin/env node
 /**
- * Publication réelle (CI, branche main) : empaquette les plugins, publie les nouvelles versions en Releases GitHub,
- * relit tous les paquets publiés, puis signe et publie l'index.
+ * Publication réelle (CI, branche main), en deux étapes lancées par deux jobs qui n'exécutent aucun code tiers (ni
+ * construction, ni script d'installation : le job `construire`, en lecture seule, s'en charge et leur passe les
+ * paquets en artefact) :
+ *
+ * - `node scripts/publish.mjs packages <dossier>` (`npm run publish:packages -- <dossier>`, job `publier`) : relit
+ *   les paquets reçus du job `construire` (`readPacked` : empreintes, manifestes, contenu) et publie les nouvelles
+ *   versions en Releases GitHub. Pas de clé ;
+ * - `node scripts/publish.mjs index` (`npm run publish:index`, job `signer`) : relit tous les paquets publiés, vérifie
+ *   qu'aucune version de l'index précédent n'a changé, puis signe et publie l'index. Seul job qui a la clé.
  *
  * Variables d'environnement :
- * - MIRE_ADDONS_SIGNING_KEY : clé privée ed25519 (PKCS#8 PEM), secret du dépôt. Jamais affichée.
+ * - MIRE_ADDONS_SIGNING_KEY (étape index seulement) : clé privée ed25519 (PKCS#8 PEM), secret du dépôt. Jamais affichée.
  * - GITHUB_REPOSITORY (`propriétaire/dépôt`), GITHUB_SHA (commit publié), GH_TOKEN (pour `gh`) : fournis par la CI.
  *
  * Avant de signer, la clé du secret doit correspondre à `keys/mire-addons-signing.pub.pem`. Écrit aussi `dist/index.json`.
  */
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createPublicKey } from 'node:crypto';
 import { keyId, loadPrivateKey, loadPublicKey } from './lib/index-file.mjs';
 import { isMain, listPluginDirs, readRepositoryConfig, ROOT } from './lib/plugins.mjs';
-import { publish } from './lib/publish.mjs';
+import { publishIndex, publishPackages } from './lib/publish.mjs';
 import { GitHubStore } from './lib/store.mjs';
-import { packAll, PACKAGES_DIR } from './pack.mjs';
+import { readPacked } from './pack.mjs';
 
 const KEY_VAR = 'MIRE_ADDONS_SIGNING_KEY';
 /** Clé publique officielle versionnée ; la CI relit l'index publié avec elle. */
@@ -58,22 +65,36 @@ export async function checkCommittedKey(privateKey, file = COMMITTED_KEY) {
   return fromSecret;
 }
 
-async function main() {
-  const privateKey = signingKeyFromEnv();
-  await checkCommittedKey(privateKey);
+function storeFromEnv() {
   const repo = process.env.GITHUB_REPOSITORY;
   if (!repo) throw new Error('GITHUB_REPOSITORY est absent (propriétaire/dépôt).');
+  return new GitHubStore({ repo, target: process.env.GITHUB_SHA });
+}
+
+const USAGE = 'Usage : node scripts/publish.mjs packages <dossier des paquets construits> | index';
+
+async function main([step, from]) {
   const { official, name } = await readRepositoryConfig();
-  const built = await packAll(await listPluginDirs(), PACKAGES_DIR, { official });
-  const store = new GitHubStore({ repo, target: process.env.GITHUB_SHA });
-  const signed = await publish({ store, built, privateKey, official, repositoryName: name, log: console.log });
+  if (step === 'packages') {
+    if (!from) throw new Error(USAGE);
+    const built = await readPacked(path.resolve(from), await listPluginDirs(), { official });
+    const store = storeFromEnv();
+    await publishPackages({ store, built, log: console.log });
+    return;
+  }
+  if (step !== 'index') throw new Error(USAGE);
+  const privateKey = signingKeyFromEnv();
+  await checkCommittedKey(privateKey);
+  const store = storeFromEnv();
+  const signed = await publishIndex({ store, privateKey, official, repositoryName: name, log: console.log });
+  await mkdir(path.join(ROOT, 'dist'), { recursive: true });
   await writeFile(path.join(ROOT, 'dist', 'index.json'), `${JSON.stringify(signed, null, 2)}\n`);
   console.log(`Index : ${store.urls.index}`);
 }
 
 if (isMain(import.meta.url)) {
   try {
-    await main();
+    await main(process.argv.slice(2));
   } catch (err) {
     // Annotation GitHub Actions : le message apparaît en tête du résumé du job.
     console.error(`::error::${err.message.replace(/\n/g, '%0A')}`);

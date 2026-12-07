@@ -10,10 +10,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { declaredFiles, MANIFEST_FILE } from '@mire/plugin-sdk';
 import { validatePluginDir } from '@mire/plugin-sdk/validate';
+import { checkPackagedFiles, checkPluginDependencies } from './dependencies.mjs';
+import { checkModules } from './modules.mjs';
 import { isArchivePath } from './tar.mjs';
 
 export const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 export const PLUGINS_DIR = path.join(ROOT, 'plugins');
+/** Plugins d'essai de la chaîne (jamais publiés) : espaces de travail aussi, pour que leurs dépendances soient verrouillées. */
+export const FIXTURES_DIR = path.join(ROOT, 'test', 'fixtures');
 
 const readJson = async (file) => JSON.parse(await readFile(file, 'utf8'));
 const issue = (code, where, message) => ({ code, path: where, message });
@@ -119,13 +123,22 @@ export function checkLanguagePlugin(dir, manifest, { official }) {
   return { issues, warnings };
 }
 
+/** Un plugin construit dont la sortie manque : on le dit, plutôt qu'un simple « fichier absent ». */
+function withBuildHint(issues, pkg) {
+  if (typeof pkg?.scripts?.build !== 'string') return issues;
+  const hint = ' Ce plugin a une construction : lancez npm run build.';
+  return issues.map((i) => (i.code === 'missing-file' || (i.code === 'package-files' && /introuvable/.test(i.message)) ? { ...i, message: i.message + hint } : i));
+}
+
 /**
- * Lit et vérifie un plugin du dépôt : SDK (manifeste, fichiers, textes), puis règles du dépôt et contenu du paquet.
- * Rend { ok, issues, warnings, manifest, pkg, files }.
+ * Lit et vérifie un plugin du dépôt : SDK (manifeste, fichiers, textes), puis règles du dépôt (package.json,
+ * dépendances), contenu du paquet et modules du code. Pour un plugin qui a une construction, tout porte sur sa sortie
+ * (ce que liste `files`) : la construire d'abord. Rend { ok, issues, warnings, manifest, pkg, files }.
  */
 export async function loadPlugin(dir, { official }) {
+  const pkg = await readJson(path.join(dir, 'package.json')).catch((err) => ({ __error: err.message }));
   const result = await validatePluginDir(dir, { official });
-  if (!result.ok) return { ok: false, issues: result.issues, warnings: [] };
+  if (!result.ok) return { ok: false, issues: withBuildHint(result.issues, pkg), warnings: [] };
   const manifest = await readJson(path.join(dir, MANIFEST_FILE));
   const warnings = [];
   if (manifest.contributes.languages?.length) {
@@ -133,19 +146,26 @@ export async function loadPlugin(dir, { official }) {
     warnings.push(...lang.warnings);
     if (lang.issues.length) return { ok: false, issues: lang.issues, warnings, manifest };
   }
-  const pkg = await readJson(path.join(dir, 'package.json')).catch((err) => ({ __error: err.message }));
   if (pkg.__error) return { ok: false, issues: [issue('package-json', 'package.json', `package.json illisible (${pkg.__error}).`)], warnings, manifest };
-  const issues = checkPackageJson(pkg, manifest, path.basename(dir));
+  const issues = [...checkPackageJson(pkg, manifest, path.basename(dir)), ...checkPluginDependencies(pkg, manifest.level)];
   if (issues.length) return { ok: false, issues, warnings, manifest, pkg };
   let files;
   try {
     files = await collectFiles(dir, pkg);
   } catch (err) {
-    return { ok: false, issues: [issue('package-files', 'package.json#files', err.message)], warnings, manifest, pkg };
+    return { ok: false, issues: withBuildHint([issue('package-files', 'package.json#files', err.message)], pkg), warnings, manifest, pkg };
   }
-  issues.push(...checkPackageContent(files, manifest, official));
+  issues.push(...checkPackageContent(files, manifest, official), ...checkPackagedFiles(files));
+  if (issues.length === 0) {
+    const modules = checkModules(files, manifest);
+    issues.push(...modules.issues);
+    warnings.push(...modules.warnings);
+  }
   return { ok: issues.length === 0, issues, warnings, manifest, pkg, files };
 }
+
+/** Plugins d'essai (`test/fixtures/*`), triés. */
+export const listFixtureDirs = () => listPluginDirs(FIXTURES_DIR);
 
 /** Nom du paquet d'une version : `<id>-<version>.tgz`. */
 export const packageFileName = (id, version) => `${id}-${version}.tgz`;
