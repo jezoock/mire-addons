@@ -73,16 +73,59 @@ L'anglais et le français sont obligatoires dans ce dépôt. Les tags, infos et 
 
 - `name` : l'identifiant ; `private: true` (un plugin ne va pas sur npm) ; pas de `version`.
 - `files` : tout ce qui part dans le paquet. Le manifeste, les fichiers déclarés et les catalogues doivent y être.
+- Pas d'autre dépendance que le SDK, sauf pour un plugin construit (voir « Plugin construit » plus bas).
 
 ## 6. Valider, tester, empaqueter
 
 ```sh
 npm install                 # relie le nouvel espace de travail
+npm run build               # seulement utile aux plugins construits (voir plus bas), mais toujours avant la suite
 npm run validate            # tous les plugins
 npm test
 npm run pack                # dist/packages/<id>-<version>.tgz et SHA256SUMS
 npm run index:test          # chaîne complète, signée par une clé de test
 ```
+
+## Plugin construit, avec des dépendances npm
+
+Un plugin de code peut s'appuyer sur un paquet npm quand cela évite de réécrire un code important et éprouvé (moteur
+de filtres d'un bloqueur de publicités, client BitTorrent…). Jamais un plugin `data`. Le modèle complet est
+`test/fixtures/org.exemple.construit/` : un tag automatique qui utilise `escape-string-regexp`, construit par esbuild.
+
+Le paquet ne contient jamais `node_modules` : la construction **intègre** les dépendances au code livré (bundle), et
+`files` liste la sortie, pas les sources.
+
+```json
+{
+  "name": "mire.exemple.construit",
+  "private": true,
+  "files": ["mire-plugin.json", "i18n/", "dist/"],
+  "scripts": { "build": "node build.mjs", "validate": "mire-plugin validate . --official" },
+  "dependencies": { "escape-string-regexp": "5.0.0" },
+  "devDependencies": { "@mire/plugin-sdk": "0.1.0", "esbuild": "0.28.2" }
+}
+```
+
+- `dependencies` : ce que la construction intègre (le code livré) ; `devDependencies` : les outils, jamais livrés.
+  Versions exactes. `npm install <paquet> --workspace plugins/<id>` les ajoute (exactes, grâce à `.npmrc`) et met à
+  jour le verrou commun, `package-lock.json`, à joindre à la PR.
+- `main` du manifeste : la sortie (`"main": "dist/tagger.mjs"`), un module ESM.
+- `build.mjs` : esbuild avec `bundle: true`, `format: 'esm'`, et `platform: 'neutral'` pour un plugin `code` (aucun
+  module de Node : la construction échoue si une dépendance en demande un) ou `platform: 'node'` pour un plugin
+  `privileged` (modules de Node et `electron` laissés en `import`, via `external: ['electron']`). Pas de
+  minification : la sortie reste lisible pour l'audit. Le modèle écrit aussi `dist/THIRD-PARTY-LICENSES.txt`, les
+  licences des paquets intégrés.
+- Ses tests portent sur la sortie (`import('../dist/…')`) : `npm run build` avant `npm test`.
+
+Ce que vérifie `npm run validate`, en plus : versions exactes, script `build` présent, pas de `node_modules` dans le
+paquet, imports du code (niveau `code` : fichiers relatifs du paquet seulement, pas de `require` ; `privileged` : en
+plus `node:…` et `electron`), et le verrou (paquets du registre npm avec empreinte, scripts d'installation décidés
+dans `install-scripts.json`). Aucun script d'installation ne tourne (`ignore-scripts`) : si un paquet en a un, le
+citer dans `install-scripts.json` avec `"run": false` et la raison, ou `"run": true` s'il est indispensable (module
+natif), à justifier dans la PR.
+
+Une version publiée ne change jamais, même construite : mettre à jour une dépendance (ou esbuild) change la sortie,
+donc demande une nouvelle version. La CI le vérifie dès la PR (`npm run check:published`).
 
 ## Pack de langue
 

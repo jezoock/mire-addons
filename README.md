@@ -17,21 +17,24 @@ Consignes pour les agents : [`AGENTS.md`](AGENTS.md).
 | `plugins/<id>/` | Un plugin par dossier (espace de travail npm) : `mire-plugin.json`, `package.json`, `i18n/`, ses fichiers. |
 | `sdk/` | Copie de `@mire/plugin-sdk` : types, schéma et validateur du manifeste (voir ci-dessous). |
 | `scripts/` | Validation, empaquetage, index signé, publication, vérification, clés. |
-| `test/` | Tests (`node:test`). |
+| `test/` | Tests (`node:test`) ; `test/fixtures/` : plugins d'essai de la chaîne (dont un plugin construit), jamais publiés. |
 | `keys/` | Clés **publiques** de signature de l'index. |
 | `repository.json` | Nom du dépôt ; `official: true` pour le dépôt officiel. |
 
 ## Commandes
 
-Node 22.18 ou plus. Aucune dépendance externe : `npm install` ne fait que relier les espaces de travail.
+Node 22.18 ou plus. La chaîne n'a aucune dépendance externe ; seuls les plugins construits en ont, verrouillées
+dans `package-lock.json` et installées sans script d'installation (règles : [`AGENTS.md`](AGENTS.md), « Dépendances
+npm d'un plugin »).
 
 ```sh
-npm install
-npm run validate      # manifestes (validateur du SDK) et règles du dépôt
-npm run build         # plugins qui ont une construction (aucun pour l'instant)
+npm ci                # espaces de travail, dépendances des plugins construits (aucun script d'installation)
+npm run build         # plugins qui ont une construction : avant tout le reste
+npm run validate      # manifestes (validateur du SDK), règles du dépôt, verrou, modules du code
 npm test
 npm run pack          # dist/packages/<id>-<version>.tgz et SHA256SUMS
 npm run index:test    # chaîne complète dans dist/test-repo/, signée par une clé de test jetable
+npm run check:published  # une version déjà publiée n'a pas changé (lecture de l'index public)
 node scripts/verify-index.mjs <index.json ou adresse> --key <clé publique> [--packages] [--official]
 ```
 
@@ -39,9 +42,11 @@ node scripts/verify-index.mjs <index.json ou adresse> --key <clé publique> [--p
 
 1. Créer ou modifier le plugin dans `plugins/<id>/` (voir [`docs/ecrire-un-plugin.md`](docs/ecrire-un-plugin.md)).
    Un changement publié augmente toujours la `version` du manifeste.
-2. Ouvrir une PR. La CI valide, construit, teste, empaquette et essaie toute la chaîne avec une clé de test.
-3. Fusionner sur `main`. La CI publie chaque nouvelle version en Release GitHub (`<id>@<version>`, paquet
-   `<id>-<version>.tgz`), relit tous les paquets publiés, signe l'index et le publie dans la Release `index`.
+2. Ouvrir une PR. La CI construit, valide, teste, empaquette, essaie toute la chaîne avec une clé de test et compare
+   chaque plugin aux versions déjà publiées.
+3. Fusionner sur `main`. La CI (job `publier`, sans clé) construit et publie chaque nouvelle version en Release GitHub
+   (`<id>@<version>`, paquet `<id>-<version>.tgz`) ; puis le job `signer`, qui a la clé mais ne construit rien, relit
+   tous les paquets publiés, signe l'index et le publie dans la Release `index`.
 
 Une version publiée ne change plus : la CI refuse de republier une version dont le contenu diffère. La publication
 ne tourne que sur `main` (ou par Actions → CI et publication → Run workflow, sur `main`), jamais sur une PR.
@@ -54,7 +59,7 @@ ne tourne que sur `main` (ou par Actions → CI et publication → Run workflow,
 - Textes en anglais et en français (`i18n/en.json`, `i18n/fr.json`), au format des catalogues de Mire.
 - Le niveau le plus bas possible, les permissions les plus étroites.
 - Documentation et commentaires en français ; 2 espaces, guillemets simples, points-virgules.
-- Toute dépendance (même de développement) se justifie dans la PR.
+- Toute dépendance (même de développement) se justifie dans la PR ; versions exactes, verrouillées.
 
 ## Niveaux de confiance
 
