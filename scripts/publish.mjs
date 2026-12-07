@@ -1,20 +1,26 @@
 #!/usr/bin/env node
 /**
- * Publication réelle (CI, branche main) : empaquette les plugins, publie les nouvelles versions en Releases GitHub,
- * relit tous les paquets publiés, puis signe et publie l'index.
+ * Publication réelle (CI, branche main), en deux étapes lancées par deux jobs distincts :
+ *
+ * - `node scripts/publish.mjs packages` (`npm run publish:packages`, job `publier`) : empaquette les plugins, déjà
+ *   construits et validés, et publie les nouvelles versions en Releases GitHub. Aucune clé : ce job exécute la
+ *   construction, donc des outils tiers (esbuild…) ;
+ * - `node scripts/publish.mjs index` (`npm run publish:index`, job `signer`) : relit tous les paquets publiés, vérifie
+ *   qu'aucune version de l'index précédent n'a changé, puis signe et publie l'index. Ce job ne construit rien et
+ *   n'exécute que le code de ce dépôt : la clé n'est jamais à portée d'un outil tiers.
  *
  * Variables d'environnement :
- * - MIRE_ADDONS_SIGNING_KEY : clé privée ed25519 (PKCS#8 PEM), secret du dépôt. Jamais affichée.
+ * - MIRE_ADDONS_SIGNING_KEY (étape index seulement) : clé privée ed25519 (PKCS#8 PEM), secret du dépôt. Jamais affichée.
  * - GITHUB_REPOSITORY (`propriétaire/dépôt`), GITHUB_SHA (commit publié), GH_TOKEN (pour `gh`) : fournis par la CI.
  *
  * Avant de signer, la clé du secret doit correspondre à `keys/mire-addons-signing.pub.pem`. Écrit aussi `dist/index.json`.
  */
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createPublicKey } from 'node:crypto';
 import { keyId, loadPrivateKey, loadPublicKey } from './lib/index-file.mjs';
 import { isMain, listPluginDirs, readRepositoryConfig, ROOT } from './lib/plugins.mjs';
-import { publish } from './lib/publish.mjs';
+import { publishIndex, publishPackages } from './lib/publish.mjs';
 import { GitHubStore } from './lib/store.mjs';
 import { packAll, PACKAGES_DIR } from './pack.mjs';
 
@@ -58,22 +64,33 @@ export async function checkCommittedKey(privateKey, file = COMMITTED_KEY) {
   return fromSecret;
 }
 
-async function main() {
-  const privateKey = signingKeyFromEnv();
-  await checkCommittedKey(privateKey);
+function storeFromEnv() {
   const repo = process.env.GITHUB_REPOSITORY;
   if (!repo) throw new Error('GITHUB_REPOSITORY est absent (propriétaire/dépôt).');
+  return new GitHubStore({ repo, target: process.env.GITHUB_SHA });
+}
+
+async function main(step) {
   const { official, name } = await readRepositoryConfig();
-  const built = await packAll(await listPluginDirs(), PACKAGES_DIR, { official });
-  const store = new GitHubStore({ repo, target: process.env.GITHUB_SHA });
-  const signed = await publish({ store, built, privateKey, official, repositoryName: name, log: console.log });
+  if (step === 'packages') {
+    const store = storeFromEnv();
+    const built = await packAll(await listPluginDirs(), PACKAGES_DIR, { official });
+    await publishPackages({ store, built, log: console.log });
+    return;
+  }
+  if (step !== 'index') throw new Error('Usage : node scripts/publish.mjs packages|index');
+  const privateKey = signingKeyFromEnv();
+  await checkCommittedKey(privateKey);
+  const store = storeFromEnv();
+  const signed = await publishIndex({ store, privateKey, official, repositoryName: name, log: console.log });
+  await mkdir(path.join(ROOT, 'dist'), { recursive: true });
   await writeFile(path.join(ROOT, 'dist', 'index.json'), `${JSON.stringify(signed, null, 2)}\n`);
   console.log(`Index : ${store.urls.index}`);
 }
 
 if (isMain(import.meta.url)) {
   try {
-    await main();
+    await main(process.argv[2]);
   } catch (err) {
     // Annotation GitHub Actions : le message apparaît en tête du résumé du job.
     console.error(`::error::${err.message.replace(/\n/g, '%0A')}`);

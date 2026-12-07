@@ -1,0 +1,10 @@
+{
+  "meta": { "code": "fr", "name": "Français", "app": "1.0.0" },
+  "messages": {
+    "plugin": {
+      "name": "Plugin construit d'essai",
+      "description": "Plugin d'essai de la chaîne de publication : une dépendance npm et une construction."
+    },
+    "tags": { "cpp": "C++" }
+  }
+}

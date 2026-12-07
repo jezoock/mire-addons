@@ -1,0 +1,6 @@
+{
+  "esbuild": {
+    "run": false,
+    "reason": "Son postinstall ne fait que vérifier le binaire et l'installer à la place du lanceur JavaScript (gain de démarrage). Le binaire vient du paquet @esbuild/<plateforme>, dépendance optionnelle verrouillée avec son empreinte, qu'esbuild trouve sans ce script."
+  }
+}

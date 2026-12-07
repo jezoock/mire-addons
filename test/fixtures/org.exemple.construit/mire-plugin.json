@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../sdk/schema/mire-plugin.schema.json",
+  "id": "org.exemple.construit",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "taggers": [
+      {
+        "id": "construit",
+        "main": "dist/tagger.mjs",
+        "tags": ["cpp"]
+      }
+    ]
+  },
+  "i18n": "i18n/"
+}
