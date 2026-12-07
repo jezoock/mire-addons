@@ -44,9 +44,10 @@ node scripts/verify-index.mjs <index.json ou adresse> --key <clé publique> [--p
    Un changement publié augmente toujours la `version` du manifeste.
 2. Ouvrir une PR. La CI construit, valide, teste, empaquette, essaie toute la chaîne avec une clé de test et compare
    chaque plugin aux versions déjà publiées.
-3. Fusionner sur `main`. La CI (job `publier`, sans clé) construit et publie chaque nouvelle version en Release GitHub
-   (`<id>@<version>`, paquet `<id>-<version>.tgz`) ; puis le job `signer`, qui a la clé mais ne construit rien, relit
-   tous les paquets publiés, signe l'index et le publie dans la Release `index`.
+3. Fusionner sur `main`. La CI construit et empaquette en lecture seule (job `construire`), publie chaque nouvelle
+   version en Release GitHub (`<id>@<version>`, paquet `<id>-<version>.tgz`) sans rien construire (job `publier`),
+   puis le job `signer`, seul à avoir la clé, relit tous les paquets publiés, signe l'index et le publie dans la
+   Release `index`. Aucun job qui écrit n'exécute de code tiers.
 
 Une version publiée ne change plus : la CI refuse de republier une version dont le contenu diffère. La publication
 ne tourne que sur `main` (ou par Actions → CI et publication → Run workflow, sur `main`), jamais sur une PR.

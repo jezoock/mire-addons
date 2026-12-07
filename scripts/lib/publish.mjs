@@ -8,8 +8,9 @@
  * 3. aucune version de l'index précédent n'a changé d'empreinte ;
  * 4. l'index est construit d'après ce qui a été relu, vérifié, signé, sa signature contrôlée, puis publié.
  *
- * La CI fait l'étape 1 dans un job qui construit les plugins, sans la clé (`publishPackages`), et les étapes 2 à 4
- * dans un job qui a la clé mais ne construit rien et n'exécute aucun code tiers (`publishIndex`).
+ * La CI construit les paquets dans un job en lecture seule (`construire`), fait l'étape 1 dans un job sans clé qui
+ * ne construit rien (`publishPackages`), et les étapes 2 à 4 dans le seul job qui a la clé, qui ne construit rien
+ * non plus (`publishIndex`) : aucun job qui écrit n'exécute de code tiers.
  *
  * Rien n'est signé sans avoir été relu depuis l'endroit où les clients le téléchargeront.
  */
@@ -56,8 +57,9 @@ async function entryFor(store, tag, assets, official) {
 }
 
 /**
- * Étape « paquets » (job `publier` de la CI : construit, aucune clé) : publie chaque paquet de `built` (sortie de
- * `packAll`) qui est nouveau ; une version déjà publiée doit avoir exactement le même contenu.
+ * Étape « paquets » (job `publier` de la CI : aucune clé, aucune construction) : publie chaque paquet de `built`
+ * (sortie de `packAll`, ou de `readPacked` pour les paquets reçus du job `construire`) qui est nouveau ; une version
+ * déjà publiée doit avoir exactement le même contenu.
  */
 export async function publishPackages({ store, built, log = () => {} }) {
   const before = await store.releases();

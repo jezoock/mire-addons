@@ -23,38 +23,51 @@ function jobs() {
 const runs = (job) => [...job.matchAll(/^\s+(?:- )?run: (.+)$/gm)].map((m) => m[1].trim());
 const before = (list, a, b) => list.indexOf(a) >= 0 && list.indexOf(a) < list.indexOf(b);
 
+const THIRD_PARTY = /npm run (build|install-scripts|validate|pack)\b|npm test|npm (install|rebuild|exec)\b|npx /;
+const writes = (job) => /permissions:\n(?:\s+#.*\n)*\s+contents: write\n/.test(job);
+
 describe('CI', () => {
   const j = jobs();
 
-  it('a les trois jobs, avec les permissions minimales', () => {
-    assert.deepEqual(Object.keys(j), ['verifier', 'publier', 'signer']);
+  it('a les quatre jobs, avec les permissions minimales', () => {
+    assert.deepEqual(Object.keys(j), ['verifier', 'construire', 'publier', 'signer']);
     assert.match(ci, /^permissions: \{\}$/m);
-    assert.match(j.verifier, /permissions:\n\s+contents: read\n/);
-    for (const name of ['publier', 'signer']) {
-      assert.match(j[name], /permissions:\n(?:\s+#.*\n)*\s+contents: write\n/, name);
-      assert.match(j[name], /if: github\.ref == 'refs\/heads\/main'/, name);
-    }
-  });
-
-  it('la clé de signature n’est donnée qu’au job signer, qui ne construit rien et ne lance aucun script tiers', () => {
-    assert.equal(ci.match(/secrets\./g).length, 1);
-    assert.ok(j.signer.includes('secrets.MIRE_ADDONS_SIGNING_KEY'));
-    const r = runs(j.signer);
-    assert.ok(r.includes('npm ci --ignore-scripts'));
-    assert.ok(!r.some((x) => /npm run (build|install-scripts|validate)|npm test/.test(x)), r.join('\n'));
+    for (const name of ['verifier', 'construire']) assert.match(j[name], /permissions:\n(?:\s+#.*\n)*\s+contents: read\n/, name);
+    for (const name of ['construire', 'publier', 'signer']) assert.match(j[name], /if: github\.ref == 'refs\/heads\/main'/, name);
+    assert.deepEqual(Object.keys(j).filter((n) => writes(j[n])), ['publier', 'signer']);
+    assert.match(j.construire, /needs: verifier/);
+    assert.match(j.publier, /needs: construire/);
     assert.match(j.signer, /needs: publier/);
   });
 
-  it('installe sans script et construit avant de valider, dans la vérification et la publication', () => {
+  it('aucun job qui écrit ou a un secret n’exécute de code tiers (construction, scripts d’installation)', () => {
+    for (const [name, job] of Object.entries(j)) {
+      if (!writes(job) && !job.includes('secrets.')) continue;
+      const r = runs(job);
+      assert.ok(r.includes('npm ci --ignore-scripts'), name);
+      assert.deepEqual(r.filter((x) => THIRD_PARTY.test(x)), [], name);
+    }
+  });
+
+  it('la clé de signature n’est donnée qu’au job signer', () => {
+    assert.equal(ci.match(/secrets\./g).length, 1);
+    assert.ok(j.signer.includes('secrets.MIRE_ADDONS_SIGNING_KEY'));
+  });
+
+  it('installe sans script et construit avant de valider ; publier ne reçoit que l’artefact de ce passage', () => {
     assert.ok(!/npm (ci|install)(?! --ignore-scripts)/.test(ci), 'npm ci sans --ignore-scripts');
-    for (const name of ['verifier', 'publier']) {
+    for (const name of ['verifier', 'construire']) {
       const r = runs(j[name]);
       assert.ok(before(r, 'npm ci --ignore-scripts', 'npm run install-scripts'), name);
       assert.ok(before(r, 'npm run install-scripts', 'npm run build'), name);
       assert.ok(before(r, 'npm run build', 'npm run validate'), name);
     }
-    assert.ok(before(runs(j.publier), 'npm run validate', 'npm run publish:packages'));
-    assert.ok(!/download-artifact/.test(ci), 'jamais un artefact construit ailleurs');
+    assert.ok(before(runs(j.construire), 'npm run validate', 'npm run pack'));
+    assert.match(j.construire, /upload-artifact@[0-9a-f]{40}[^\n]*\n\s+with:\n\s+name: paquets-a-publier\n\s+path: dist\/packages\//);
+    assert.match(j.publier, /download-artifact@[0-9a-f]{40}[^\n]*\n\s+with:\n\s+name: paquets-a-publier\n\s+path: dist\/a-publier\n/);
+    assert.ok(!/run-id|github-token|repository:/.test(j.publier), 'artefact d’un autre passage ou dépôt');
+    assert.ok(runs(j.publier).includes('npm run publish:packages -- dist/a-publier'));
+    assert.ok(!/download-artifact/.test(j.signer + j.construire + j.verifier));
   });
 
   it('épingle chaque action par SHA de commit', () => {

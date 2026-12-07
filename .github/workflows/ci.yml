@@ -1,20 +1,24 @@
 # Vérification de chaque PR et publication des plugins à chaque fusion sur main.
 #
-# - « verifier » (toutes les PR, main, lancement manuel) : installation sans script, construction, validation des
-#   manifestes par le SDK, tests, empaquetage .tgz et sha256, toute la chaîne de publication dans un dossier local
-#   (signée par une clé de test générée pour l'occasion, plugin construit d'essai compris), et comparaison aux versions
-#   déjà publiées. Lecture seule, aucun secret.
-# - « publier » (main seulement, jamais sur une PR) : construit et valide lui-même les plugins (jamais un artefact
-#   construit ailleurs), puis publie les nouvelles versions en Releases GitHub. Aucune clé : ce job exécute les outils
-#   de construction des plugins (code tiers).
-# - « signer » (après « publier ») : relit tous les paquets publiés, vérifie qu'aucune version de l'index précédent n'a
-#   changé, signe l'index avec la clé du secret MIRE_ADDONS_SIGNING_KEY (qui doit correspondre à la clé publique
-#   versionnée dans keys/), le publie, puis le relit à son adresse publique. Ne construit rien et n'exécute aucun code
-#   tiers (installation sans script, aucun script d'installation permis lancé) : la clé reste hors de portée des
-#   dépendances.
+# Règle : aucun job qui a un droit d'écriture ou un secret n'exécute de code tiers (outils de construction,
+# dépendances des plugins, scripts d'installation). Ce code ne tourne que dans des jobs en lecture seule.
 #
+# - « verifier » (toutes les PR, main, lancement manuel ; lecture seule, aucun secret) : installation sans script,
+#   construction, validation des manifestes par le SDK, tests, empaquetage .tgz et sha256, toute la chaîne de
+#   publication dans un dossier local (signée par une clé de test générée pour l'occasion, plugin construit d'essai
+#   compris), et comparaison aux versions déjà publiées.
+# - « construire » (main seulement ; lecture seule, aucun secret) : refait installation, construction, validation et
+#   empaquetage, et transmet les paquets (.tgz + SHA256SUMS) en artefact de ce passage.
+# - « publier » (contents: write, aucun secret) : installation sans script, aucune construction ; relit les paquets
+#   reçus (empreintes, manifestes identiques aux sources, contenu) et publie les nouvelles versions en Releases.
+# - « signer » (contents: write, seul job avec la clé MIRE_ADDONS_SIGNING_KEY, qui doit correspondre à la clé
+#   publique versionnée dans keys/) : aucune construction ; relit tous les paquets publiés, vérifie qu'aucune version
+#   de l'index précédent n'a changé, signe et publie l'index, puis le relit à son adresse publique.
+#
+# Risque restant : une construction compromise (dans « construire ») peut altérer une nouvelle version ; elle ne peut
+# ni écrire dans le dépôt, ni atteindre la clé, ni changer une version déjà publiée sans que « signer » le refuse.
 # Installation : `npm ci --ignore-scripts` partout (aussi réglé par .npmrc) ; seuls les scripts d'installation cités
-# avec "run": true dans install-scripts.json sont lancés (`npm run install-scripts`), jamais dans « signer ».
+# avec "run": true dans install-scripts.json sont lancés (`npm run install-scripts`), et seulement en lecture seule.
 # Les actions sont épinglées par SHA de commit (la version est en commentaire).
 name: CI et publication
 
@@ -88,17 +92,14 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  publier:
-    name: Publication des paquets (Releases)
+  construire:
+    name: Construction des paquets à publier
     needs: verifier
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     permissions:
-      # Créer les Releases des nouvelles versions. Pas de secret dans ce job.
-      contents: write
-    concurrency:
-      group: publication
-      cancel-in-progress: false
+      # Lecture seule : c'est ici, et seulement ici, que tourne le code tiers de la publication.
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -110,10 +111,44 @@ jobs:
       - run: npm run install-scripts
       - run: npm run build
       - run: npm run validate
+      - run: npm run pack
+      - name: Paquets à publier
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: paquets-a-publier
+          path: dist/packages/
+          if-no-files-found: error
+          retention-days: 1
+
+  publier:
+    name: Publication des paquets (Releases)
+    needs: construire
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      # Créer les Releases des nouvelles versions. Pas de secret, aucune construction ni script tiers.
+      contents: write
+    concurrency:
+      group: publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      # Seulement pour relier @mire/plugin-sdk (sdk/).
+      - run: npm ci --ignore-scripts
+      # Artefact de ce passage seulement (job « construire »), relu avant publication.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: paquets-a-publier
+          path: dist/a-publier
       - name: Releases des nouvelles versions
         env:
           GH_TOKEN: ${{ github.token }}
-        run: npm run publish:packages
+        run: npm run publish:packages -- dist/a-publier
 
   signer:
     name: Index signé

@@ -105,8 +105,8 @@ n'a aucune dépendance externe ; seuls les plugins construits en ont (voir ci-de
 - `node scripts/verify-index.mjs <index.json ou adresse> --key <clé publique> [--packages] [--official]` : vérifie
   un index comme le fera Mire.
 - `npm run update-sdk -- <sha>` (ou `-- --from <clone de Mire>`) : met à jour `sdk/`.
-- `npm run publish:packages`, puis `npm run publish:index` : publication réelle (Releases, puis index signé) ;
-  **réservées à la CI** sur `main`.
+- `npm run publish:packages -- <dossier des paquets>`, puis `npm run publish:index` : publication réelle (Releases,
+  puis index signé) ; **réservées à la CI** sur `main`.
 
 ## Sécurité
 
@@ -115,11 +115,13 @@ n'a aucune dépendance externe ; seuls les plugins construits en ont (voir ci-de
   `npm run keygen` refuse d'écrire dans le dépôt.
 - Ne pas affaiblir la chaîne : rien n'est signé sans avoir été relu depuis l'endroit où Mire le téléchargera
   (empreinte, manifeste) ; la publication ne tourne que sur `main` ; les actions de la CI sont épinglées par SHA de
-  commit et chaque job a les permissions minimales (`contents: write` pour les seuls jobs de publication).
-- La clé de signature n'est donnée qu'au job `signer`, qui ne construit rien et n'exécute aucun code tiers : la
-  construction (esbuild, dépendances) tourne dans `publier`, sans clé, et `signer` refuse un paquet dont l'empreinte a
-  changé depuis l'index précédent. Ne jamais ajouter de construction, de script d'installation ni d'outil tiers à
-  `signer`. Toujours `npm ci --ignore-scripts` en CI ; le job qui publie construit lui-même (pas d'artefact d'ailleurs).
+  commit et chaque job a les permissions minimales (`contents: write` pour les seuls `publier` et `signer`).
+- **Aucun job qui écrit ou a un secret n'exécute de code tiers** : construction, scripts d'installation et outils des
+  plugins tournent dans `verifier` et `construire`, en lecture seule. `construire` passe les paquets en artefact de ce
+  passage à `publier` (Releases, sans clé), qui les relit (empreintes, manifeste identique aux sources) ; `signer`
+  (seul job avec la clé) refuse un paquet dont l'empreinte a changé depuis l'index précédent. Ne jamais ajouter de
+  construction, de script d'installation ni d'outil tiers à `publier` ou `signer` (un test le refuse). Toujours
+  `npm ci --ignore-scripts` en CI.
 - Un plugin de données ne contient que des adresses `https:` et aucun HTML interprété. Un plugin de code n'appelle
   que les hôtes déclarés.
 - Toute nouvelle dépendance (même de développement) se justifie dans la PR (décision D-03 de Mire : minimiser les

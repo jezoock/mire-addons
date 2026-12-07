@@ -137,19 +137,27 @@ donc le même `.tgz` (un test le vérifie sur le plugin construit d'essai).
 
 ## Chaîne de publication
 
-À chaque fusion sur `main` (workflow `.github/workflows/ci.yml`), deux jobs à la suite.
+À chaque fusion sur `main` (workflow `.github/workflows/ci.yml`), trois jobs à la suite. Règle : **aucun job qui a
+un droit d'écriture ou un secret n'exécute de code tiers** (outils de construction, dépendances des plugins, scripts
+d'installation) ; ce code ne tourne que dans un job en lecture seule.
 
-Job `publier` (aucune clé ; il exécute les outils de construction, donc du code tiers) :
+Job `construire` (`contents: read`, aucun secret) :
 
-1. installation sans script (`npm ci --ignore-scripts`, puis les seuls scripts permis par `install-scripts.json`) et
-   construction des plugins (`npm run build`), dans ce job même : jamais un artefact construit ailleurs ;
-2. validation de tous les plugins (`npm run validate`) ;
-3. empaquetage de chaque plugin ;
+1. installation sans script (`npm ci --ignore-scripts`, puis les seuls scripts permis par `install-scripts.json`),
+   construction des plugins (`npm run build`), validation (`npm run validate`) ;
+2. empaquetage (`npm run pack`) ; les paquets et `SHA256SUMS` sont transmis en artefact de ce passage.
+
+Job `publier` (`contents: write`, aucun secret ; installation sans script, aucune construction) :
+
+3. relecture des paquets reçus (`readPacked` de `scripts/pack.mjs`) : `SHA256SUMS` cite exactement les `.tgz`
+   présents avec leur empreinte ; un paquet par plugin de `plugins/` (identifiant et version du manifeste source), et
+   rien d'autre ; archive lue avec les règles ci-dessus ; manifeste validé par le SDK et identique, octet pour octet,
+   au `mire-plugin.json` des sources ; textes présents ; imports du code permis ;
 4. pour chaque paquet : si la Release `<id>@<version>` existe, son contenu doit être identique (mêmes fichiers, mêmes
    octets), sinon la publication s'arrête (« augmentez la version ») ; sinon la Release est créée, puis le paquet est
    relu et son empreinte comparée.
 
-Job `signer` (la clé ; il ne construit rien et n'exécute que le code de ce dépôt, installé sans script) :
+Job `signer` (`contents: write`, seul job qui a la clé ; installation sans script, aucune construction) :
 
 5. lecture de la clé privée dans le secret `MIRE_ADDONS_SIGNING_KEY` ; sans secret, échec avec un message clair, avant
    tout accès à GitHub ; la clé publique tirée du secret doit être identique à `keys/mire-addons-signing.pub.pem`, sinon
@@ -164,16 +172,20 @@ Job `signer` (la clé ; il ne construit rien et n'exécute que le code de ce dé
    signature, publication dans la Release `index` ;
 9. relecture de l'index à son adresse publique et vérification complète (`verify-index.mjs --packages`).
 
-Pourquoi deux jobs : un outil de construction compromis (dépendance d'un plugin) ne peut pas atteindre la clé, qui
-n'existe que dans un job sans construction ; au pire il altère les paquets de ce passage, et l'étape 7 refuse de
-signer une version déjà publiée qui aurait changé. Si la clé a été changée exprès, l'index précédent ne se vérifie
-plus : supprimer l'asset `index.json` de la Release `index`, puis relancer la publication.
+Pourquoi cette séparation : un outil de construction compromis (dépendance d'un plugin) ne tourne que dans
+`construire`, sans droit d'écriture ni secret. Il ne peut ni pousser un commit (qui changerait `scripts/` et serait
+exécuté plus tard avec la clé), ni toucher aux Releases, ni atteindre la clé. Dans un job qui écrit, il pourrait
+s'exécuter dans les étapes suivantes (par `$GITHUB_ENV`, `NODE_OPTIONS`…) et utiliser leur jeton. **Risque restant** :
+une construction compromise peut altérer une **nouvelle** version (comme toute construction : c'est ce que relisent
+la PR, l'audit des dépendances et la sortie construite non minifiée) ; une version déjà publiée, elle, ne peut pas
+changer sans que l'étape 4 ou 7 le refuse. Si la clé a été changée exprès, l'index précédent ne se vérifie plus :
+supprimer l'asset `index.json` de la Release `index`, puis relancer la publication.
 
-L'index ne dépend que des Releases : il est reconstruit en entier à chaque publication, sans état caché. Une version
-ne se retire pas en la supprimant du dossier `plugins/` (elle reste dans les Releases, donc dans l'index) : on
-supprime sa Release, puis on relance la publication (Actions → CI et publication → Run workflow, sur `main`).
+Protection recommandée de la branche `main` (Settings → Rules) : PR obligatoire, vérification `verifier` exigée, et
+aucun contournement, en particulier pour GitHub Actions (`GITHUB_TOKEN`) : un jeton `contents: write` ne peut alors pas
+pousser directement sur `main`.
 
-Sur une PR, le job `verifier` fait les étapes 1 à 4 et 6 à 8 dans un dossier local (`npm run index:test`), avec une
+Sur une PR, le job `verifier` fait les étapes 1, 2, 4 et 6 à 8 dans un dossier local (`npm run index:test`), avec une
 paire de clés générée pour l'occasion, puis vérifie l'index obtenu ; de même pour le plugin construit d'essai
 (`test/fixtures/org.exemple.construit`). Il compare aussi chaque plugin aux versions de l'index public
 (`npm run check:published`) : une sortie construite qui change sans changement de version est refusée avant la

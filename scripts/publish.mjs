@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /**
- * Publication réelle (CI, branche main), en deux étapes lancées par deux jobs distincts :
+ * Publication réelle (CI, branche main), en deux étapes lancées par deux jobs qui n'exécutent aucun code tiers (ni
+ * construction, ni script d'installation : le job `construire`, en lecture seule, s'en charge et leur passe les
+ * paquets en artefact) :
  *
- * - `node scripts/publish.mjs packages` (`npm run publish:packages`, job `publier`) : empaquette les plugins, déjà
- *   construits et validés, et publie les nouvelles versions en Releases GitHub. Aucune clé : ce job exécute la
- *   construction, donc des outils tiers (esbuild…) ;
+ * - `node scripts/publish.mjs packages <dossier>` (`npm run publish:packages -- <dossier>`, job `publier`) : relit
+ *   les paquets reçus du job `construire` (`readPacked` : empreintes, manifestes, contenu) et publie les nouvelles
+ *   versions en Releases GitHub. Pas de clé ;
  * - `node scripts/publish.mjs index` (`npm run publish:index`, job `signer`) : relit tous les paquets publiés, vérifie
- *   qu'aucune version de l'index précédent n'a changé, puis signe et publie l'index. Ce job ne construit rien et
- *   n'exécute que le code de ce dépôt : la clé n'est jamais à portée d'un outil tiers.
+ *   qu'aucune version de l'index précédent n'a changé, puis signe et publie l'index. Seul job qui a la clé.
  *
  * Variables d'environnement :
  * - MIRE_ADDONS_SIGNING_KEY (étape index seulement) : clé privée ed25519 (PKCS#8 PEM), secret du dépôt. Jamais affichée.
@@ -22,7 +23,7 @@ import { keyId, loadPrivateKey, loadPublicKey } from './lib/index-file.mjs';
 import { isMain, listPluginDirs, readRepositoryConfig, ROOT } from './lib/plugins.mjs';
 import { publishIndex, publishPackages } from './lib/publish.mjs';
 import { GitHubStore } from './lib/store.mjs';
-import { packAll, PACKAGES_DIR } from './pack.mjs';
+import { readPacked } from './pack.mjs';
 
 const KEY_VAR = 'MIRE_ADDONS_SIGNING_KEY';
 /** Clé publique officielle versionnée ; la CI relit l'index publié avec elle. */
@@ -70,15 +71,18 @@ function storeFromEnv() {
   return new GitHubStore({ repo, target: process.env.GITHUB_SHA });
 }
 
-async function main(step) {
+const USAGE = 'Usage : node scripts/publish.mjs packages <dossier des paquets construits> | index';
+
+async function main([step, from]) {
   const { official, name } = await readRepositoryConfig();
   if (step === 'packages') {
+    if (!from) throw new Error(USAGE);
+    const built = await readPacked(path.resolve(from), await listPluginDirs(), { official });
     const store = storeFromEnv();
-    const built = await packAll(await listPluginDirs(), PACKAGES_DIR, { official });
     await publishPackages({ store, built, log: console.log });
     return;
   }
-  if (step !== 'index') throw new Error('Usage : node scripts/publish.mjs packages|index');
+  if (step !== 'index') throw new Error(USAGE);
   const privateKey = signingKeyFromEnv();
   await checkCommittedKey(privateKey);
   const store = storeFromEnv();
@@ -90,7 +94,7 @@ async function main(step) {
 
 if (isMain(import.meta.url)) {
   try {
-    await main(process.argv[2]);
+    await main(process.argv.slice(2));
   } catch (err) {
     // Annotation GitHub Actions : le message apparaît en tête du résumé du job.
     console.error(`::error::${err.message.replace(/\n/g, '%0A')}`);
