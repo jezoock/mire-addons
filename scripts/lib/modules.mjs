@@ -111,6 +111,9 @@ export function checkModules(files, manifest) {
       if (m[2] !== undefined) follow(file, m[2], 'import');
       else warnings.push(`${file} : import() d'une adresse calculée, non vérifiable ; elle doit rester relative au paquet.`);
     }
+    if (level === 'privileged' && /(?<![\w$.])__require\s*\(/.test(text) && !/\bcreateRequire\b/.test(text)) {
+      warnings.push(`${file} : __require() sans createRequire : un module ESM n'a pas de require, l'appel échouera. Bannière esbuild : import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);`);
+    }
     for (const m of text.matchAll(REQUIRE)) {
       if (level === 'code') issues.push(issue('module-require', file, 'require() n\'existe pas dans l\'hôte isolé d\'un plugin « code » : construisez un module ESM.'));
       else if (m[2] !== undefined) follow(file, m[2], 'require');

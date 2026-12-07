@@ -112,7 +112,9 @@ Le paquet ne contient jamais `node_modules` : la construction **intègre** les d
 - `main` du manifeste : la sortie (`"main": "dist/tagger.mjs"`), un module ESM.
 - `build.mjs` : esbuild avec `bundle: true`, `format: 'esm'`, et `platform: 'neutral'` pour un plugin `code` (aucun
   module de Node : la construction échoue si une dépendance en demande un) ou `platform: 'node'` pour un plugin
-  `privileged` (modules de Node et `electron` laissés en `import`, via `external: ['electron']`). Pas de
+  `privileged` (modules de Node et `electron` laissés en `import`, via `external: ['electron']` ; si une dépendance
+  est en CommonJS, la bannière `import { createRequire } from 'node:module'; const require =
+  createRequire(import.meta.url);` lui rend `require`, sinon le validateur avertit). Pas de
   minification : la sortie reste lisible pour l'audit. Le modèle écrit aussi `dist/THIRD-PARTY-LICENSES.txt`, les
   licences des paquets intégrés.
 - Ses tests portent sur la sortie (`import('../dist/…')`) : `npm run build` avant `npm test`.

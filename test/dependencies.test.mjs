@@ -94,6 +94,12 @@ describe('modules du code (sortie empaquetée)', () => {
     assert.deepEqual(ok.issues, []);
     assert.deepEqual(codes(await check('org.exemple.privnpm', { 'main.mjs': "import x from 'webtorrent';\nexport default x;" }, 'privileged')), ['module-import']);
     assert.deepEqual(codes(await check('org.exemple.privreq', { 'main.mjs': "const w = __require('webtorrent');\nexport default w;" }, 'privileged')), ['module-require']);
+    // Dépendance CommonJS intégrée : `__require` d'un module de Node, qui demande la bannière createRequire.
+    const sans = await check('org.exemple.privcjs', { 'main.mjs': "var fs = __require('fs');\nexport default fs;" }, 'privileged');
+    assert.deepEqual(sans.issues, []);
+    assert.match(sans.warnings.join('\n'), /createRequire/);
+    const avec = await check('org.exemple.privcjs2', { 'main.mjs': "import { createRequire } from 'node:module';\nconst require = createRequire(import.meta.url);\nvar fs = __require('fs');\nexport default fs;" }, 'privileged');
+    assert.deepEqual([avec.issues, avec.warnings], [[], []]);
   });
 
   it('suit le graphe : module absent du paquet, hors du paquet, ou illisible', async () => {
