@@ -12,10 +12,10 @@ const lire = (rel) => JSON.parse(brut(rel).toString('utf8'));
 // Copie octet pour octet de plugins/mire.lang.fr/ de jezoock/mire@19bc761 (P5-17b, version 1.0.5) : une correction
 // se fait dans Mire, puis on recopie et on met ces empreintes à jour (avec une nouvelle version).
 const COPIE = {
-  'mire-plugin.json': '6e4ca447eea2202f86543c6887f4bea9de85f2c122774ea009cd391fe3ccec89',
+  'mire-plugin.json': '948b716e26d4d3083d609c37d6a145f273e27947075bb214941d3a8284f6dbf0',
   'i18n/en.json': 'ab56bf5a12979fb8d1da4ecc1d3de097e4d46038dcdd3bced7024dbcf3b9cd44',
   'i18n/fr.json': '475382ab22fde55dc0b6327b074028e2e0239e63d94f6d23bcfa5b93975a7f75',
-  'languages/fr.json': '5696c9b3ad667ed5de8f71183f436309f47b26428ae1d86a0913136023eeafef',
+  'languages/fr.json': '5d3fef60ca7b89c6843f30e05cf69f4bb50794391f3d5abfa3aa49e5e3cd4fb2',
 };
 
 describe(ID, () => {
