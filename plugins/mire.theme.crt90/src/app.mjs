@@ -1,13 +1,15 @@
 /**
  * Point d'entrée du thème CRT 90 : poignée de main immédiate avec Mire (API v2),
- * séquence de démarrage cathodique, carrousel 3D filaire et OSD magnétoscope.
+ * démarrage cathodique, carrousel 3D filaire, transition zoom caméra et navigateur média VHS.
  */
 import { createCrtAudio } from './audio.mjs';
 import { BOOT_PHASES, createBootSequence } from './boot.mjs';
 import { createCarousel3D } from './carousel.mjs';
+import { createMediaView } from './media-view.mjs';
 import { connect, ThemeApiError } from './mire-theme-client.mjs';
 import { applySettings, DEFAULT_SETTINGS, normalizeSettings } from './settings.mjs';
 import { t, useLanguage } from './texts.mjs';
+import { createZoomTransition } from './transition.mjs';
 
 const MODIFIER_KEYS = new Set(['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'NumLock', 'ScrollLock', 'AltGraph']);
 const LAST_CHANNEL_KEY = 'crt90.lastChannel';
@@ -15,6 +17,7 @@ const LAST_CHANNEL_KEY = 'crt90.lastChannel';
 const state = {
   client: null,
   visible: true,
+  reducedMotion: false,
   settings: { ...DEFAULT_SETTINGS },
   channels: [],
   activeIndex: 0,
@@ -25,6 +28,7 @@ const state = {
 
 const els = {
   screen: document.getElementById('crt-screen'),
+  warpCanvas: document.getElementById('crt-warp-canvas'),
   bootOverlay: document.getElementById('crt-boot'),
   bootCanvas: document.getElementById('crt-boot-canvas'),
   bootLabel: document.getElementById('crt-boot-label'),
@@ -49,10 +53,19 @@ const els = {
   carouselEmpty: document.getElementById('crt-carousel-empty'),
   media: document.getElementById('crt-media'),
   mediaBack: document.getElementById('crt-media-back'),
-  mediaTitle: document.getElementById('crt-media-title'),
+  mediaCrumbs: document.getElementById('crt-media-crumbs'),
   mediaCount: document.getElementById('crt-media-count'),
-  mediaList: document.getElementById('crt-media-list'),
+  mediaGrid: document.getElementById('crt-media-grid'),
   mediaEmpty: document.getElementById('crt-media-empty'),
+  mediaMore: document.getElementById('crt-media-more-indicator'),
+  detailTag: document.getElementById('crt-detail-tag'),
+  detailVisual: document.getElementById('crt-detail-visual'),
+  detailTitle: document.getElementById('crt-detail-title'),
+  detailChips: document.getElementById('crt-detail-chips'),
+  detailOverview: document.getElementById('crt-detail-overview'),
+  detailOpen: document.getElementById('crt-detail-open'),
+  detailEdit: document.getElementById('crt-detail-edit'),
+  mediaHint: document.getElementById('crt-media-hint'),
   vcrState: document.getElementById('crt-vcr-state'),
   vcrTitle: document.getElementById('crt-vcr-title'),
   vcrToggle: document.getElementById('crt-vcr-toggle'),
@@ -85,10 +98,52 @@ const carousel = createCarousel3D({
     audio.playChannelTick();
     persistLastChannel(channel?.id);
   },
-  onActivate: (channel) => {
+  onActivate: (channel, index) => {
     audio.unlock();
-    if (channel) void openChannel(channel);
+    if (channel) openChannelWithZoom(channel, index);
   },
+});
+
+const transition = createZoomTransition({
+  canvas: els.warpCanvas,
+  homeEl: els.home,
+  mediaEl: els.media,
+  carousel,
+  audio,
+  getPhosphor: () => state.settings.phosphor,
+  getReducedMotion: () => state.reducedMotion,
+});
+
+const mediaView = createMediaView({
+  rootEl: els.media,
+  backBtn: els.mediaBack,
+  crumbsEl: els.mediaCrumbs,
+  countEl: els.mediaCount,
+  gridEl: els.mediaGrid,
+  emptyEl: els.mediaEmpty,
+  moreEl: els.mediaMore,
+  detailTagEl: els.detailTag,
+  detailVisualEl: els.detailVisual,
+  detailTitleEl: els.detailTitle,
+  detailChipsEl: els.detailChips,
+  detailOverviewEl: els.detailOverview,
+  detailOpenBtn: els.detailOpen,
+  detailEditBtn: els.detailEdit,
+  detailHintEl: els.mediaHint,
+  client: {
+    pages: {
+      level: (...args) => state.client?.pages.level(...args),
+    },
+    elements: {
+      open: (...args) => state.client?.elements.open(...args),
+      edit: (...args) => state.client?.elements.edit(...args),
+    },
+  },
+  audio,
+  t,
+  onStatus: showStatus,
+  onReportError: reportApiError,
+  onExitToHome: exitToHomeWithZoom,
 });
 
 const bootSeq = createBootSequence({
@@ -114,9 +169,9 @@ function formatChannelNumber(index) {
   return String(index + 1).padStart(2, '0');
 }
 
-/** Met en veille la boucle RAF du carrousel quand l'accueil ou le thème est masqué. */
+/** Met en veille la boucle RAF du carrousel quand l'accueil est masqué hors transition. */
 function syncCarouselVisibility() {
-  const homeVisible = state.visible && Boolean(els.home && !els.home.hidden);
+  const homeVisible = state.visible && (transition.isActive() || Boolean(els.home && !els.home.hidden));
   carousel.setVisible(homeVisible);
 }
 
@@ -154,15 +209,17 @@ function showStatus(message) {
   }, 3000);
 }
 
-/** Traduit une erreur de l'API Mire en message clair pour l'utilisateur. */
+/** Traduit une erreur de l'API Mire en message clair tout en ignorant le bruit `inactive`. */
 function reportApiError(err) {
-  if (!(err instanceof ThemeApiError)) {
-    showStatus(t('status.failed'));
+  if (err?.code === 'inactive') {
+    showStatus('');
     return;
   }
-  if (err.code === 'not-found') showStatus(t('status.notFound'));
-  else if (err.code === 'inactive' || err.code === 'no-input') showStatus(t('status.failed'));
-  else showStatus(t('status.failed'));
+  if (err instanceof ThemeApiError && err.code === 'not-found') {
+    showStatus(t('status.notFound'));
+    return;
+  }
+  showStatus(t('status.failed'));
 }
 
 /** Met à jour tous les libellés statiques marqués `data-i18n` et `data-i18n-aria`. */
@@ -177,6 +234,7 @@ function applyTranslations() {
     if (key) node.setAttribute('aria-label', t(key));
   }
   carousel.refresh();
+  mediaView.refreshTexts();
   renderOsd();
   renderPlayback();
 }
@@ -238,96 +296,41 @@ function renderChannels(preferredId) {
   renderOsd();
 }
 
-/** Ouvre le premier niveau d'une chaîne. */
-async function openChannel(channel, groupRef = null) {
-  if (!state.client || !els.media || !els.home) return;
+/** Charge la chaîne choisie en parallèle de la plongée caméra 3D. */
+function openChannelWithZoom(channel, index = state.activeIndex) {
+  if (!state.client || !channel || transition.isActive() || mediaView.isOpen()) return;
+  audio.unlock();
   audio.playSelect();
-  els.home.hidden = true;
-  els.media.hidden = false;
-  syncCarouselVisibility();
-  if (els.mediaTitle) els.mediaTitle.textContent = channel.name;
-  if (els.mediaCount) els.mediaCount.textContent = t('media.loading');
-  if (els.mediaList) els.mediaList.replaceChildren();
-  if (els.mediaEmpty) els.mediaEmpty.hidden = true;
+  persistLastChannel(channel.id);
 
-  try {
-    const level = await state.client.pages.level(channel.id, groupRef);
-    if (!level) {
-      if (els.mediaEmpty) els.mediaEmpty.hidden = false;
-      if (els.mediaCount) els.mediaCount.textContent = '';
-      return;
-    }
-    if (els.mediaCount) els.mediaCount.textContent = t('media.groupCount', { count: level.total });
-    renderMediaLevel(channel, level);
-  } catch (err) {
-    reportApiError(err);
-  }
+  void mediaView.openChannel(channel, index);
+  transition.zoomIn({
+    onMidpoint: () => {
+      if (els.media) els.media.hidden = false;
+    },
+    onComplete: () => {
+      syncCarouselVisibility();
+      mediaView.focusCurrent();
+    },
+  });
 }
 
-/** Affiche les regroupements ou éléments retournés par `pages.level`. */
-function renderMediaLevel(channel, level) {
-  if (!els.mediaList) return;
-  els.mediaList.replaceChildren();
-  const entries = level.kind === 'groups' ? level.groups : level.elements;
-  if (els.mediaEmpty) els.mediaEmpty.hidden = entries.length > 0;
+/** Quitte le navigateur média en reculant dans le tunnel 3D vers la même chaîne du carrousel. */
+function exitToHomeWithZoom() {
+  if (transition.isActive()) return;
+  mediaView.close();
+  if (els.home) els.home.hidden = false;
+  syncCarouselVisibility();
 
-  for (const entry of entries) {
-    const li = document.createElement('li');
-    const card = document.createElement('div');
-    card.className = 'crt-media-item';
-
-    const title = document.createElement('span');
-    title.className = 'crt-media-name';
-    title.textContent = entry.name;
-    card.append(title);
-
-    if (level.kind === 'groups') {
-      const meta = document.createElement('span');
-      meta.className = 'crt-media-meta';
-      meta.textContent = t('media.groupCount', { count: entry.count });
-      const openBtn = document.createElement('button');
-      openBtn.type = 'button';
-      openBtn.className = 'crt-btn';
-      openBtn.textContent = t('media.play');
-      openBtn.addEventListener('click', () => {
-        audio.unlock();
-        void openChannel(channel, entry.ref);
-      });
-      card.append(meta, openBtn);
-    } else {
-      const meta = document.createElement('span');
-      meta.className = 'crt-media-meta';
-      meta.textContent = entry.unavailable ? t('media.unavailable') : t(`kind.${entry.kind}`);
-
-      const actions = document.createElement('div');
-      actions.className = 'crt-media-actions';
-      const playBtn = document.createElement('button');
-      playBtn.type = 'button';
-      playBtn.className = 'crt-btn';
-      playBtn.textContent = t('media.play');
-      playBtn.disabled = Boolean(entry.unavailable);
-      playBtn.addEventListener('click', () => {
-        audio.unlock();
-        audio.playSelect();
-        void invokeAction(() => state.client.elements.open(entry.id));
-      });
-
-      const editBtn = document.createElement('button');
-      editBtn.type = 'button';
-      editBtn.className = 'crt-btn';
-      editBtn.textContent = t('media.edit');
-      editBtn.addEventListener('click', () => {
-        audio.unlock();
-        audio.playSelect();
-        void invokeAction(() => state.client.elements.edit(entry.id));
-      });
-
-      actions.append(playBtn, editBtn);
-      card.append(meta, actions);
-    }
-    li.append(card);
-    els.mediaList.append(li);
-  }
+  transition.zoomOut({
+    onMidpoint: () => {
+      if (els.media) els.media.hidden = true;
+    },
+    onComplete: () => {
+      syncCarouselVisibility();
+      els.carouselOpen?.focus();
+    },
+  });
 }
 
 /** Exécute une action Mire v2 en signalant proprement les refus (`no-input`, `inactive`, etc.). */
@@ -340,37 +343,74 @@ async function invokeAction(fn) {
   }
 }
 
-/** Revient au carrousel 3D des chaînes. */
-function returnHome() {
-  audio.playBack();
-  if (els.media) els.media.hidden = true;
-  if (els.home) els.home.hidden = false;
-  syncCarouselVisibility();
-  els.carouselOpen?.focus();
-}
-
-/** Traite les entrées clavier et manette sans jamais bloquer les raccourcis réservés de Mire. */
-function handleDirection(dir) {
-  if (els.media && !els.media.hidden) {
-    if (dir === 'back') returnHome();
-    return;
-  }
+/** Traite les entrées de navigation sur le carrousel 3D d'accueil. */
+function handleHomeDirection(dir) {
+  if (transition.isActive() || mediaView.isOpen()) return;
   if (dir === 'left' || dir === 'up') {
     carousel.step(-1, { source: 'input' });
   } else if (dir === 'right' || dir === 'down') {
     carousel.step(1, { source: 'input' });
   } else if (dir === 'ok') {
     const ch = carousel.getActiveChannel();
-    if (ch) void openChannel(ch);
+    if (ch) openChannelWithZoom(ch, carousel.getActiveIndex());
   }
 }
 
 /** Saute directement vers une chaîne via les touches 1–9 (télécommande TV). */
 function jumpToChannelNumber(digit) {
-  if (els.media && !els.media.hidden) return;
+  if (transition.isActive() || mediaView.isOpen()) return;
   const idx = digit - 1;
   if (idx >= 0 && idx < state.channels.length) {
     carousel.select(idx, { source: 'digit' });
+  }
+}
+
+/** Traduit une touche clavier en action pour le navigateur média, ou `null`. */
+function mapMediaKeyAction(event) {
+  const key = event.key;
+  if (key === 'ArrowLeft') return 'left';
+  if (key === 'ArrowRight') return 'right';
+  if (key === 'ArrowUp') return 'up';
+  if (key === 'ArrowDown') return 'down';
+  if (key === 'Home') return 'home';
+  if (key === 'End') return 'end';
+  if (key === 'PageUp') return 'pageUp';
+  if (key === 'PageDown') return 'pageDown';
+  if (key === 'Escape' || key === 'Backspace') return 'back';
+  if (key.toLowerCase() === 'e') return 'edit';
+  if (key === 'Enter' || key === ' ') {
+    const btn = event.target?.closest?.('button');
+    const isCard = Boolean(btn?.classList?.contains('crt-card'));
+    if (!btn || isCard) return 'activate';
+  }
+  return null;
+}
+
+/** Traduit un bouton manette Mire en action pour le navigateur média. */
+function mapMediaPadAction(button) {
+  switch (button) {
+    case 'left':
+      return 'left';
+    case 'right':
+      return 'right';
+    case 'up':
+      return 'up';
+    case 'down':
+      return 'down';
+    case 'a':
+      return 'activate';
+    case 'b':
+      return 'back';
+    case 'x':
+      return 'edit';
+    case 'lb':
+    case 'lt':
+      return 'pageUp';
+    case 'rb':
+    case 'rt':
+      return 'pageDown';
+    default:
+      return null;
   }
 }
 
@@ -393,12 +433,7 @@ function wireDomInteractions() {
   els.carouselOpen?.addEventListener('click', () => {
     audio.unlock();
     const ch = carousel.getActiveChannel();
-    if (ch) void openChannel(ch);
-  });
-
-  els.mediaBack?.addEventListener('click', () => {
-    audio.unlock();
-    returnHome();
+    if (ch) openChannelWithZoom(ch, carousel.getActiveIndex());
   });
 
   for (const btn of document.querySelectorAll('[data-screen]')) {
@@ -434,38 +469,61 @@ function wireDomInteractions() {
 
     if (event.ctrlKey || event.metaKey || event.altKey) return;
 
+    if (transition.isActive()) {
+      event.preventDefault();
+      return;
+    }
+
+    if (mediaView.isOpen()) {
+      const action = mapMediaKeyAction(event);
+      if (action && mediaView.handleAction(action)) {
+        event.preventDefault();
+      }
+      return;
+    }
+
     const lower = event.key.toLowerCase();
-    if (event.key === 'ArrowLeft' || (lower === 'a' && (!els.media || els.media.hidden))) {
+    if (event.key === 'ArrowLeft' || lower === 'a') {
       event.preventDefault();
-      handleDirection('left');
-    } else if (event.key === 'ArrowRight' || (lower === 'd' && (!els.media || els.media.hidden))) {
+      handleHomeDirection('left');
+    } else if (event.key === 'ArrowRight' || lower === 'd') {
       event.preventDefault();
-      handleDirection('right');
+      handleHomeDirection('right');
     } else if (event.key === 'ArrowUp') {
-      handleDirection('up');
+      event.preventDefault();
+      handleHomeDirection('up');
     } else if (event.key === 'ArrowDown') {
-      handleDirection('down');
-    } else if ((event.key === 'Enter' || event.key === ' ') && (!els.media || els.media.hidden)) {
+      event.preventDefault();
+      handleHomeDirection('down');
+    } else if (event.key === 'Enter' || event.key === ' ') {
       const btn = event.target?.closest?.('button');
       const isOtherButton = Boolean(btn && btn !== els.carouselOpen);
       if (!isOtherButton) {
         event.preventDefault();
-        handleDirection('ok');
+        handleHomeDirection('ok');
       }
-    } else if (/^[1-9]$/.test(event.key) && (!els.media || els.media.hidden)) {
+    } else if (/^[1-9]$/.test(event.key)) {
       jumpToChannelNumber(Number(event.key));
-    } else if (event.key === 'Escape' || event.key === 'Backspace') {
-      if (els.media && !els.media.hidden) returnHome();
     }
   });
 }
 
-/** Recharge les chaînes (pages + listes) depuis Mire. */
+/** Recharge les chaînes (pages + listes) et actualise le navigateur média s'il est ouvert. */
 async function refreshLibrary() {
   if (!state.client) return;
   const [pages, lists] = await Promise.all([state.client.pages.list(), state.client.lists.list()]);
   state.channels = buildChannels(pages, lists);
   renderChannels();
+
+  if (mediaView.isOpen()) {
+    const currentId = mediaView.getState().channel?.id;
+    const nextIdx = currentId ? state.channels.findIndex((c) => c.id === currentId) : -1;
+    if (nextIdx >= 0) {
+      await mediaView.refreshCurrentLevel(state.channels[nextIdx], nextIdx);
+    } else {
+      exitToHomeWithZoom();
+    }
+  }
 }
 
 /** Recharge les réglages du thème et applique les attributs visuels et audio correspondants. */
@@ -506,10 +564,13 @@ async function boot() {
     applyTranslations();
 
     const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    const reducedMotion = Boolean(motionQuery?.matches);
-    carousel.setReducedMotion(reducedMotion);
-    motionQuery?.addEventListener?.('change', (ev) => carousel.setReducedMotion(Boolean(ev.matches)));
-    bootSeq.start({ enabled: state.settings.bootStatic, reducedMotion });
+    state.reducedMotion = Boolean(motionQuery?.matches);
+    carousel.setReducedMotion(state.reducedMotion);
+    motionQuery?.addEventListener?.('change', (ev) => {
+      state.reducedMotion = Boolean(ev.matches);
+      carousel.setReducedMotion(state.reducedMotion);
+    });
+    bootSeq.start({ enabled: state.settings.bootStatic, reducedMotion: state.reducedMotion });
 
     const [pages, lists, playback, savedChannel] = await Promise.all([
       pagesPromise,
@@ -545,6 +606,7 @@ async function boot() {
       document.body.dataset.visible = String(state.visible);
       bootSeq.setVisible(state.visible);
       audio.setVisible(state.visible);
+      transition.setVisible(state.visible);
       syncCarouselVisibility();
       if (state.visible) {
         startClock();
@@ -553,6 +615,9 @@ async function boot() {
           state.playback = pb;
           renderPlayback();
         });
+        if (mediaView.isOpen()) {
+          mediaView.focusCurrent();
+        }
       } else {
         stopClock();
       }
@@ -563,19 +628,30 @@ async function boot() {
         bootSeq.skip();
         return;
       }
+      if (transition.isActive()) return;
+
+      if (mediaView.isOpen()) {
+        if (input.device === 'pad') {
+          const action = mapMediaPadAction(input.button);
+          if (action) mediaView.handleAction(action);
+        } else if (input.device === 'key') {
+          const action = mapMediaKeyAction({ key: String(input.key || ''), target: null });
+          if (action) mediaView.handleAction(action);
+        }
+        return;
+      }
+
       if (input.device === 'pad') {
-        if (input.button === 'left' || input.button === 'lb') handleDirection('left');
-        else if (input.button === 'right' || input.button === 'rb') handleDirection('right');
-        else if (input.button === 'up') handleDirection('up');
-        else if (input.button === 'down') handleDirection('down');
-        else if (input.button === 'a') handleDirection('ok');
-        else if (input.button === 'b') handleDirection('back');
+        if (input.button === 'left' || input.button === 'lb') handleHomeDirection('left');
+        else if (input.button === 'right' || input.button === 'rb') handleHomeDirection('right');
+        else if (input.button === 'up') handleHomeDirection('up');
+        else if (input.button === 'down') handleHomeDirection('down');
+        else if (input.button === 'a') handleHomeDirection('ok');
       } else if (input.device === 'key') {
         const lower = String(input.key || '').toLowerCase();
-        if (input.key === 'ArrowLeft' || lower === 'a') handleDirection('left');
-        else if (input.key === 'ArrowRight' || lower === 'd') handleDirection('right');
-        else if (input.key === 'Enter' || input.key === ' ') handleDirection('ok');
-        else if (input.key === 'Escape' || input.key === 'Backspace') handleDirection('back');
+        if (input.key === 'ArrowLeft' || lower === 'a') handleHomeDirection('left');
+        else if (input.key === 'ArrowRight' || lower === 'd') handleHomeDirection('right');
+        else if (input.key === 'Enter' || input.key === ' ') handleHomeDirection('ok');
         else if (/^[1-9]$/.test(input.key)) jumpToChannelNumber(Number(input.key));
       }
     });

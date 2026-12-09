@@ -74,13 +74,26 @@
       },
       "media": {
         "back": "Retour",
+        "browserLabel": "Navigateur des médias",
+        "breadcrumbLabel": "Chemin des dossiers",
         "empty": "Rien dans cette chaîne pour le moment.",
         "loading": "Chargement…",
+        "loadingMore": "Chargement de la suite…",
         "groupCount": "{count} éléments",
+        "itemsTotal": "{count} éléments",
+        "itemCounter": "ÉLÉMENT {current} / {total}",
         "position": "{current} / {total}",
         "play": "Ouvrir",
+        "openVideo": "Lire",
+        "openGroup": "Ouvrir le dossier",
         "edit": "Modifier les infos",
-        "unavailable": "Indisponible"
+        "unavailable": "Indisponible",
+        "previewTag": "APERÇU // CH-{channel}",
+        "folderTag": "DOSSIER // CH-{channel}",
+        "folderBadge": "DOSSIER",
+        "vhsTape": "VHS // HI-FI",
+        "noOverview": "Aucun résumé disponible pour cet élément.",
+        "hint": "Flèches pour naviguer · Entrée pour ouvrir · E pour modifier · Échap retour"
       },
       "kind": {
         "file": "Fichier",

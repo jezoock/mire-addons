@@ -74,14 +74,44 @@
         </div>
       </main>
 
-      <section id="crt-media" class="crt-media" hidden aria-label="Channel">
+      <section id="crt-media" class="crt-media" hidden data-i18n-aria="media.browserLabel" aria-label="Media browser">
         <div class="crt-media-head">
-          <button id="crt-media-back" type="button" class="crt-btn" data-i18n="media.back">Back</button>
-          <h2 id="crt-media-title" class="crt-media-title"></h2>
+          <button id="crt-media-back" type="button" class="crt-btn crt-media-back">
+            <span aria-hidden="true">&#9664;</span>
+            <span data-btn-text data-i18n="media.back">Back</span>
+          </button>
+          <nav class="crt-media-trail" data-i18n-aria="media.breadcrumbLabel" aria-label="Folder trail">
+            <ol id="crt-media-crumbs" class="crt-media-crumbs"></ol>
+          </nav>
           <span id="crt-media-count" class="crt-media-count"></span>
         </div>
-        <ul id="crt-media-list" class="crt-media-list"></ul>
-        <p id="crt-media-empty" class="crt-empty" hidden data-i18n="media.empty">Nothing in this channel yet.</p>
+
+        <div class="crt-media-workspace">
+          <div class="crt-media-grid-wrap">
+            <ul id="crt-media-grid" class="crt-media-grid" role="listbox" tabindex="-1"></ul>
+            <p id="crt-media-empty" class="crt-empty crt-media-empty" hidden data-i18n="media.empty">Nothing in this channel yet.</p>
+            <div id="crt-media-more-indicator" class="crt-media-more" hidden data-i18n="media.loadingMore">Loading more items…</div>
+          </div>
+
+          <aside id="crt-media-detail" class="crt-media-detail" aria-live="polite">
+            <div id="crt-detail-tag" class="crt-detail-tag">PREVIEW // CH-01</div>
+            <div id="crt-detail-visual" class="crt-detail-visual"></div>
+            <h2 id="crt-detail-title" class="crt-detail-title">—</h2>
+            <div id="crt-detail-chips" class="crt-detail-chips"></div>
+            <p id="crt-detail-overview" class="crt-detail-overview"></p>
+            <div class="crt-detail-actions">
+              <button id="crt-detail-open" type="button" class="crt-btn crt-btn-primary">
+                <span aria-hidden="true">&#9654;</span>
+                <span data-btn-text data-i18n="media.play">Open</span>
+              </button>
+              <button id="crt-detail-edit" type="button" class="crt-btn">
+                <span aria-hidden="true">&#9998;</span>
+                <span data-btn-text data-i18n="media.edit">Edit info</span>
+              </button>
+            </div>
+            <p id="crt-media-hint" class="crt-media-hint" data-i18n="media.hint">Arrows to move · Enter to open · E to edit · Esc back</p>
+          </aside>
+        </div>
       </section>
 
       <footer id="crt-osd-bottom" class="crt-osd-bottom">
@@ -96,6 +126,8 @@
           <button id="crt-vcr-stop" type="button" class="crt-btn crt-btn-deck" data-playback="stop" data-i18n="vcr.stop">STOP</button>
         </div>
       </footer>
+
+      <canvas id="crt-warp-canvas" class="crt-warp-canvas" hidden aria-hidden="true"></canvas>
 
       <div id="crt-boot" class="crt-boot" hidden aria-hidden="true">
         <canvas id="crt-boot-canvas" class="crt-boot-canvas" aria-hidden="true"></canvas>

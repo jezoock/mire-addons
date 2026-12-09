@@ -74,13 +74,26 @@
       },
       "media": {
         "back": "Back",
+        "browserLabel": "Media browser",
+        "breadcrumbLabel": "Folder trail",
         "empty": "Nothing in this channel yet.",
         "loading": "Loading…",
+        "loadingMore": "Loading more items…",
         "groupCount": "{count} items",
+        "itemsTotal": "{count} items",
+        "itemCounter": "ITEM {current} / {total}",
         "position": "{current} / {total}",
         "play": "Open",
+        "openVideo": "Play",
+        "openGroup": "Open folder",
         "edit": "Edit info",
-        "unavailable": "Unavailable"
+        "unavailable": "Unavailable",
+        "previewTag": "PREVIEW // CH-{channel}",
+        "folderTag": "FOLDER // CH-{channel}",
+        "folderBadge": "FOLDER",
+        "vhsTape": "VHS // HI-FI",
+        "noOverview": "No summary available for this item yet.",
+        "hint": "Arrows to move · Enter to open · E to edit · Esc back"
       },
       "kind": {
         "file": "File",
