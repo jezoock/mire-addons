@@ -1,0 +1,48 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.theme.crt90",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "themes": [
+      {
+        "id": "crt90",
+        "file": "theme.json",
+        "entry": "dist/index.html"
+      }
+    ]
+  },
+  "settings": [
+    {
+      "key": "phosphor",
+      "type": "choice",
+      "default": "trinitron",
+      "options": ["trinitron", "green", "amber"]
+    },
+    {
+      "key": "scanlines",
+      "type": "choice",
+      "default": "medium",
+      "options": ["off", "subtle", "medium", "strong"]
+    },
+    {
+      "key": "curvature",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "bootStatic",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "sound",
+      "type": "toggle",
+      "default": true
+    }
+  ],
+  "i18n": "i18n/"
+}

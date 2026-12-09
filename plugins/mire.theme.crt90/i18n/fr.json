@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Thème CRT 90",
+      "description": "Une apparence de téléviseur des années 90 pour Mire : écran bombé, sélecteur de chaînes en 3D et barre façon magnétoscope."
+    },
+    "themes": {
+      "crt90": {
+        "name": "CRT 90",
+        "description": "Téléviseur cathodique des années 90 avec lignes d’écran, anneau de chaînes en 3D et lecteur façon cassette."
+      }
+    },
+    "settings": {
+      "phosphor": {
+        "label": "Couleur de l’écran",
+        "options": {
+          "trinitron": "Télé couleur",
+          "green": "Écran vert",
+          "amber": "Écran ambre"
+        }
+      },
+      "scanlines": {
+        "label": "Lignes de l’écran",
+        "options": {
+          "off": "Désactivées",
+          "subtle": "Légères",
+          "medium": "Moyennes",
+          "strong": "Marquées"
+        }
+      },
+      "curvature": {
+        "label": "Écran en verre bombé"
+      },
+      "bootStatic": {
+        "label": "Neige au démarrage"
+      },
+      "sound": {
+        "label": "Clics et souffle du téléviseur"
+      }
+    },
+    "ui": {
+      "title": "CRT 90 — Mire",
+      "boot": {
+        "noSignal": "AUCUN SIGNAL",
+        "tuning": "RECHERCHE DU CANAL…",
+        "locked": "SIGNAL CALÉ",
+        "skip": "Passer"
+      },
+      "osd": {
+        "av": "AV-1",
+        "stereo": "STÉRÉO",
+        "channel": "CH {channel}",
+        "items": "{count} éléments"
+      },
+      "carousel": {
+        "title": "Chaînes",
+        "hint": "Gauche/Droite pour tourner, OK pour ouvrir",
+        "empty": "Aucune chaîne disponible pour le moment."
+      },
+      "media": {
+        "back": "Retour",
+        "empty": "Rien dans cette chaîne pour le moment.",
+        "loading": "Chargement…",
+        "groupCount": "{count} éléments",
+        "position": "{current} / {total}",
+        "play": "Ouvrir",
+        "edit": "Modifier les infos",
+        "unavailable": "Indisponible"
+      },
+      "kind": {
+        "file": "Fichier",
+        "site": "Site web",
+        "game": "Jeu",
+        "program": "Programme",
+        "stream": "Flux"
+      },
+      "screen": {
+        "search": "Recherche",
+        "centre": "Centre",
+        "explorer": "Dossiers",
+        "settings": "Réglages"
+      },
+      "vcr": {
+        "play": "LECTURE",
+        "pause": "PAUSE",
+        "stop": "ARRÊT",
+        "idle": "VEILLE"
+      },
+      "search": {
+        "placeholder": "Chercher dans toutes les chaînes…",
+        "empty": "Aucun résultat pour « {query} ».",
+        "results": "{count} résultats"
+      },
+      "status": {
+        "connecting": "Connexion à Mire…",
+        "opening": "Ouverture…",
+        "notFound": "Cet élément est introuvable.",
+        "failed": "L’action n’a pas pu aboutir."
+      }
+    }
+  }
+}
