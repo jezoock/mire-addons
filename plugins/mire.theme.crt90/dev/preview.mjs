@@ -1,14 +1,15 @@
 /**
  * Hôte simulé Mire v2 pour le développement local du thème CRT 90.
- * Implémente la poignée de main `MessageChannel`, les méthodes v2 et la fenêtre d'entrée utilisateur.
+ * Implémente la poignée de main `MessageChannel`, des groupes imbriqués et une pagination par tranches.
  */
 import {
   THEME_API_VERSION,
   THEME_HANDSHAKE_KEY,
-  THEME_LIMITS,
   themeEvents,
   themeMethods,
 } from '../dist/mire-theme-api.mjs';
+
+const SLICE_SIZE = 12;
 
 const frame = document.getElementById('theme-frame');
 const logEl = document.getElementById('host-log');
@@ -18,12 +19,14 @@ const ctrlScanlines = document.getElementById('ctrl-scanlines');
 const ctrlCurvature = document.getElementById('ctrl-curvature');
 const ctrlBootStatic = document.getElementById('ctrl-boot-static');
 const ctrlSound = document.getElementById('ctrl-sound');
+const ctrlNoInput = document.getElementById('ctrl-no-input');
 const btnVisible = document.getElementById('btn-visible');
 
 const host = {
   port: null,
   language: 'fr',
   visible: true,
+  simulateNoInput: false,
   lastInputAt: Date.now(),
   extraRevision: 0,
   settings: {
@@ -75,53 +78,206 @@ const PAGE_ICONS = {
   streaming: 'stream',
 };
 
+/** Construit un lot de cassettes Action 90s paginées (>24 éléments) pour tester le curseur `next`. */
+function buildActionCatalog() {
+  const featured = [
+    {
+      id: 'el-t2',
+      name: 'Terminator 2: Judgment Day',
+      kind: 'file',
+      tags: ['action', 'cyber', 'vhs'],
+      infos: {
+        year: 1991,
+        duration: '137 min',
+        genres: ['Action', 'Sci-Fi'],
+        rating: 8.6,
+        overview: 'Un cyborg reprogrammé traverse le temps pour protéger le jeune John Connor face au modèle T-1000.',
+      },
+      added: 1700000200000,
+    },
+    {
+      id: 'el-lost-tape',
+      name: 'Cassette introuvable (demo)',
+      kind: 'file',
+      tags: ['archive'],
+      infos: {
+        year: 1994,
+        genres: ['Démo'],
+        overview: 'Exemple de cassette dont la source locale est actuellement débranchée.',
+      },
+      added: 1700000300000,
+      unavailable: true,
+    },
+    {
+      id: 'el-point-break',
+      name: 'Point Break (1991)',
+      kind: 'file',
+      tags: ['thriller', '90s'],
+      infos: {
+        year: 1991,
+        duration: '122 min',
+        genres: ['Action', 'Crime'],
+        rating: 7.3,
+        overview: 'Un agent du FBI infiltre une bande de surfeurs soupçonnés de braquer des banques sous les masques des anciens présidents.',
+      },
+      added: 1700000310000,
+    },
+    {
+      id: 'el-speed',
+      name: 'Speed (1994)',
+      kind: 'file',
+      tags: ['action', 'bus'],
+      infos: {
+        year: 1994,
+        duration: '116 min',
+        genres: ['Action', 'Thriller'],
+        rating: 7.3,
+        overview: 'Un bus urbain piégé explose si sa vitesse descend sous les 50 miles à l’heure dans les rues de Los Angeles.',
+      },
+      added: 1700000320000,
+    },
+  ];
+
+  const titles = [
+    ['True Lies', 1994, '141 min', 7.3],
+    ['Die Hard with a Vengeance', 1995, '128 min', 7.6],
+    ['Heat', 1995, '170 min', 8.3],
+    ['The Rock', 1996, '136 min', 7.4],
+    ['Face/Off', 1997, '138 min', 7.3],
+    ['Con Air', 1997, '115 min', 6.9],
+    ['The Fifth Element', 1997, '126 min', 7.6],
+    ['Ronin', 1998, '122 min', 7.2],
+    ['Blade', 1998, '120 min', 7.1],
+    ['The Matrix', 1999, '136 min', 8.7],
+    ['Total Recall', 1990, '113 min', 7.5],
+    ['Cliffhanger', 1993, '112 min', 6.5],
+    ['Demolition Man', 1993, '115 min', 6.7],
+    ['GoldenEye', 1995, '130 min', 7.2],
+    ['Bad Boys', 1995, '119 min', 6.8],
+    ['Eraser', 1996, '115 min', 6.1],
+    ['Broken Arrow', 1996, '108 min', 6.1],
+    ['Starship Troopers', 1997, '129 min', 7.3],
+    ['Enemy of the State', 1998, '132 min', 7.3],
+    ['Rush Hour', 1998, '98 min', 7.0],
+    ['The Fugitive', 1993, '130 min', 7.8],
+    ['Hard Boiled', 1992, '128 min', 7.7],
+    ['Lethal Weapon 3', 1992, '118 min', 6.7],
+    ['Stargate', 1994, '121 min', 7.0],
+  ];
+
+  const extra = titles.map(([name, year, duration, rating], idx) => ({
+    id: `el-action-${idx + 5}`,
+    name: `${name} (${year})`,
+    kind: 'file',
+    tags: ['action', '90s-vhs', `k7-${String(idx + 5).padStart(2, '0')}`],
+    infos: {
+      year,
+      duration,
+      genres: ['Action', 'Vidéoclub'],
+      rating,
+      overview: `Édition cassette VHS Hi-Fi Stéréo (${year}) — bande magnétique restaurée pour le banc d’essai CRT 90.`,
+    },
+    added: 1700000330000 + idx * 1000,
+  }));
+
+  return [...featured, ...extra];
+}
+
 const MOCK_LIBRARY = {
   movies: {
     groups: [
       {
         ref: 'movies:scifi',
         name: 'Sci-Fi & Cyberpunk',
-        elements: [
+        groups: [
           {
-            id: 'el-blade-runner',
-            name: 'Blade Runner (1982)',
-            kind: 'file',
-            tags: ['scifi', '90s-vhs'],
-            infos: { year: 1982, duration: '117 min' },
-            added: 1700000000000,
+            ref: 'movies:scifi:classics',
+            name: 'Classiques 80s–90s',
+            elements: [
+              {
+                id: 'el-blade-runner',
+                name: 'Blade Runner (1982)',
+                kind: 'file',
+                tags: ['scifi', 'noir', '90s-vhs'],
+                infos: {
+                  year: 1982,
+                  duration: '117 min',
+                  genres: ['Science-Fiction', 'Néo-Noir'],
+                  rating: 8.1,
+                  overview: 'Los Angeles, novembre 2019 : Rick Deckard traque quatre réplicants échappés sous une pluie néon incessante.',
+                },
+                added: 1700000000000,
+              },
+              {
+                id: 'el-tron',
+                name: 'TRON (1982)',
+                kind: 'file',
+                tags: ['vector', 'arcade'],
+                infos: {
+                  year: 1982,
+                  duration: '96 min',
+                  genres: ['Science-Fiction', 'Aventure'],
+                  rating: 6.7,
+                  overview: 'Un programmeur est numérisé à l’intérieur d’un ordinateur central peuplé de grilles lumineuses et de motos-lumière.',
+                },
+                added: 1700000050000,
+              },
+              {
+                id: 'el-robocop',
+                name: 'RoboCop (1987)',
+                kind: 'file',
+                tags: ['cyberpunk', 'vhs'],
+                infos: {
+                  year: 1987,
+                  duration: '102 min',
+                  genres: ['Action', 'Science-Fiction'],
+                  rating: 7.6,
+                  overview: 'Dans un Détroit dystopique, un policier grièvement blessé devient le premier agent cybernétique d’OCP.',
+                },
+                added: 1700000060000,
+              },
+            ],
           },
           {
-            id: 'el-akira',
-            name: 'Akira (1988)',
-            kind: 'file',
-            tags: ['animation', 'scifi'],
-            infos: { year: 1988, duration: '124 min' },
-            added: 1700000100000,
+            ref: 'movies:scifi:anime',
+            name: 'Animation Culte',
+            elements: [
+              {
+                id: 'el-akira',
+                name: 'Akira (1988)',
+                kind: 'file',
+                tags: ['animation', 'cyberpunk'],
+                infos: {
+                  year: 1988,
+                  duration: '124 min',
+                  genres: ['Animation', 'Science-Fiction'],
+                  rating: 8.0,
+                  overview: 'À Néo-Tokyo en 2019, Kaneda tente de sauver son ami Tetsuo dont les pouvoirs télékinétiques s’emballent.',
+                },
+                added: 1700000100000,
+              },
+              {
+                id: 'el-gits',
+                name: 'Ghost in the Shell (1995)',
+                kind: 'file',
+                tags: ['animation', 'cyber'],
+                infos: {
+                  year: 1995,
+                  duration: '83 min',
+                  genres: ['Animation', 'Cyberpunk'],
+                  rating: 7.9,
+                  overview: 'La major Motoko Kusanagi enquête sur le Puppet Master, un pirate fantôme capable de réécrire les esprits.',
+                },
+                added: 1700000120000,
+              },
+            ],
           },
         ],
       },
       {
         ref: 'movies:action',
-        name: 'Action 90s',
-        elements: [
-          {
-            id: 'el-t2',
-            name: 'Terminator 2: Judgment Day',
-            kind: 'file',
-            tags: ['action', 'scifi'],
-            infos: { year: 1991, duration: '137 min' },
-            added: 1700000200000,
-          },
-          {
-            id: 'el-lost-tape',
-            name: 'Cassette introuvable (demo)',
-            kind: 'file',
-            tags: [],
-            infos: {},
-            added: 1700000300000,
-            unavailable: true,
-          },
-        ],
+        name: 'Action 90s (28 K7)',
+        elements: buildActionCatalog(),
       },
     ],
   },
@@ -133,18 +289,34 @@ const MOCK_LIBRARY = {
         elements: [
           {
             id: 'el-xf-s01e01',
-            name: 'S01E01 — Pilot',
+            name: 'Pilot — Nous ne sommes pas seuls',
             kind: 'file',
-            tags: ['mystery'],
-            infos: { year: 1993 },
+            tags: ['mystery', '90s-tv'],
+            infos: {
+              year: 1993,
+              season: 1,
+              episode: 1,
+              duration: '48 min',
+              genres: ['Mystère', 'Science-Fiction'],
+              rating: 8.3,
+              overview: 'L’agent Dana Scully est affectée au bureau des affaires non classées auprès de Fox Mulder.',
+            },
             added: 1700000400000,
           },
           {
             id: 'el-xf-s01e02',
-            name: 'S01E02 — Deep Throat',
+            name: 'Deep Throat — Gorge profonde',
             kind: 'file',
-            tags: ['mystery'],
-            infos: { year: 1993 },
+            tags: ['mystery', 'conspiracy'],
+            infos: {
+              year: 1993,
+              season: 1,
+              episode: 2,
+              duration: '45 min',
+              genres: ['Mystère', 'Thriller'],
+              rating: 8.1,
+              overview: 'Un informateur mystérieux met Mulder sur la piste d’essais d’appareils militaires secrets.',
+            },
             added: 1700000500000,
           },
         ],
@@ -152,22 +324,69 @@ const MOCK_LIBRARY = {
     ],
   },
   music: {
-    elements: [
+    groups: [
       {
-        id: 'el-daft',
-        name: 'Daft Punk — Homework (1997)',
-        kind: 'file',
-        tags: ['electronic'],
-        infos: { year: 1997 },
-        added: 1700000600000,
+        ref: 'music:daft',
+        name: 'Daft Punk',
+        groups: [
+          {
+            ref: 'music:daft:homework',
+            name: 'Homework (1997)',
+            elements: [
+              {
+                id: 'el-daft-alive',
+                name: 'Da Funk',
+                kind: 'file',
+                tags: ['french-touch', 'cassette'],
+                infos: {
+                  year: 1997,
+                  duration: '5 min',
+                  artist: 'Daft Punk',
+                  album: 'Homework',
+                  genres: ['Électronique', 'House'],
+                  overview: 'Ligne de basse TB-303 acide emblématique de la scène électronique française de 1995–1997.',
+                },
+                added: 1700000600000,
+              },
+              {
+                id: 'el-daft-around',
+                name: 'Around the World',
+                kind: 'file',
+                tags: ['french-touch', '90s'],
+                infos: {
+                  year: 1997,
+                  duration: '7 min',
+                  artist: 'Daft Punk',
+                  album: 'Homework',
+                  genres: ['Électronique', 'Funk'],
+                  overview: 'Boucle vocoder hypnotique et ligne de basse disco tournée à l’ère MTV Europe.',
+                },
+                added: 1700000650000,
+              },
+            ],
+          },
+        ],
       },
       {
-        id: 'el-kavinsky',
-        name: 'Nightcall — Synthwave Mix',
-        kind: 'file',
-        tags: ['synthwave'],
-        infos: { year: 2010 },
-        added: 1700000700000,
+        ref: 'music:synth',
+        name: 'Synthwave & Bandes Originales',
+        elements: [
+          {
+            id: 'el-kavinsky',
+            name: 'Nightcall — Synthwave Mix',
+            kind: 'file',
+            tags: ['synthwave', 'night'],
+            infos: {
+              year: 2010,
+              duration: '4 min',
+              artist: 'Kavinsky',
+              album: 'OutRun',
+              genres: ['Synthwave', 'Électronique'],
+              overview: 'Synthés analogiques nocturnes taillés pour une virée sur autoroute illuminée au néon.',
+            },
+            added: 1700000700000,
+          },
+        ],
       },
     ],
   },
@@ -177,9 +396,25 @@ const MOCK_LIBRARY = {
         id: 'el-photo-1',
         name: 'Tokyo Neon 1994',
         kind: 'file',
-        tags: ['photo'],
-        infos: { year: 1994 },
+        tags: ['photo', 'akihabara'],
+        infos: {
+          year: 1994,
+          genres: ['Photographie'],
+          overview: 'Archives diapositives 35 mm des ruelles d’Akihabara et de Shinjuku sous la pluie.',
+        },
         added: 1700000800000,
+      },
+      {
+        id: 'el-photo-2',
+        name: 'Salon Hi-Fi Trinitron (1992)',
+        kind: 'file',
+        tags: ['photo', 'crt'],
+        infos: {
+          year: 1992,
+          genres: ['Archives'],
+          overview: 'Catalogue constructeur Sony PVM / Trinitron 29 pouces avec décodeur stéréo Nicam.',
+        },
+        added: 1700000850000,
       },
     ],
   },
@@ -189,8 +424,13 @@ const MOCK_LIBRARY = {
         id: 'el-chrono',
         name: 'Chrono Trigger (SNES)',
         kind: 'game',
-        tags: ['rpg', 'snes'],
-        infos: { year: 1995 },
+        tags: ['rpg', 'snes', '16-bit'],
+        infos: {
+          year: 1995,
+          genres: ['RPG', 'Aventure'],
+          rating: 9.5,
+          overview: 'Un voyage à travers sept époques pour empêcher la chute de la planète en 1999.',
+        },
         added: 1700000900000,
       },
       {
@@ -198,7 +438,12 @@ const MOCK_LIBRARY = {
         name: 'DOOM (1993)',
         kind: 'program',
         tags: ['fps', 'dos'],
-        infos: { year: 1993 },
+        infos: {
+          year: 1993,
+          genres: ['Action', 'FPS'],
+          rating: 9.0,
+          overview: 'Courez dans les bases martiennes de l’UAC en rendu raycasting 320×200.',
+        },
         added: 1700001000000,
       },
     ],
@@ -209,8 +454,11 @@ const MOCK_LIBRARY = {
         id: 'el-tv-arte',
         name: 'ARTE Direct',
         kind: 'stream',
-        tags: ['live'],
-        infos: {},
+        tags: ['live', 'culture'],
+        infos: {
+          genres: ['Direct TV', 'Culture'],
+          overview: 'Flux direct européen : documentaires, cinéma d’auteur et concerts nocturnes.',
+        },
         added: 1700001100000,
       },
       {
@@ -218,7 +466,10 @@ const MOCK_LIBRARY = {
         name: 'MTV 90s Classics',
         kind: 'stream',
         tags: ['music', 'live'],
-        infos: {},
+        infos: {
+          genres: ['Musique', 'Direct TV'],
+          overview: 'Clips musicaux et émissions cultes des années 90 en diffusion continue.',
+        },
         added: 1700001200000,
       },
     ],
@@ -229,8 +480,11 @@ const MOCK_LIBRARY = {
         id: 'el-web-archive',
         name: 'Internet Archive',
         kind: 'site',
-        tags: ['archive'],
-        infos: {},
+        tags: ['archive', 'web'],
+        infos: {
+          genres: ['Portail Web'],
+          overview: 'Bibliothèque numérique ouverte regroupant films du domaine public, logiciels rétro et concerts.',
+        },
         added: 1700001300000,
       },
     ],
@@ -243,15 +497,40 @@ function log(direction, payload) {
   logEl.textContent = (line + logEl.textContent).slice(0, 12000);
 }
 
-function allElements() {
-  const out = [];
-  for (const [page, data] of Object.entries(MOCK_LIBRARY)) {
-    for (const el of data.elements ?? []) out.push({ page, ...el });
-    for (const grp of data.groups ?? []) {
-      for (const el of grp.elements) out.push({ page, ...el });
-    }
+function walkGroup(group, page, outElements, outGroups) {
+  outGroups.push({ page, group });
+  for (const el of group.elements ?? []) {
+    outElements.push({ page, ...el });
   }
-  return out;
+  for (const sub of group.groups ?? []) {
+    walkGroup(sub, page, outElements, outGroups);
+  }
+}
+
+function indexLibrary() {
+  const elements = [];
+  const groups = [];
+  for (const [page, data] of Object.entries(MOCK_LIBRARY)) {
+    for (const el of data.elements ?? []) elements.push({ page, ...el });
+    for (const grp of data.groups ?? []) walkGroup(grp, page, elements, groups);
+  }
+  return { elements, groups };
+}
+
+function allElements() {
+  return indexLibrary().elements;
+}
+
+function countGroupItems(group) {
+  if (Array.isArray(group.groups)) return group.groups.length;
+  return (group.elements ?? []).length;
+}
+
+function paginateSlice(list, cursor) {
+  const offset = cursor ? Math.max(0, Number.parseInt(cursor, 10) || 0) : 0;
+  const slice = list.slice(offset, offset + SLICE_SIZE);
+  const next = offset + SLICE_SIZE < list.length ? String(offset + SLICE_SIZE) : null;
+  return { slice, total: list.length, next };
 }
 
 function getPages() {
@@ -290,7 +569,7 @@ function emit(name, data) {
 
 function requireActiveAndInput() {
   if (!host.visible) throw 'inactive';
-  if (Date.now() - host.lastInputAt > THEME_LIMITS.inputWindow) throw 'no-input';
+  if (host.simulateNoInput) throw 'no-input';
 }
 
 function handleCall(method, args) {
@@ -305,11 +584,11 @@ function handleCall(method, args) {
       return getLists();
     case 'tags.list':
       return [
-        { id: 'scifi', name: 'Sci-Fi', count: 2 },
+        { id: 'scifi', name: 'Sci-Fi', count: 5 },
         { id: 'live', name: 'Live', count: 2 },
       ];
     case 'pages.level': {
-      const [page, group] = args;
+      const [page, groupRef, cursor] = args;
       if (page === 'list:favorites') {
         const items = allElements().slice(0, 2);
         return { page, total: items.length, next: null, kind: 'elements', elements: items };
@@ -320,17 +599,23 @@ function handleCall(method, args) {
       }
       const data = MOCK_LIBRARY[page];
       if (!data) return null;
-      if (group) {
-        const found = (data.groups ?? []).find((g) => g.ref === group);
+
+      let node = data;
+      if (groupRef) {
+        const found = indexLibrary().groups.find((entry) => entry.page === page && entry.group.ref === groupRef);
         if (!found) return null;
-        return { page, total: found.elements.length, next: null, kind: 'elements', elements: found.elements };
+        node = found.group;
       }
-      if (data.groups) {
-        const groups = data.groups.map((g) => ({ ref: g.ref, name: g.name, count: g.elements.length }));
-        return { page, total: groups.length, next: null, kind: 'groups', groups };
+
+      if (Array.isArray(node.groups)) {
+        const mapped = node.groups.map((g) => ({ ref: g.ref, name: g.name, count: countGroupItems(g) }));
+        const { slice, total, next } = paginateSlice(mapped, cursor);
+        return { page, total, next, kind: 'groups', groups: slice };
       }
-      const elements = data.elements ?? [];
-      return { page, total: elements.length, next: null, kind: 'elements', elements };
+
+      const elements = node.elements ?? [];
+      const { slice, total, next } = paginateSlice(elements, cursor);
+      return { page, total, next, kind: 'elements', elements: slice };
     }
     case 'elements.get': {
       const [id] = args;
@@ -342,11 +627,12 @@ function handleCall(method, args) {
       const found = allElements().find((e) => e.id === id);
       if (!found) return false;
       if (found.kind === 'file' || found.kind === 'stream') {
+        const isMusic = found.page === 'music' || Boolean(found.infos?.artist);
         host.playback = {
-          kind: found.id === 'el-daft' || found.id === 'el-kavinsky' ? 'music' : 'video',
+          kind: isMusic ? 'music' : 'video',
           playing: true,
           position: 0,
-          duration: 3600,
+          duration: isMusic ? 320 : 5400,
           volume: host.playback.volume,
           title: found.name,
         };
@@ -453,6 +739,10 @@ ctrlLang.addEventListener('change', () => {
   emit('language.changed');
 });
 
+ctrlNoInput?.addEventListener('change', () => {
+  host.simulateNoInput = Boolean(ctrlNoInput.checked);
+});
+
 function updateSettings() {
   host.settings = {
     phosphor: ctrlPhosphor.value,
@@ -493,10 +783,13 @@ document.getElementById('btn-pages-changed').addEventListener('click', () => {
 for (const [id, button] of [
   ['btn-pad-left', 'left'],
   ['btn-pad-right', 'right'],
+  ['btn-pad-up', 'up'],
+  ['btn-pad-down', 'down'],
   ['btn-pad-a', 'a'],
   ['btn-pad-b', 'b'],
+  ['btn-pad-x', 'x'],
 ]) {
-  document.getElementById(id).addEventListener('click', () => {
+  document.getElementById(id)?.addEventListener('click', () => {
     host.lastInputAt = Date.now();
     emit('input', { device: 'pad', button, repeat: false });
   });

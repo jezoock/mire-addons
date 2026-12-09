@@ -2,7 +2,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { lstatSync, readdirSync, readFileSync } from 'node:fs';
+import { lstatSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MessageChannel } from 'node:worker_threads';
@@ -62,9 +63,9 @@ function extractVars(str) {
   return [...str.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 }
 
-function hashDist() {
+function hashDir(dir = DIST_DIR) {
   const map = new Map();
-  for (const { rel, full } of walkFiles(DIST_DIR)) {
+  for (const { rel, full } of walkFiles(dir)) {
     const hash = createHash('sha256').update(readFileSync(full)).digest('hex');
     map.set(rel, hash);
   }
@@ -165,16 +166,27 @@ describe('mire.theme.crt90 — manifeste, thème et i18n', () => {
 describe('mire.theme.crt90 — construction, CSP et paquet', () => {
   it('produit une sortie déterministe et idempotente sous SOURCE_DATE_EPOCH=315532800', () => {
     const env = { ...process.env, SOURCE_DATE_EPOCH: '315532800' };
-    execFileSync(process.execPath, ['build.mjs'], { cwd: PLUGIN_DIR, env });
-    const first = hashDist();
-    execFileSync(process.execPath, ['build.mjs'], { cwd: PLUGIN_DIR, env });
-    const second = hashDist();
+    // Construit dans deux dossiers temporaires isolés pour ne jamais supprimer `dist/` pendant
+    // que les autres suites (`node --test` en parallèle) lisent ou importent les fichiers construits.
+    const tmpBase = mkdtempSync(path.join(tmpdir(), 'crt90-build-'));
+    const out1 = path.join(tmpBase, 'run1');
+    const out2 = path.join(tmpBase, 'run2');
+    try {
+      execFileSync(process.execPath, ['build.mjs', '--out', out1], { cwd: PLUGIN_DIR, env });
+      execFileSync(process.execPath, ['build.mjs', '--out', out2], { cwd: PLUGIN_DIR, env });
+      const first = hashDir(out1);
+      const second = hashDir(out2);
+      const current = hashDir(DIST_DIR);
 
-    assert.deepEqual([...first.entries()], [...second.entries()]);
-    assert.ok(first.has('index.html'));
-    assert.ok(first.has('mire-theme-api.mjs'));
-    assert.ok(first.has('mire-theme-client.mjs'));
-    assert.ok(first.has('catalogs.mjs'));
+      assert.deepEqual([...first.entries()], [...second.entries()]);
+      assert.deepEqual([...first.entries()], [...current.entries()]);
+      assert.ok(first.has('index.html'));
+      assert.ok(first.has('mire-theme-api.mjs'));
+      assert.ok(first.has('mire-theme-client.mjs'));
+      assert.ok(first.has('catalogs.mjs'));
+    } finally {
+      rmSync(tmpBase, { recursive: true, force: true });
+    }
   });
 
   it('respecte strictement la CSP Mire dans dist/ et ne contient aucun lien symbolique', () => {
