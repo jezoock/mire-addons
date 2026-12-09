@@ -463,6 +463,17 @@ btnVisible.addEventListener('click', () => {
   emit('view.changed', { visible: host.visible });
 });
 
+document.getElementById('btn-replay-boot').addEventListener('click', () => {
+  host.lastInputAt = Date.now();
+  host.port?.close?.();
+  host.port = null;
+  log('HOST', { action: 'replay-boot', settings: host.settings });
+  frame.src = 'about:blank';
+  requestAnimationFrame(() => {
+    frame.src = '../dist/index.html';
+  });
+});
+
 document.getElementById('btn-pages-changed').addEventListener('click', () => {
   host.extraRevision += 1;
   emit('pages.changed');

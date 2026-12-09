@@ -47,13 +47,17 @@
       "title": "CRT 90 — Mire",
       "boot": {
         "noSignal": "AUCUN SIGNAL",
-        "tuning": "RECHERCHE DU CANAL…",
+        "tuning": "CALAGE CH-01…",
         "locked": "SIGNAL CALÉ",
+        "signal": "SIGNAL",
         "skip": "Passer"
       },
       "osd": {
         "av": "AV-1",
+        "brand": "MIRE CRT 90",
         "stereo": "STÉRÉO",
+        "spMode": "MODE SP",
+        "hifi": "STÉRÉO HI-FI",
         "channel": "CH {channel}",
         "items": "{count} éléments"
       },

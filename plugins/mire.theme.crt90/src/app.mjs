@@ -1,10 +1,14 @@
 /**
  * Point d'entrée du thème CRT 90 : poignée de main immédiate avec Mire (API v2),
- * chargement initial, abonnements aux événements et aperçu des chaînes dans le socle PR 1.
+ * séquence de démarrage cathodique avec neige TV, moteur audio Web Audio et OSD 90s.
  */
+import { createCrtAudio } from './audio.mjs';
+import { BOOT_PHASES, createBootSequence } from './boot.mjs';
 import { connect, ThemeApiError } from './mire-theme-client.mjs';
 import { applySettings, DEFAULT_SETTINGS, normalizeSettings } from './settings.mjs';
 import { t, useLanguage } from './texts.mjs';
+
+const MODIFIER_KEYS = new Set(['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'NumLock', 'ScrollLock', 'AltGraph']);
 
 const state = {
   client: null,
@@ -14,11 +18,21 @@ const state = {
   activeIndex: 0,
   playback: { kind: null, playing: false, position: 0, duration: null, volume: 1, title: null },
   statusTimer: null,
+  clockTimer: null,
 };
 
 const els = {
+  screen: document.getElementById('crt-screen'),
+  bootOverlay: document.getElementById('crt-boot'),
+  bootCanvas: document.getElementById('crt-boot-canvas'),
+  bootLabel: document.getElementById('crt-boot-label'),
+  bootSignal: document.getElementById('crt-boot-signal'),
+  bootSkip: document.getElementById('crt-boot-skip'),
   osdChannel: document.getElementById('crt-osd-channel'),
   osdItems: document.getElementById('crt-osd-items'),
+  clock: document.getElementById('crt-osd-clock'),
+  clockHh: document.getElementById('crt-osd-clock-hh'),
+  clockMm: document.getElementById('crt-osd-clock-mm'),
   home: document.getElementById('crt-home'),
   channelList: document.getElementById('crt-channel-list'),
   carouselEmpty: document.getElementById('crt-carousel-empty'),
@@ -34,9 +48,53 @@ const els = {
   status: document.getElementById('crt-status'),
 };
 
+const audio = createCrtAudio({ enabled: DEFAULT_SETTINGS.sound });
+
+const bootSeq = createBootSequence({
+  overlay: els.bootOverlay,
+  canvas: els.bootCanvas,
+  screen: els.screen,
+  labelEl: els.bootLabel,
+  signalEl: els.bootSignal,
+  skipBtn: els.bootSkip,
+  getPhosphor: () => state.settings.phosphor,
+  t,
+  audio,
+  onComplete: () => {
+    if (!state.visible || els.home?.hidden) return;
+    if (document.activeElement === els.bootSkip || document.activeElement === document.body) {
+      const active = els.channelList?.querySelectorAll('.crt-channel-card')[state.activeIndex];
+      active?.focus();
+    }
+  },
+});
+
 /** Formate le numéro de chaîne sur 2 chiffres pour l'affichage OSD. */
 function formatChannelNumber(index) {
   return String(index + 1).padStart(2, '0');
+}
+
+/** Met à jour l'horloge OSD HH:MM (le séparateur clignote via CSS). */
+function renderClock() {
+  if (!els.clockHh || !els.clockMm) return;
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  if (els.clockHh.textContent !== hh) els.clockHh.textContent = hh;
+  if (els.clockMm.textContent !== mm) els.clockMm.textContent = mm;
+  els.clock?.setAttribute('aria-label', `${hh}:${mm}`);
+}
+
+function startClock() {
+  renderClock();
+  if (state.clockTimer) return;
+  state.clockTimer = setInterval(renderClock, 1000);
+}
+
+function stopClock() {
+  if (!state.clockTimer) return;
+  clearInterval(state.clockTimer);
+  state.clockTimer = null;
 }
 
 /** Affiche un message d'état temporaire sans bloquer l'interface. */
@@ -94,6 +152,7 @@ function renderPlayback() {
   }
   if (els.vcrToggle) {
     els.vcrToggle.textContent = pb.playing ? t('vcr.pause') : t('vcr.play');
+    els.vcrToggle.dataset.playing = String(Boolean(pb.kind && pb.playing));
   }
 }
 
@@ -114,7 +173,7 @@ function buildChannels(pages, lists) {
 }
 
 /** Met à jour la sélection active dans la liste des chaînes. */
-function selectChannel(index) {
+function selectChannel(index, { sound = false } = {}) {
   if (state.channels.length === 0) return;
   const max = state.channels.length - 1;
   state.activeIndex = Math.max(0, Math.min(max, index));
@@ -123,6 +182,7 @@ function selectChannel(index) {
     card.setAttribute('aria-selected', String(i === state.activeIndex));
   });
   renderOsd();
+  if (sound) audio.playChannelTick();
 }
 
 /** Affiche la liste des chaînes disponibles sur l'écran d'accueil. */
@@ -162,6 +222,7 @@ function renderChannels() {
     }
 
     btn.addEventListener('click', () => {
+      audio.unlock();
       selectChannel(index);
       void openChannel(ch);
     });
@@ -171,9 +232,10 @@ function renderChannels() {
   renderOsd();
 }
 
-/** Ouvre le premier niveau d'une chaîne pour le socle PR 1. */
+/** Ouvre le premier niveau d'une chaîne. */
 async function openChannel(channel, groupRef = null) {
   if (!state.client || !els.media || !els.home) return;
+  audio.playSelect();
   els.home.hidden = true;
   els.media.hidden = false;
   if (els.mediaTitle) els.mediaTitle.textContent = channel.name;
@@ -220,7 +282,10 @@ function renderMediaLevel(channel, level) {
       openBtn.type = 'button';
       openBtn.className = 'crt-btn';
       openBtn.textContent = t('media.play');
-      openBtn.addEventListener('click', () => void openChannel(channel, entry.ref));
+      openBtn.addEventListener('click', () => {
+        audio.unlock();
+        void openChannel(channel, entry.ref);
+      });
       card.append(meta, openBtn);
     } else {
       const meta = document.createElement('span');
@@ -234,13 +299,21 @@ function renderMediaLevel(channel, level) {
       playBtn.className = 'crt-btn';
       playBtn.textContent = t('media.play');
       playBtn.disabled = Boolean(entry.unavailable);
-      playBtn.addEventListener('click', () => void invokeAction(() => state.client.elements.open(entry.id)));
+      playBtn.addEventListener('click', () => {
+        audio.unlock();
+        audio.playSelect();
+        void invokeAction(() => state.client.elements.open(entry.id));
+      });
 
       const editBtn = document.createElement('button');
       editBtn.type = 'button';
       editBtn.className = 'crt-btn';
       editBtn.textContent = t('media.edit');
-      editBtn.addEventListener('click', () => void invokeAction(() => state.client.elements.edit(entry.id)));
+      editBtn.addEventListener('click', () => {
+        audio.unlock();
+        audio.playSelect();
+        void invokeAction(() => state.client.elements.edit(entry.id));
+      });
 
       actions.append(playBtn, editBtn);
       card.append(meta, actions);
@@ -262,6 +335,7 @@ async function invokeAction(fn) {
 
 /** Revient à la liste des chaînes. */
 function returnHome() {
+  audio.playBack();
   if (els.media) els.media.hidden = true;
   if (els.home) els.home.hidden = false;
   const active = els.channelList?.querySelectorAll('.crt-channel-card')[state.activeIndex];
@@ -276,10 +350,10 @@ function handleDirection(dir) {
   }
   if (dir === 'left' || dir === 'up') {
     const next = state.channels.length ? (state.activeIndex - 1 + state.channels.length) % state.channels.length : 0;
-    selectChannel(next);
+    selectChannel(next, { sound: true });
   } else if (dir === 'right' || dir === 'down') {
     const next = state.channels.length ? (state.activeIndex + 1) % state.channels.length : 0;
-    selectChannel(next);
+    selectChannel(next, { sound: true });
   } else if (dir === 'ok') {
     const ch = state.channels[state.activeIndex];
     if (ch) void openChannel(ch);
@@ -294,10 +368,23 @@ function isCoreShortcut(event) {
 }
 
 function wireDomInteractions() {
-  els.mediaBack?.addEventListener('click', returnHome);
+  document.addEventListener('pointerdown', () => audio.unlock(), { passive: true });
+
+  els.bootOverlay?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    audio.unlock();
+    if (bootSeq.isActive()) bootSeq.skip();
+  });
+
+  els.mediaBack?.addEventListener('click', () => {
+    audio.unlock();
+    returnHome();
+  });
 
   for (const btn of document.querySelectorAll('[data-screen]')) {
     btn.addEventListener('click', () => {
+      audio.unlock();
+      audio.playSelect();
       const screen = btn.getAttribute('data-screen');
       if (screen) void invokeAction(() => state.client?.screens.open(screen));
     });
@@ -305,13 +392,26 @@ function wireDomInteractions() {
 
   for (const btn of document.querySelectorAll('[data-playback]')) {
     btn.addEventListener('click', () => {
+      audio.unlock();
+      audio.playSelect();
       const cmd = btn.getAttribute('data-playback');
       if (cmd) void invokeAction(() => state.client?.playback.control(cmd));
     });
   }
 
   document.addEventListener('keydown', (event) => {
+    audio.unlock();
     if (isCoreShortcut(event)) return;
+
+    // Toute touche non-modificatrice passe le boot et consomme l'événement pour éviter un clic fantôme.
+    if (bootSeq.isActive()) {
+      if (MODIFIER_KEYS.has(event.key) || event.ctrlKey || event.metaKey || event.altKey) return;
+      event.preventDefault();
+      event.stopPropagation();
+      bootSeq.skip();
+      return;
+    }
+
     if (event.key === 'ArrowLeft') handleDirection('left');
     else if (event.key === 'ArrowRight') handleDirection('right');
     else if (event.key === 'ArrowUp') handleDirection('up');
@@ -330,18 +430,21 @@ async function refreshLibrary() {
   renderChannels();
 }
 
-/** Recharge les réglages du thème et applique les attributs CSS correspondants. */
+/** Recharge les réglages du thème et applique les attributs visuels et audio correspondants. */
 async function refreshSettings() {
   if (!state.client) return;
   const raw = await state.client.settings.get();
   state.settings = applySettings(document.documentElement, normalizeSettings(raw));
+  audio.setEnabled(state.settings.sound);
 }
 
-/** Initialise la connexion Mire v2 dès la première image pour éviter le mode secours. */
+/** Initialise la connexion Mire v2 dès la première image, puis déclenche le boot CRT. */
 async function boot() {
+  document.body.dataset.bootState = 'pending';
   applySettings(document.documentElement, DEFAULT_SETTINGS);
   useLanguage(document.documentElement.lang || 'en');
   applyTranslations();
+  startClock();
   wireDomInteractions();
   showStatus(t('status.connecting'));
 
@@ -349,22 +452,27 @@ async function boot() {
     const client = await connect();
     state.client = client;
 
-    const [info, rawSettings, pages, lists, playback] = await Promise.all([
-      client.app.info(),
-      client.settings.get(),
-      client.pages.list(),
-      client.lists.list(),
-      client.playback.state(),
-    ]);
+    const infoPromise = client.app.info();
+    const settingsPromise = client.settings.get();
+    const pagesPromise = client.pages.list();
+    const listsPromise = client.lists.list();
+    const playbackPromise = client.playback.state();
 
+    const [info, rawSettings] = await Promise.all([infoPromise, settingsPromise]);
     const lang = useLanguage(info.language);
     document.documentElement.lang = lang;
     state.settings = applySettings(document.documentElement, normalizeSettings(rawSettings));
+    audio.setEnabled(state.settings.sound);
+    applyTranslations();
+
+    const reducedMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+    bootSeq.start({ enabled: state.settings.bootStatic, reducedMotion });
+
+    const [pages, lists, playback] = await Promise.all([pagesPromise, listsPromise, playbackPromise]);
     state.channels = buildChannels(pages, lists);
     state.playback = playback;
-
-    applyTranslations();
     renderChannels();
+    renderPlayback();
     showStatus('');
 
     client.on('pages.changed', () => void refreshLibrary());
@@ -386,15 +494,25 @@ async function boot() {
     client.on('view.changed', (view) => {
       state.visible = Boolean(view?.visible);
       document.body.dataset.visible = String(state.visible);
+      bootSeq.setVisible(state.visible);
+      audio.setVisible(state.visible);
       if (state.visible) {
+        startClock();
         void refreshSettings();
         void client.playback.state().then((pb) => {
           state.playback = pb;
           renderPlayback();
         });
+      } else {
+        stopClock();
       }
     });
     client.on('input', (input) => {
+      audio.unlock();
+      if (bootSeq.isActive()) {
+        bootSeq.skip();
+        return;
+      }
       if (input.device === 'pad') {
         if (input.button === 'left' || input.button === 'lb') handleDirection('left');
         else if (input.button === 'right' || input.button === 'rb') handleDirection('right');
@@ -413,6 +531,8 @@ async function boot() {
     document.body.dataset.visible = 'true';
     document.body.dataset.ready = 'true';
   } catch (err) {
+    bootSeq.skip();
+    document.body.dataset.bootState = BOOT_PHASES.DONE;
     reportApiError(err);
     document.body.dataset.ready = 'false';
   }
