@@ -44,13 +44,33 @@
       </header>
 
       <main id="crt-home" class="crt-home">
-        <div class="crt-home-head">
-          <h1 id="crt-carousel-title" class="crt-carousel-title" data-i18n="carousel.title">Channels</h1>
-          <p id="crt-carousel-hint" class="crt-carousel-hint" data-i18n="carousel.hint">Left/Right to turn, OK to open</p>
-        </div>
         <div id="crt-carousel-stage" class="crt-carousel-stage">
-          <ul id="crt-channel-list" class="crt-channel-list"></ul>
-          <p id="crt-carousel-empty" class="crt-empty" hidden data-i18n="carousel.empty">No channels available yet.</p>
+          <canvas id="crt-carousel-canvas" class="crt-carousel-canvas" aria-hidden="true"></canvas>
+          <button
+            id="crt-carousel-prev"
+            type="button"
+            class="crt-btn crt-carousel-nav crt-carousel-nav-prev"
+            data-i18n-aria="carousel.prev"
+            aria-label="Previous channel"
+          >&#9664;</button>
+          <button
+            id="crt-carousel-next"
+            type="button"
+            class="crt-btn crt-carousel-nav crt-carousel-nav-next"
+            data-i18n-aria="carousel.next"
+            aria-label="Next channel"
+          >&#9654;</button>
+          <div id="crt-carousel-osd" class="crt-carousel-osd">
+            <button id="crt-carousel-open" type="button" class="crt-carousel-plate">
+              <span id="crt-carousel-num" class="crt-carousel-num">CH-01</span>
+              <span class="crt-carousel-sep" aria-hidden="true">&#183;</span>
+              <span id="crt-carousel-name" class="crt-carousel-name">—</span>
+            </button>
+            <div id="crt-carousel-meta" class="crt-carousel-meta"></div>
+            <div id="crt-carousel-dots" class="crt-carousel-dots" role="tablist" data-i18n-aria="carousel.title" aria-label="Channels"></div>
+            <p id="crt-carousel-hint" class="crt-carousel-hint" data-i18n="carousel.hint">Left/Right to turn, OK to open</p>
+          </div>
+          <p id="crt-carousel-empty" class="crt-empty crt-carousel-empty" hidden data-i18n="carousel.empty">No channels available yet.</p>
         </div>
       </main>
 

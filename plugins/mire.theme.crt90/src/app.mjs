@@ -1,14 +1,16 @@
 /**
  * Point d'entrée du thème CRT 90 : poignée de main immédiate avec Mire (API v2),
- * séquence de démarrage cathodique avec neige TV, moteur audio Web Audio et OSD 90s.
+ * séquence de démarrage cathodique, carrousel 3D filaire et OSD magnétoscope.
  */
 import { createCrtAudio } from './audio.mjs';
 import { BOOT_PHASES, createBootSequence } from './boot.mjs';
+import { createCarousel3D } from './carousel.mjs';
 import { connect, ThemeApiError } from './mire-theme-client.mjs';
 import { applySettings, DEFAULT_SETTINGS, normalizeSettings } from './settings.mjs';
 import { t, useLanguage } from './texts.mjs';
 
 const MODIFIER_KEYS = new Set(['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'NumLock', 'ScrollLock', 'AltGraph']);
+const LAST_CHANNEL_KEY = 'crt90.lastChannel';
 
 const state = {
   client: null,
@@ -34,7 +36,16 @@ const els = {
   clockHh: document.getElementById('crt-osd-clock-hh'),
   clockMm: document.getElementById('crt-osd-clock-mm'),
   home: document.getElementById('crt-home'),
-  channelList: document.getElementById('crt-channel-list'),
+  carouselStage: document.getElementById('crt-carousel-stage'),
+  carouselCanvas: document.getElementById('crt-carousel-canvas'),
+  carouselPrev: document.getElementById('crt-carousel-prev'),
+  carouselNext: document.getElementById('crt-carousel-next'),
+  carouselOsd: document.getElementById('crt-carousel-osd'),
+  carouselOpen: document.getElementById('crt-carousel-open'),
+  carouselNum: document.getElementById('crt-carousel-num'),
+  carouselName: document.getElementById('crt-carousel-name'),
+  carouselMeta: document.getElementById('crt-carousel-meta'),
+  carouselDots: document.getElementById('crt-carousel-dots'),
   carouselEmpty: document.getElementById('crt-carousel-empty'),
   media: document.getElementById('crt-media'),
   mediaBack: document.getElementById('crt-media-back'),
@@ -50,6 +61,36 @@ const els = {
 
 const audio = createCrtAudio({ enabled: DEFAULT_SETTINGS.sound });
 
+/** Mémorise la dernière chaîne sélectionnée dans le stockage persistant de Mire. */
+function persistLastChannel(channelId) {
+  if (!state.client || !channelId) return;
+  void state.client.storage.set(LAST_CHANNEL_KEY, channelId).catch(() => {});
+}
+
+const carousel = createCarousel3D({
+  canvas: els.carouselCanvas,
+  stageEl: els.carouselStage,
+  osdEl: els.carouselOsd,
+  nameEl: els.carouselName,
+  numEl: els.carouselNum,
+  metaEl: els.carouselMeta,
+  prevBtn: els.carouselPrev,
+  nextBtn: els.carouselNext,
+  dotsEl: els.carouselDots,
+  getPhosphor: () => state.settings.phosphor,
+  t,
+  onChange: (channel, index) => {
+    state.activeIndex = index;
+    renderOsd();
+    audio.playChannelTick();
+    persistLastChannel(channel?.id);
+  },
+  onActivate: (channel) => {
+    audio.unlock();
+    if (channel) void openChannel(channel);
+  },
+});
+
 const bootSeq = createBootSequence({
   overlay: els.bootOverlay,
   canvas: els.bootCanvas,
@@ -63,8 +104,7 @@ const bootSeq = createBootSequence({
   onComplete: () => {
     if (!state.visible || els.home?.hidden) return;
     if (document.activeElement === els.bootSkip || document.activeElement === document.body) {
-      const active = els.channelList?.querySelectorAll('.crt-channel-card')[state.activeIndex];
-      active?.focus();
+      els.carouselOpen?.focus();
     }
   },
 });
@@ -72,6 +112,12 @@ const bootSeq = createBootSequence({
 /** Formate le numéro de chaîne sur 2 chiffres pour l'affichage OSD. */
 function formatChannelNumber(index) {
   return String(index + 1).padStart(2, '0');
+}
+
+/** Met en veille la boucle RAF du carrousel quand l'accueil ou le thème est masqué. */
+function syncCarouselVisibility() {
+  const homeVisible = state.visible && Boolean(els.home && !els.home.hidden);
+  carousel.setVisible(homeVisible);
 }
 
 /** Met à jour l'horloge OSD HH:MM (le séparateur clignote via CSS). */
@@ -119,13 +165,18 @@ function reportApiError(err) {
   else showStatus(t('status.failed'));
 }
 
-/** Met à jour tous les libellés statiques marqués `data-i18n`. */
+/** Met à jour tous les libellés statiques marqués `data-i18n` et `data-i18n-aria`. */
 function applyTranslations() {
   document.title = t('title');
   for (const node of document.querySelectorAll('[data-i18n]')) {
     const key = node.getAttribute('data-i18n');
     if (key) node.textContent = t(key);
   }
+  for (const node of document.querySelectorAll('[data-i18n-aria]')) {
+    const key = node.getAttribute('data-i18n-aria');
+    if (key) node.setAttribute('aria-label', t(key));
+  }
+  carousel.refresh();
   renderOsd();
   renderPlayback();
 }
@@ -137,6 +188,10 @@ function renderOsd() {
   }
   if (els.osdItems) {
     els.osdItems.textContent = t('osd.items', { count: state.channels.length });
+  }
+  const activeChannel = state.channels[state.activeIndex];
+  if (els.carouselOpen && activeChannel) {
+    els.carouselOpen.setAttribute('aria-label', t('carousel.openChannel', { name: activeChannel.name }));
   }
 }
 
@@ -156,79 +211,30 @@ function renderPlayback() {
   }
 }
 
-/** Construit la liste des chaînes depuis les pages et les listes personnelles de Mire. */
+/** Construit la liste des chaînes en conservant `icon` pour l'association aux maillages 3D. */
 function buildChannels(pages, lists) {
   const pageChannels = (pages ?? []).map((p) => ({
     id: p.id,
     name: p.name,
+    icon: p.icon ?? null,
     kind: 'page',
   }));
   const listChannels = (lists ?? []).map((l) => ({
     id: `list:${l.id}`,
     name: l.name,
+    icon: 'list',
     kind: 'list',
     count: l.count,
   }));
   return [...pageChannels, ...listChannels];
 }
 
-/** Met à jour la sélection active dans la liste des chaînes. */
-function selectChannel(index, { sound = false } = {}) {
-  if (state.channels.length === 0) return;
-  const max = state.channels.length - 1;
-  state.activeIndex = Math.max(0, Math.min(max, index));
-  const cards = els.channelList?.querySelectorAll('.crt-channel-card') ?? [];
-  cards.forEach((card, i) => {
-    card.setAttribute('aria-selected', String(i === state.activeIndex));
-  });
-  renderOsd();
-  if (sound) audio.playChannelTick();
-}
-
-/** Affiche la liste des chaînes disponibles sur l'écran d'accueil. */
-function renderChannels() {
-  if (!els.channelList) return;
-  els.channelList.replaceChildren();
+/** Met à jour le carrousel 3D avec la liste des chaînes et restaure éventuellement une chaîne cible. */
+function renderChannels(preferredId) {
   const empty = state.channels.length === 0;
   if (els.carouselEmpty) els.carouselEmpty.hidden = !empty;
-  if (empty) {
-    state.activeIndex = 0;
-    renderOsd();
-    return;
-  }
-  if (state.activeIndex >= state.channels.length) state.activeIndex = 0;
-
-  state.channels.forEach((ch, index) => {
-    const li = document.createElement('li');
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'crt-channel-card';
-    btn.setAttribute('aria-selected', String(index === state.activeIndex));
-
-    const num = document.createElement('span');
-    num.className = 'crt-channel-num';
-    num.textContent = t('osd.channel', { channel: formatChannelNumber(index) });
-
-    const name = document.createElement('span');
-    name.className = 'crt-channel-name';
-    name.textContent = ch.name;
-
-    btn.append(num, name);
-    if (typeof ch.count === 'number') {
-      const meta = document.createElement('span');
-      meta.className = 'crt-channel-meta';
-      meta.textContent = t('media.groupCount', { count: ch.count });
-      btn.append(meta);
-    }
-
-    btn.addEventListener('click', () => {
-      audio.unlock();
-      selectChannel(index);
-      void openChannel(ch);
-    });
-    li.append(btn);
-    els.channelList.append(li);
-  });
+  carousel.setChannels(state.channels, preferredId);
+  state.activeIndex = carousel.getActiveIndex();
   renderOsd();
 }
 
@@ -238,6 +244,7 @@ async function openChannel(channel, groupRef = null) {
   audio.playSelect();
   els.home.hidden = true;
   els.media.hidden = false;
+  syncCarouselVisibility();
   if (els.mediaTitle) els.mediaTitle.textContent = channel.name;
   if (els.mediaCount) els.mediaCount.textContent = t('media.loading');
   if (els.mediaList) els.mediaList.replaceChildren();
@@ -333,13 +340,13 @@ async function invokeAction(fn) {
   }
 }
 
-/** Revient à la liste des chaînes. */
+/** Revient au carrousel 3D des chaînes. */
 function returnHome() {
   audio.playBack();
   if (els.media) els.media.hidden = true;
   if (els.home) els.home.hidden = false;
-  const active = els.channelList?.querySelectorAll('.crt-channel-card')[state.activeIndex];
-  active?.focus();
+  syncCarouselVisibility();
+  els.carouselOpen?.focus();
 }
 
 /** Traite les entrées clavier et manette sans jamais bloquer les raccourcis réservés de Mire. */
@@ -349,14 +356,21 @@ function handleDirection(dir) {
     return;
   }
   if (dir === 'left' || dir === 'up') {
-    const next = state.channels.length ? (state.activeIndex - 1 + state.channels.length) % state.channels.length : 0;
-    selectChannel(next, { sound: true });
+    carousel.step(-1, { source: 'input' });
   } else if (dir === 'right' || dir === 'down') {
-    const next = state.channels.length ? (state.activeIndex + 1) % state.channels.length : 0;
-    selectChannel(next, { sound: true });
+    carousel.step(1, { source: 'input' });
   } else if (dir === 'ok') {
-    const ch = state.channels[state.activeIndex];
+    const ch = carousel.getActiveChannel();
     if (ch) void openChannel(ch);
+  }
+}
+
+/** Saute directement vers une chaîne via les touches 1–9 (télécommande TV). */
+function jumpToChannelNumber(digit) {
+  if (els.media && !els.media.hidden) return;
+  const idx = digit - 1;
+  if (idx >= 0 && idx < state.channels.length) {
+    carousel.select(idx, { source: 'digit' });
   }
 }
 
@@ -374,6 +388,12 @@ function wireDomInteractions() {
     event.stopPropagation();
     audio.unlock();
     if (bootSeq.isActive()) bootSeq.skip();
+  });
+
+  els.carouselOpen?.addEventListener('click', () => {
+    audio.unlock();
+    const ch = carousel.getActiveChannel();
+    if (ch) void openChannel(ch);
   });
 
   els.mediaBack?.addEventListener('click', () => {
@@ -412,11 +432,29 @@ function wireDomInteractions() {
       return;
     }
 
-    if (event.key === 'ArrowLeft') handleDirection('left');
-    else if (event.key === 'ArrowRight') handleDirection('right');
-    else if (event.key === 'ArrowUp') handleDirection('up');
-    else if (event.key === 'ArrowDown') handleDirection('down');
-    else if (event.key === 'Escape' || event.key === 'Backspace') {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+    const lower = event.key.toLowerCase();
+    if (event.key === 'ArrowLeft' || (lower === 'a' && (!els.media || els.media.hidden))) {
+      event.preventDefault();
+      handleDirection('left');
+    } else if (event.key === 'ArrowRight' || (lower === 'd' && (!els.media || els.media.hidden))) {
+      event.preventDefault();
+      handleDirection('right');
+    } else if (event.key === 'ArrowUp') {
+      handleDirection('up');
+    } else if (event.key === 'ArrowDown') {
+      handleDirection('down');
+    } else if ((event.key === 'Enter' || event.key === ' ') && (!els.media || els.media.hidden)) {
+      const btn = event.target?.closest?.('button');
+      const isOtherButton = Boolean(btn && btn !== els.carouselOpen);
+      if (!isOtherButton) {
+        event.preventDefault();
+        handleDirection('ok');
+      }
+    } else if (/^[1-9]$/.test(event.key) && (!els.media || els.media.hidden)) {
+      jumpToChannelNumber(Number(event.key));
+    } else if (event.key === 'Escape' || event.key === 'Backspace') {
       if (els.media && !els.media.hidden) returnHome();
     }
   });
@@ -436,6 +474,7 @@ async function refreshSettings() {
   const raw = await state.client.settings.get();
   state.settings = applySettings(document.documentElement, normalizeSettings(raw));
   audio.setEnabled(state.settings.sound);
+  carousel.refresh();
 }
 
 /** Initialise la connexion Mire v2 dès la première image, puis déclenche le boot CRT. */
@@ -457,6 +496,7 @@ async function boot() {
     const pagesPromise = client.pages.list();
     const listsPromise = client.lists.list();
     const playbackPromise = client.playback.state();
+    const savedChannelPromise = client.storage.get(LAST_CHANNEL_KEY).catch(() => null);
 
     const [info, rawSettings] = await Promise.all([infoPromise, settingsPromise]);
     const lang = useLanguage(info.language);
@@ -465,14 +505,23 @@ async function boot() {
     audio.setEnabled(state.settings.sound);
     applyTranslations();
 
-    const reducedMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+    const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    const reducedMotion = Boolean(motionQuery?.matches);
+    carousel.setReducedMotion(reducedMotion);
+    motionQuery?.addEventListener?.('change', (ev) => carousel.setReducedMotion(Boolean(ev.matches)));
     bootSeq.start({ enabled: state.settings.bootStatic, reducedMotion });
 
-    const [pages, lists, playback] = await Promise.all([pagesPromise, listsPromise, playbackPromise]);
+    const [pages, lists, playback, savedChannel] = await Promise.all([
+      pagesPromise,
+      listsPromise,
+      playbackPromise,
+      savedChannelPromise,
+    ]);
     state.channels = buildChannels(pages, lists);
     state.playback = playback;
-    renderChannels();
+    renderChannels(typeof savedChannel === 'string' ? savedChannel : undefined);
     renderPlayback();
+    syncCarouselVisibility();
     showStatus('');
 
     client.on('pages.changed', () => void refreshLibrary());
@@ -496,6 +545,7 @@ async function boot() {
       document.body.dataset.visible = String(state.visible);
       bootSeq.setVisible(state.visible);
       audio.setVisible(state.visible);
+      syncCarouselVisibility();
       if (state.visible) {
         startClock();
         void refreshSettings();
@@ -521,10 +571,12 @@ async function boot() {
         else if (input.button === 'a') handleDirection('ok');
         else if (input.button === 'b') handleDirection('back');
       } else if (input.device === 'key') {
-        if (input.key === 'ArrowLeft') handleDirection('left');
-        else if (input.key === 'ArrowRight') handleDirection('right');
-        else if (input.key === 'Enter') handleDirection('ok');
-        else if (input.key === 'Escape') handleDirection('back');
+        const lower = String(input.key || '').toLowerCase();
+        if (input.key === 'ArrowLeft' || lower === 'a') handleDirection('left');
+        else if (input.key === 'ArrowRight' || lower === 'd') handleDirection('right');
+        else if (input.key === 'Enter' || input.key === ' ') handleDirection('ok');
+        else if (input.key === 'Escape' || input.key === 'Backspace') handleDirection('back');
+        else if (/^[1-9]$/.test(input.key)) jumpToChannelNumber(Number(input.key));
       }
     });
 

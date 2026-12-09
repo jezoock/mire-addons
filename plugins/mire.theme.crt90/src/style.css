@@ -465,14 +465,24 @@ body[data-boot-state='pending'] .crt-osd-bottom {
 }
 
 .crt-btn:focus-visible,
-.crt-channel-card:focus-visible,
+.crt-carousel-plate:focus-visible,
+.crt-carousel-dot:focus-visible,
 .crt-media-item:focus-visible {
   outline: 3px solid var(--crt-focus);
   outline-offset: 2px;
   box-shadow: 0 0 14px var(--crt-accent-glow), 0 0 0 2px rgba(0, 0, 0, 0.75);
 }
 
-.crt-home,
+.crt-home {
+  position: relative;
+  z-index: 2;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
 .crt-media {
   position: relative;
   z-index: 2;
@@ -484,7 +494,6 @@ body[data-boot-state='pending'] .crt-osd-bottom {
   overflow-y: auto;
 }
 
-.crt-home-head,
 .crt-media-head {
   display: flex;
   align-items: baseline;
@@ -493,7 +502,6 @@ body[data-boot-state='pending'] .crt-osd-bottom {
   flex-wrap: wrap;
 }
 
-.crt-carousel-title,
 .crt-media-title {
   margin: 0;
   font-family: var(--crt-font-osd);
@@ -506,19 +514,180 @@ body[data-boot-state='pending'] .crt-osd-bottom {
     0 0 12px var(--crt-osd-glow);
 }
 
+.crt-carousel-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: radial-gradient(ellipse 75% 48% at 50% 42%, var(--crt-accent-glow) 0%, rgba(0, 0, 0, 0) 68%);
+}
+
+.crt-carousel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.crt-carousel-canvas[data-hover='true'] {
+  cursor: pointer;
+}
+
+.crt-carousel-nav {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  color: var(--crt-accent);
+  background: linear-gradient(to bottom, rgba(12, 20, 34, 0.84), rgba(5, 9, 16, 0.9));
+  border-color: var(--crt-border);
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.crt-carousel-nav-prev {
+  left: clamp(10px, 2.2vw, 26px);
+}
+
+.crt-carousel-nav-next {
+  right: clamp(10px, 2.2vw, 26px);
+}
+
+.crt-carousel-osd {
+  position: relative;
+  z-index: 2;
+  margin-bottom: clamp(10px, 2.4vh, 22px);
+  padding: 10px 24px 11px;
+  max-width: min(92vw, 660px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--crt-border);
+  border-radius: 6px;
+  background: linear-gradient(to bottom, rgba(7, 13, 24, 0.84), rgba(3, 6, 12, 0.92));
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.72),
+    0 0 18px var(--crt-accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  text-align: center;
+}
+
+.crt-carousel-plate {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--crt-font-osd);
+  cursor: pointer;
+}
+
+.crt-carousel-num {
+  color: var(--crt-osd);
+  font-size: clamp(0.95rem, 1.5vw, 1.18rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow:
+    -1px 0 var(--crt-chroma-a),
+    1px 0 var(--crt-chroma-b),
+    0 0 10px var(--crt-osd-glow);
+}
+
+.crt-carousel-sep {
+  color: var(--crt-vcr);
+  font-weight: 700;
+}
+
+.crt-carousel-name {
+  color: var(--crt-fg);
+  font-size: clamp(1.15rem, 2.1vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-shadow:
+    -1px 0 var(--crt-chroma-a),
+    1px 0 var(--crt-chroma-b),
+    0 0 14px var(--crt-accent-glow);
+}
+
+.crt-carousel-meta {
+  font-family: var(--crt-font-osd);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--crt-vcr);
+  text-shadow: 0 0 8px var(--crt-vcr-glow);
+}
+
+.crt-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.crt-carousel-dot {
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--crt-border);
+  background: rgba(16, 28, 46, 0.72);
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.crt-carousel-dot:hover {
+  border-color: var(--crt-accent);
+  transform: scale(1.2);
+}
+
+.crt-carousel-dot[data-active='true'] {
+  width: 20px;
+  background: var(--crt-accent);
+  border-color: var(--crt-fg);
+  box-shadow: 0 0 10px var(--crt-accent-glow);
+}
+
 .crt-carousel-hint {
   margin: 0;
   font-family: var(--crt-font-osd);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: var(--crt-fg-dim);
 }
 
-.crt-carousel-stage {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.crt-carousel-empty {
+  position: relative;
+  z-index: 2;
+  margin: auto;
+  padding: 16px 22px;
+  border: 1px solid var(--crt-border);
+  border-radius: 6px;
+  background: rgba(5, 10, 18, 0.86);
 }
 
-.crt-channel-list,
 .crt-media-list {
   list-style: none;
   margin: 0;
@@ -528,7 +697,6 @@ body[data-boot-state='pending'] .crt-osd-bottom {
   gap: 14px;
 }
 
-.crt-channel-card,
 .crt-media-item {
   display: flex;
   flex-direction: column;
@@ -544,29 +712,17 @@ body[data-boot-state='pending'] .crt-osd-bottom {
   cursor: pointer;
 }
 
-.crt-channel-card[aria-selected='true'],
-.crt-channel-card:hover,
 .crt-media-item:hover {
   background: var(--crt-panel-active);
   border-color: var(--crt-accent);
   box-shadow: 0 0 16px var(--crt-accent-glow), inset 0 0 12px rgba(56, 242, 255, 0.08);
 }
 
-.crt-channel-num {
-  font-family: var(--crt-font-osd);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--crt-osd);
-  text-shadow: 0 0 8px var(--crt-osd-glow);
-}
-
-.crt-channel-name,
 .crt-media-name {
   font-size: 1.05rem;
   font-weight: 600;
 }
 
-.crt-channel-meta,
 .crt-media-meta {
   font-size: 0.85rem;
   color: var(--crt-fg-dim);
@@ -604,7 +760,9 @@ body[data-boot-state='pending'] .crt-osd-bottom {
 .crt-boot[hidden],
 .crt-home[hidden],
 .crt-media[hidden],
-.crt-empty[hidden] {
+.crt-empty[hidden],
+.crt-carousel-nav[hidden],
+.crt-carousel-osd[hidden] {
   display: none;
 }
 
@@ -796,7 +954,8 @@ body[data-boot-state='pending'] .crt-osd-bottom {
     animation: none;
   }
 
-  .crt-boot {
+  .crt-boot,
+  .crt-carousel-dot {
     transition: none;
   }
 }

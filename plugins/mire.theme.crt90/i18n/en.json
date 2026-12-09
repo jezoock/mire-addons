@@ -63,8 +63,14 @@
       },
       "carousel": {
         "title": "Channels",
-        "hint": "Left/Right to turn, OK to open",
-        "empty": "No channels available yet."
+        "hint": "Left/Right to turn · Enter/Click to open · 1–9 jump",
+        "empty": "No channels available yet.",
+        "prev": "Previous channel",
+        "next": "Next channel",
+        "channelTag": "CH-{channel}",
+        "channelTypePage": "CHANNEL",
+        "channelTypeList": "LIST",
+        "openChannel": "Open channel {name}"
       },
       "media": {
         "back": "Back",

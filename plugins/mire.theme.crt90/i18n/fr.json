@@ -63,8 +63,14 @@
       },
       "carousel": {
         "title": "Chaînes",
-        "hint": "Gauche/Droite pour tourner, OK pour ouvrir",
-        "empty": "Aucune chaîne disponible pour le moment."
+        "hint": "Gauche/Droite pour tourner · Entrée/Clic pour ouvrir · 1–9 direct",
+        "empty": "Aucune chaîne disponible pour le moment.",
+        "prev": "Chaîne précédente",
+        "next": "Chaîne suivante",
+        "channelTag": "CH-{channel}",
+        "channelTypePage": "CHAÎNE",
+        "channelTypeList": "LISTE",
+        "openChannel": "Ouvrir la chaîne {name}"
       },
       "media": {
         "back": "Retour",

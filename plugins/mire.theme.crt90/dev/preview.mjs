@@ -52,7 +52,7 @@ const PAGE_LABELS = {
     images: 'Images',
     games: 'Jeux',
     tv: 'Télévision',
-    web: 'Web',
+    streaming: 'Streaming',
   },
   en: {
     movies: 'Movies',
@@ -61,8 +61,18 @@ const PAGE_LABELS = {
     images: 'Images',
     games: 'Games',
     tv: 'Television',
-    web: 'Web',
+    streaming: 'Streaming',
   },
+};
+
+const PAGE_ICONS = {
+  movies: 'movie',
+  series: 'tv',
+  music: 'music',
+  images: 'image',
+  games: 'game',
+  tv: 'antenna',
+  streaming: 'stream',
 };
 
 const MOCK_LIBRARY = {
@@ -213,7 +223,7 @@ const MOCK_LIBRARY = {
       },
     ],
   },
-  web: {
+  streaming: {
     elements: [
       {
         id: 'el-web-archive',
@@ -246,10 +256,11 @@ function allElements() {
 
 function getPages() {
   const labels = PAGE_LABELS[host.language] ?? PAGE_LABELS.en;
-  const order = ['movies', 'series', 'music', 'images', 'games', 'tv', 'web'];
+  const order = ['movies', 'series', 'music', 'images', 'games', 'tv', 'streaming'];
   return order.map((id, idx) => ({
     id,
     name: idx === 0 && host.extraRevision > 0 ? `${labels[id]} (${host.extraRevision})` : labels[id],
+    icon: PAGE_ICONS[id],
     pinned: true,
     order: idx,
   }));
