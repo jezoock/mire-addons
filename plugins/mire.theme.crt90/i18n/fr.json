@@ -112,12 +112,30 @@
         "play": "LECTURE",
         "pause": "PAUSE",
         "stop": "ARRÊT",
-        "idle": "VEILLE"
+        "idle": "VEILLE",
+        "prev": "Précédent",
+        "rew": "Reculer de 10 s",
+        "fwd": "Avancer de 10 s",
+        "next": "Suivant",
+        "volDown": "Baisser le volume",
+        "volUp": "Monter le volume",
+        "video": "VIDÉO",
+        "audio": "AUDIO",
+        "volume": "VOL {level}%",
+        "transportLabel": "Commandes de lecture"
       },
       "search": {
         "placeholder": "Chercher dans toutes les chaînes…",
         "empty": "Aucun résultat pour « {query} ».",
-        "results": "{count} résultats"
+        "results": "{count} résultats",
+        "title": "RECHERCHE TÉLÉTEXTE",
+        "pageTag": "P100",
+        "quickBtn": "Recherche rapide",
+        "close": "Fermer",
+        "native": "RECHERCHE MIRE ↗",
+        "hint": "Haut/Bas pour choisir · Entrée pour ouvrir · Échap pour fermer",
+        "prompt": "TAPEZ UN MOT",
+        "loading": "RECHERCHE…"
       },
       "status": {
         "connecting": "Connexion à Mire…",

@@ -29,6 +29,17 @@
             <span id="crt-osd-items" class="crt-osd-items">0 items</span>
           </div>
           <nav class="crt-osd-actions" aria-label="Mire">
+            <button
+              id="crt-btn-quick-search"
+              type="button"
+              class="crt-btn crt-btn-osd crt-btn-osd-search"
+              data-action="quick-search"
+              data-i18n-aria="search.quickBtn"
+              data-i18n-title="search.quickBtn"
+            >
+              <span data-btn-text data-i18n="search.quickBtn">Quick search</span>
+              <kbd class="crt-kbd" aria-hidden="true">/</kbd>
+            </button>
             <button type="button" class="crt-btn crt-btn-osd" data-screen="search" data-i18n="screen.search">Search</button>
             <button type="button" class="crt-btn crt-btn-osd" data-screen="centre" data-i18n="screen.centre">Hub</button>
             <button type="button" class="crt-btn crt-btn-osd" data-screen="explorer" data-i18n="screen.explorer">Folders</button>
@@ -114,20 +125,92 @@
         </div>
       </section>
 
-      <footer id="crt-osd-bottom" class="crt-osd-bottom">
+      <footer id="crt-osd-bottom" class="crt-osd-bottom" data-active="false">
         <div class="crt-vcr-readout">
-          <span class="crt-vcr-pill" data-i18n="osd.spMode">SP MODE</span>
-          <span class="crt-vcr-pill crt-vcr-pill-hifi" data-i18n="osd.hifi">HI-FI STEREO</span>
+          <span id="crt-vcr-mode" class="crt-vcr-pill" data-i18n="osd.spMode">SP MODE</span>
           <span id="crt-vcr-state" class="crt-vcr-state" data-i18n="vcr.idle">STANDBY</span>
+          <span class="crt-vcr-timecode">
+            <span id="crt-vcr-counter" class="crt-vcr-counter">00:00:00</span>
+            <span id="crt-vcr-duration" class="crt-vcr-duration" hidden></span>
+          </span>
           <span id="crt-vcr-title" class="crt-vcr-title">—</span>
         </div>
+        <div class="crt-vcr-progress" aria-hidden="true">
+          <span id="crt-vcr-progress-fill" class="crt-vcr-progress-fill"></span>
+        </div>
         <div class="crt-vcr-controls">
-          <button id="crt-vcr-toggle" type="button" class="crt-btn crt-btn-deck" data-playback="toggle" data-i18n="vcr.play">PLAY</button>
-          <button id="crt-vcr-stop" type="button" class="crt-btn crt-btn-deck" data-playback="stop" data-i18n="vcr.stop">STOP</button>
+          <div class="crt-vcr-transport" role="group" data-i18n-aria="vcr.transportLabel" aria-label="Playback controls">
+            <button id="crt-vcr-prev" type="button" class="crt-btn crt-btn-deck" data-i18n-aria="vcr.prev" aria-label="Previous" disabled>&#9198;</button>
+            <button id="crt-vcr-rew" type="button" class="crt-btn crt-btn-deck" data-i18n-aria="vcr.rew" aria-label="Rewind 10s" disabled>&#9194;</button>
+            <button id="crt-vcr-toggle" type="button" class="crt-btn crt-btn-deck crt-btn-deck-play" data-i18n-aria="vcr.play" aria-label="PLAY" disabled>&#9654;</button>
+            <button id="crt-vcr-fwd" type="button" class="crt-btn crt-btn-deck" data-i18n-aria="vcr.fwd" aria-label="Forward 10s" disabled>&#9193;</button>
+            <button id="crt-vcr-next" type="button" class="crt-btn crt-btn-deck" data-i18n-aria="vcr.next" aria-label="Next" disabled>&#9197;</button>
+            <button id="crt-vcr-stop" type="button" class="crt-btn crt-btn-deck" data-i18n-aria="vcr.stop" aria-label="STOP" disabled>&#9209;</button>
+          </div>
+          <div class="crt-vcr-volume-group">
+            <button id="crt-vcr-vol-down" type="button" class="crt-btn crt-btn-deck crt-btn-vol" data-i18n-aria="vcr.volDown" aria-label="Volume down" disabled>&#8722;</button>
+            <span id="crt-vcr-vol" class="crt-vcr-vol">VOL 100%</span>
+            <button id="crt-vcr-vol-up" type="button" class="crt-btn crt-btn-deck crt-btn-vol" data-i18n-aria="vcr.volUp" aria-label="Volume up" disabled>+</button>
+          </div>
         </div>
       </footer>
 
       <canvas id="crt-warp-canvas" class="crt-warp-canvas" hidden aria-hidden="true"></canvas>
+
+      <section
+        id="crt-search-overlay"
+        class="crt-search-overlay"
+        hidden
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="crt-search-title"
+      >
+        <div class="crt-search-panel">
+          <div class="crt-smpte-strip crt-search-smpte" aria-hidden="true">
+            <span class="smpte-bar smpte-gray"></span>
+            <span class="smpte-bar smpte-yellow"></span>
+            <span class="smpte-bar smpte-cyan"></span>
+            <span class="smpte-bar smpte-green"></span>
+            <span class="smpte-bar smpte-magenta"></span>
+            <span class="smpte-bar smpte-red"></span>
+            <span class="smpte-bar smpte-blue"></span>
+          </div>
+          <header class="crt-search-header">
+            <div class="crt-search-heading">
+              <span id="crt-search-page-tag" class="crt-search-page-badge" data-i18n="search.pageTag">P100</span>
+              <span class="crt-osd-sep" aria-hidden="true">//</span>
+              <h2 id="crt-search-title" class="crt-search-title" data-i18n="search.title">TELETEXT SEARCH</h2>
+            </div>
+            <div class="crt-search-header-actions">
+              <button id="crt-search-native" type="button" class="crt-btn crt-btn-osd crt-search-native" data-i18n="search.native">MIRE SEARCH ↗</button>
+              <button id="crt-search-close" type="button" class="crt-btn crt-btn-osd crt-search-close" data-i18n-aria="search.close" data-i18n="search.close">Close</button>
+            </div>
+          </header>
+          <div class="crt-search-bar">
+            <span class="crt-search-prompt-glyph" aria-hidden="true">&gt;_</span>
+            <input
+              id="crt-search-input"
+              class="crt-search-input"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="200"
+              data-i18n-placeholder="search.placeholder"
+              data-i18n-aria="search.title"
+              placeholder="Search all channels…"
+            >
+            <span id="crt-search-count" class="crt-search-count" aria-live="polite"></span>
+          </div>
+          <div class="crt-search-body">
+            <div id="crt-search-results" class="crt-search-results" role="listbox" data-i18n-aria="search.title"></div>
+            <p id="crt-search-empty" class="crt-empty crt-search-empty" hidden></p>
+          </div>
+          <footer class="crt-search-footer">
+            <p id="crt-search-hint" class="crt-search-hint" data-i18n="search.hint">Up/Down to pick · Enter to open · Esc to close</p>
+          </footer>
+        </div>
+      </section>
 
       <div id="crt-boot" class="crt-boot" hidden aria-hidden="true">
         <canvas id="crt-boot-canvas" class="crt-boot-canvas" aria-hidden="true"></canvas>
