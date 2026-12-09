@@ -1,0 +1,20 @@
+{
+  "name": "mire.theme.crt90",
+  "private": true,
+  "type": "module",
+  "description": "Thème CRT 90 pour Mire : téléviseur cathodique des années 90, carrousel 3D et lecteur magnétoscope",
+  "files": [
+    "mire-plugin.json",
+    "theme.json",
+    "i18n/",
+    "dist/"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "validate": "mire-plugin validate . --official",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}

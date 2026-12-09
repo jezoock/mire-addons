@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "CRT 90 theme",
+      "description": "A 1990s television look for Mire: curved screen, 3D channel dial, and tape-style player controls."
+    },
+    "themes": {
+      "crt90": {
+        "name": "CRT 90",
+        "description": "90s cathode-ray tube television with glowing screen lines, 3D channel ring, and cassette player bar."
+      }
+    },
+    "settings": {
+      "phosphor": {
+        "label": "Screen tint",
+        "options": {
+          "trinitron": "Color TV",
+          "green": "Green screen",
+          "amber": "Amber screen"
+        }
+      },
+      "scanlines": {
+        "label": "Screen lines",
+        "options": {
+          "off": "Off",
+          "subtle": "Light",
+          "medium": "Medium",
+          "strong": "Strong"
+        }
+      },
+      "curvature": {
+        "label": "Curved glass screen"
+      },
+      "bootStatic": {
+        "label": "Warm-up snow on start"
+      },
+      "sound": {
+        "label": "TV clicks and hum"
+      }
+    },
+    "ui": {
+      "title": "CRT 90 — Mire",
+      "boot": {
+        "noSignal": "NO SIGNAL",
+        "tuning": "TUNING IN…",
+        "locked": "SIGNAL LOCKED",
+        "skip": "Skip"
+      },
+      "osd": {
+        "av": "AV-1",
+        "stereo": "STEREO",
+        "channel": "CH {channel}",
+        "items": "{count} items"
+      },
+      "carousel": {
+        "title": "Channels",
+        "hint": "Left/Right to turn, OK to open",
+        "empty": "No channels available yet."
+      },
+      "media": {
+        "back": "Back",
+        "empty": "Nothing in this channel yet.",
+        "loading": "Loading…",
+        "groupCount": "{count} items",
+        "position": "{current} / {total}",
+        "play": "Open",
+        "edit": "Edit info",
+        "unavailable": "Unavailable"
+      },
+      "kind": {
+        "file": "File",
+        "site": "Website",
+        "game": "Game",
+        "program": "App",
+        "stream": "Stream"
+      },
+      "screen": {
+        "search": "Search",
+        "centre": "Hub",
+        "explorer": "Folders",
+        "settings": "Settings"
+      },
+      "vcr": {
+        "play": "PLAY",
+        "pause": "PAUSE",
+        "stop": "STOP",
+        "idle": "STANDBY"
+      },
+      "search": {
+        "placeholder": "Search all channels…",
+        "empty": "No results for “{query}”.",
+        "results": "{count} results"
+      },
+      "status": {
+        "connecting": "Connecting to Mire…",
+        "opening": "Opening…",
+        "notFound": "This item could not be found.",
+        "failed": "Action could not be completed."
+      }
+    }
+  }
+}

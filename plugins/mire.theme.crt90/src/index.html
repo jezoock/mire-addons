@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CRT 90 — Mire</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div id="crt-boot" class="crt-boot" hidden aria-hidden="true">
+      <div class="crt-boot-bars" aria-hidden="true">
+        <span class="smpte-bar smpte-gray"></span>
+        <span class="smpte-bar smpte-yellow"></span>
+        <span class="smpte-bar smpte-cyan"></span>
+        <span class="smpte-bar smpte-green"></span>
+        <span class="smpte-bar smpte-magenta"></span>
+        <span class="smpte-bar smpte-red"></span>
+        <span class="smpte-bar smpte-blue"></span>
+      </div>
+      <div class="crt-boot-osd">
+        <span id="crt-boot-label" data-i18n="boot.noSignal">NO SIGNAL</span>
+        <button id="crt-boot-skip" type="button" class="crt-btn" data-i18n="boot.skip">Skip</button>
+      </div>
+    </div>
+
+    <div id="crt-screen" class="crt-screen">
+      <header id="crt-osd-top" class="crt-osd-top">
+        <div class="crt-osd-left">
+          <span id="crt-osd-av" class="crt-osd-badge" data-i18n="osd.av">AV-1</span>
+          <span id="crt-osd-channel" class="crt-osd-channel">CH 01</span>
+          <span id="crt-osd-items" class="crt-osd-items">0 items</span>
+        </div>
+        <nav class="crt-osd-actions" aria-label="Mire">
+          <button type="button" class="crt-btn" data-screen="search" data-i18n="screen.search">Search</button>
+          <button type="button" class="crt-btn" data-screen="centre" data-i18n="screen.centre">Hub</button>
+          <button type="button" class="crt-btn" data-screen="explorer" data-i18n="screen.explorer">Folders</button>
+          <button type="button" class="crt-btn" data-screen="settings" data-i18n="screen.settings">Settings</button>
+        </nav>
+        <div class="crt-osd-right">
+          <span id="crt-osd-stereo" class="crt-osd-badge" data-i18n="osd.stereo">STEREO</span>
+        </div>
+      </header>
+
+      <main id="crt-home" class="crt-home">
+        <div class="crt-home-head">
+          <h1 id="crt-carousel-title" class="crt-carousel-title" data-i18n="carousel.title">Channels</h1>
+          <p id="crt-carousel-hint" class="crt-carousel-hint" data-i18n="carousel.hint">Left/Right to turn, OK to open</p>
+        </div>
+        <div id="crt-carousel-stage" class="crt-carousel-stage">
+          <ul id="crt-channel-list" class="crt-channel-list"></ul>
+          <p id="crt-carousel-empty" class="crt-empty" hidden data-i18n="carousel.empty">No channels available yet.</p>
+        </div>
+      </main>
+
+      <section id="crt-media" class="crt-media" hidden aria-label="Channel">
+        <div class="crt-media-head">
+          <button id="crt-media-back" type="button" class="crt-btn" data-i18n="media.back">Back</button>
+          <h2 id="crt-media-title" class="crt-media-title"></h2>
+          <span id="crt-media-count" class="crt-media-count"></span>
+        </div>
+        <ul id="crt-media-list" class="crt-media-list"></ul>
+        <p id="crt-media-empty" class="crt-empty" hidden data-i18n="media.empty">Nothing in this channel yet.</p>
+      </section>
+
+      <footer id="crt-osd-bottom" class="crt-osd-bottom">
+        <div class="crt-vcr-readout">
+          <span id="crt-vcr-state" class="crt-vcr-state" data-i18n="vcr.idle">STANDBY</span>
+          <span id="crt-vcr-title" class="crt-vcr-title">—</span>
+        </div>
+        <div class="crt-vcr-controls">
+          <button id="crt-vcr-toggle" type="button" class="crt-btn" data-playback="toggle" data-i18n="vcr.play">PLAY</button>
+          <button id="crt-vcr-stop" type="button" class="crt-btn" data-playback="stop" data-i18n="vcr.stop">STOP</button>
+        </div>
+      </footer>
+
+      <div class="crt-scanlines" aria-hidden="true"></div>
+      <div class="crt-vignette" aria-hidden="true"></div>
+    </div>
+
+    <div id="crt-status" class="crt-status" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
