@@ -7,37 +7,39 @@
     <link rel="stylesheet" href="./style.css">
   </head>
   <body>
-    <div id="crt-boot" class="crt-boot" hidden aria-hidden="true">
-      <div class="crt-boot-bars" aria-hidden="true">
-        <span class="smpte-bar smpte-gray"></span>
-        <span class="smpte-bar smpte-yellow"></span>
-        <span class="smpte-bar smpte-cyan"></span>
-        <span class="smpte-bar smpte-green"></span>
-        <span class="smpte-bar smpte-magenta"></span>
-        <span class="smpte-bar smpte-red"></span>
-        <span class="smpte-bar smpte-blue"></span>
-      </div>
-      <div class="crt-boot-osd">
-        <span id="crt-boot-label" data-i18n="boot.noSignal">NO SIGNAL</span>
-        <button id="crt-boot-skip" type="button" class="crt-btn" data-i18n="boot.skip">Skip</button>
-      </div>
-    </div>
-
     <div id="crt-screen" class="crt-screen">
       <header id="crt-osd-top" class="crt-osd-top">
-        <div class="crt-osd-left">
-          <span id="crt-osd-av" class="crt-osd-badge" data-i18n="osd.av">AV-1</span>
-          <span id="crt-osd-channel" class="crt-osd-channel">CH 01</span>
-          <span id="crt-osd-items" class="crt-osd-items">0 items</span>
+        <div class="crt-smpte-strip" aria-hidden="true">
+          <span class="smpte-bar smpte-gray"></span>
+          <span class="smpte-bar smpte-yellow"></span>
+          <span class="smpte-bar smpte-cyan"></span>
+          <span class="smpte-bar smpte-green"></span>
+          <span class="smpte-bar smpte-magenta"></span>
+          <span class="smpte-bar smpte-red"></span>
+          <span class="smpte-bar smpte-blue"></span>
         </div>
-        <nav class="crt-osd-actions" aria-label="Mire">
-          <button type="button" class="crt-btn" data-screen="search" data-i18n="screen.search">Search</button>
-          <button type="button" class="crt-btn" data-screen="centre" data-i18n="screen.centre">Hub</button>
-          <button type="button" class="crt-btn" data-screen="explorer" data-i18n="screen.explorer">Folders</button>
-          <button type="button" class="crt-btn" data-screen="settings" data-i18n="screen.settings">Settings</button>
-        </nav>
-        <div class="crt-osd-right">
-          <span id="crt-osd-stereo" class="crt-osd-badge" data-i18n="osd.stereo">STEREO</span>
+        <div class="crt-osd-row">
+          <div class="crt-osd-left">
+            <span class="crt-osd-input">
+              <span id="crt-osd-av" class="crt-osd-badge" data-i18n="osd.av">AV-1</span>
+              <span class="crt-osd-sep" aria-hidden="true">//</span>
+              <span id="crt-osd-brand" class="crt-osd-brand" data-i18n="osd.brand">MIRE CRT 90</span>
+            </span>
+            <span id="crt-osd-channel" class="crt-osd-channel">CH 01</span>
+            <span id="crt-osd-items" class="crt-osd-items">0 items</span>
+          </div>
+          <nav class="crt-osd-actions" aria-label="Mire">
+            <button type="button" class="crt-btn crt-btn-osd" data-screen="search" data-i18n="screen.search">Search</button>
+            <button type="button" class="crt-btn crt-btn-osd" data-screen="centre" data-i18n="screen.centre">Hub</button>
+            <button type="button" class="crt-btn crt-btn-osd" data-screen="explorer" data-i18n="screen.explorer">Folders</button>
+            <button type="button" class="crt-btn crt-btn-osd" data-screen="settings" data-i18n="screen.settings">Settings</button>
+          </nav>
+          <div class="crt-osd-right">
+            <span id="crt-osd-clock" class="crt-osd-clock" aria-label="00:00">
+              <span id="crt-osd-clock-hh">00</span><span class="crt-clock-sep" aria-hidden="true">:</span><span id="crt-osd-clock-mm">00</span>
+            </span>
+            <span id="crt-osd-stereo" class="crt-osd-badge crt-osd-stereo" data-i18n="osd.stereo">STEREO</span>
+          </div>
         </div>
       </header>
 
@@ -64,16 +66,48 @@
 
       <footer id="crt-osd-bottom" class="crt-osd-bottom">
         <div class="crt-vcr-readout">
+          <span class="crt-vcr-pill" data-i18n="osd.spMode">SP MODE</span>
+          <span class="crt-vcr-pill crt-vcr-pill-hifi" data-i18n="osd.hifi">HI-FI STEREO</span>
           <span id="crt-vcr-state" class="crt-vcr-state" data-i18n="vcr.idle">STANDBY</span>
           <span id="crt-vcr-title" class="crt-vcr-title">—</span>
         </div>
         <div class="crt-vcr-controls">
-          <button id="crt-vcr-toggle" type="button" class="crt-btn" data-playback="toggle" data-i18n="vcr.play">PLAY</button>
-          <button id="crt-vcr-stop" type="button" class="crt-btn" data-playback="stop" data-i18n="vcr.stop">STOP</button>
+          <button id="crt-vcr-toggle" type="button" class="crt-btn crt-btn-deck" data-playback="toggle" data-i18n="vcr.play">PLAY</button>
+          <button id="crt-vcr-stop" type="button" class="crt-btn crt-btn-deck" data-playback="stop" data-i18n="vcr.stop">STOP</button>
         </div>
       </footer>
 
+      <div id="crt-boot" class="crt-boot" hidden aria-hidden="true">
+        <canvas id="crt-boot-canvas" class="crt-boot-canvas" aria-hidden="true"></canvas>
+        <div class="crt-boot-bars" aria-hidden="true">
+          <span class="smpte-bar smpte-gray"></span>
+          <span class="smpte-bar smpte-yellow"></span>
+          <span class="smpte-bar smpte-cyan"></span>
+          <span class="smpte-bar smpte-green"></span>
+          <span class="smpte-bar smpte-magenta"></span>
+          <span class="smpte-bar smpte-red"></span>
+          <span class="smpte-bar smpte-blue"></span>
+        </div>
+        <div class="crt-boot-osd">
+          <div class="crt-boot-telemetry">
+            <span id="crt-boot-label" class="crt-boot-label" data-i18n="boot.noSignal">NO SIGNAL</span>
+            <div id="crt-boot-signal" class="crt-boot-signal" data-level="0" aria-hidden="true">
+              <span class="crt-sig-tag" data-i18n="boot.signal">SIGNAL</span>
+              <span class="crt-sig-bars">
+                <span class="crt-sig-bar"></span>
+                <span class="crt-sig-bar"></span>
+                <span class="crt-sig-bar"></span>
+                <span class="crt-sig-bar"></span>
+                <span class="crt-sig-bar"></span>
+              </span>
+            </div>
+          </div>
+          <button id="crt-boot-skip" type="button" class="crt-btn crt-boot-skip" data-i18n="boot.skip">Skip</button>
+        </div>
+      </div>
+
       <div class="crt-scanlines" aria-hidden="true"></div>
+      <div class="crt-glass-sheen" aria-hidden="true"></div>
       <div class="crt-vignette" aria-hidden="true"></div>
     </div>
 

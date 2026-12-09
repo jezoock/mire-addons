@@ -33,7 +33,12 @@ const server = createServer(async (req, res) => {
   }
   const data = await readFile(target);
   const type = MIME[path.extname(target).toLowerCase()] ?? 'application/octet-stream';
-  res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' });
+  res.writeHead(200, {
+    'Content-Type': type,
+    'Cache-Control': 'no-store',
+    // Indispensable pour <script type="module"> dans un <iframe> sandbox="allow-scripts" (origine opaque).
+    'Access-Control-Allow-Origin': '*',
+  });
   res.end(data);
 });
 
