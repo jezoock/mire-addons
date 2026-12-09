@@ -15,7 +15,9 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SRC_DIR = path.join(HERE, 'src');
 const I18N_DIR = path.join(HERE, 'i18n');
-const DIST_DIR = path.join(HERE, 'dist');
+const outFlag = process.argv.indexOf('--out');
+const DIST_DIR =
+  outFlag !== -1 && process.argv[outFlag + 1] ? path.resolve(process.argv[outFlag + 1]) : path.join(HERE, 'dist');
 const ALLOWED_EXT = new Set(['.html', '.css', '.mjs']);
 
 /** Résout le dossier racine de `@mire/plugin-sdk`, avec repli relatif vers `../../sdk`. */
