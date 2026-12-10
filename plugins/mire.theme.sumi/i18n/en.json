@@ -55,6 +55,7 @@
       "home": {
         "pages": "Pages",
         "lists": "Lists",
+        "collections": "Collections",
         "explore": "Explore",
         "spotlight": "Spotlight",
         "itemCount": "{count} items",

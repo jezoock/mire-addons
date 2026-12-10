@@ -1,19 +1,20 @@
 /**
  * Point d’entrée du thème Sumi Pastel : poignée de main v2 avec Mire,
  * coque éditoriale Emakimono, canevas aquarelle/encre, moteur audio zen-cyber,
- * horloge vivante, fondu des papiers washi et scène d’aperçu des collections.
+ * horloge vivante, fondu des papiers washi et scène d’accueil interactive.
  */
 import {
   CATEGORY_ASSETS,
-  formatKanjiIndex,
-  resolveCategoryAsset,
   resolvePaperBackground,
 } from './assets.mjs';
 import { createSoundEngine } from './audio.mjs';
 import { connectMire, describeThemeError } from './bridge.mjs';
+import { createHomeStage } from './home-stage.mjs';
 import { createInkCanvas } from './ink-canvas.mjs';
 import { applySettings, DEFAULT_SETTINGS } from './settings.mjs';
 import { applyTranslations, createTranslator } from './texts.mjs';
+
+const STORAGE_LAST_CHANNEL = 'sumi.lastChannel';
 
 const state = {
   mire: null,
@@ -21,12 +22,11 @@ const state = {
   settings: { ...DEFAULT_SETTINGS },
   pages: [],
   lists: [],
-  channels: [],
   activeChannelId: null,
-  activeIndex: 0,
   playback: null,
   connected: false,
   visible: true,
+  homeInteractive: true,
   activePaperLayer: 'a',
   currentPaper: null,
   clockTimer: null,
@@ -35,17 +35,24 @@ const state = {
 
 let inkCanvas = null;
 let soundEngine = null;
+let homeStage = null;
 
 function byId(id) {
   return document.getElementById(id);
 }
 
 function isCoreShortcut(event) {
+  if (!event) return false;
   if (event.key === 'F11' || event.key === 'F12') return true;
   if ((event.ctrlKey || event.metaKey) && event.shiftKey && String(event.key || '').toLowerCase() === 'e') {
     return true;
   }
   return false;
+}
+
+function isEditableTarget(target) {
+  const tag = target?.tagName?.toLowerCase?.();
+  return tag === 'input' || tag === 'textarea' || tag === 'select' || Boolean(target?.isContentEditable);
 }
 
 function showToast(message, durationMs = 3600) {
@@ -151,183 +158,6 @@ function renderStatus() {
   }
 }
 
-function renderMeta() {
-  const paperChip = byId('chip-paper');
-  const motionChip = byId('chip-motion');
-  const langChip = byId('chip-lang');
-  if (paperChip) paperChip.textContent = state.settings.paper;
-  if (motionChip) motionChip.textContent = state.settings.motion;
-  if (langChip) langChip.textContent = state.t.lang;
-}
-
-function buildChannels() {
-  const pageChannels = (state.pages ?? []).map((p) => ({
-    id: p.id,
-    name: p.name,
-    icon: p.icon ?? null,
-    kind: 'page',
-    count: null,
-  }));
-  const listChannels = (state.lists ?? []).map((l) => ({
-    id: `list:${l.id}`,
-    name: l.name,
-    icon: 'list',
-    kind: 'list',
-    count: l.count ?? 0,
-  }));
-  state.channels = [...pageChannels, ...listChannels];
-}
-
-function renderStagePreview() {
-  const hasChannels = state.channels.length > 0;
-  let index = 0;
-  let channel = null;
-
-  if (hasChannels) {
-    const foundIdx = state.activeChannelId
-      ? state.channels.findIndex((c) => c.id === state.activeChannelId)
-      : -1;
-    index = foundIdx >= 0 ? foundIdx : Math.min(state.activeIndex, state.channels.length - 1);
-    channel = state.channels[index];
-    state.activeIndex = index;
-    state.activeChannelId = channel.id;
-  } else {
-    state.activeIndex = 0;
-    state.activeChannelId = null;
-  }
-
-  const asset = channel ? resolveCategoryAsset(channel) : CATEGORY_ASSETS.default;
-  const kanji = formatKanjiIndex(index + 1);
-
-  applyCategoryVariables(asset);
-  inkCanvas?.setCategoryTint(asset.accent);
-
-  const kanjiEl = byId('stage-kanji');
-  const crestEl = byId('stage-crest');
-  const titleEl = byId('stage-title');
-  const countEl = byId('stage-count');
-  const heroImg = byId('stage-hero-img');
-  const plateLabel = byId('stage-plate-label');
-  const plateCat = byId('stage-plate-category');
-
-  if (kanjiEl) kanjiEl.textContent = kanji;
-  if (crestEl) crestEl.src = asset.crest;
-  if (heroImg) {
-    heroImg.src = asset.hero;
-    heroImg.alt = channel ? channel.name : 'Sumi Pastel';
-  }
-  if (titleEl) {
-    if (channel) {
-      titleEl.removeAttribute('data-i18n');
-      titleEl.textContent = channel.name;
-    } else {
-      titleEl.setAttribute('data-i18n', 'home.explore');
-      titleEl.textContent = state.t('home.explore');
-    }
-  }
-  if (countEl) {
-    if (channel && typeof channel.count === 'number') {
-      countEl.textContent = state.t('home.itemCount', { count: channel.count });
-    } else if (hasChannels) {
-      countEl.textContent = `${index + 1} / ${state.channels.length}`;
-    } else {
-      countEl.textContent = '';
-    }
-  }
-  if (plateLabel) {
-    plateLabel.textContent = channel ? `${kanji} · ${channel.name}` : `${kanji} · Sumi Pastel`;
-  }
-  if (plateCat) {
-    plateCat.textContent = asset.id;
-  }
-
-  for (const pill of document.querySelectorAll('.sumi-channel-pill')) {
-    const isActive = Boolean(channel && pill.getAttribute('data-channel-id') === channel.id);
-    pill.classList.toggle('is-active', isActive);
-    pill.setAttribute('aria-pressed', String(isActive));
-  }
-}
-
-function activatePreviewChannel(channel, globalIndex, { sound = 'move', rippleEl = null } = {}) {
-  const changed = state.activeChannelId !== channel.id;
-  state.activeChannelId = channel.id;
-  state.activeIndex = globalIndex;
-  const asset = resolveCategoryAsset(channel);
-  renderStagePreview();
-
-  if (sound === 'select') {
-    soundEngine?.playSelect();
-  } else if (sound === 'move' && changed) {
-    soundEngine?.playMove(globalIndex);
-  }
-  if (rippleEl) {
-    triggerElementRipple(rippleEl, asset.accent);
-  }
-}
-
-function renderCollection(listId, countId, emptyId, items, offsetIndex, isList = false) {
-  const listEl = byId(listId);
-  const countEl = byId(countId);
-  const emptyEl = byId(emptyId);
-  if (!listEl || !countEl || !emptyEl) return;
-
-  countEl.textContent = String(items.length);
-  listEl.replaceChildren();
-  if (items.length === 0) {
-    emptyEl.hidden = false;
-    return;
-  }
-  emptyEl.hidden = true;
-
-  items.forEach((rawItem, localIdx) => {
-    const globalIndex = offsetIndex + localIdx;
-    const channel = isList
-      ? { id: `list:${rawItem.id}`, name: rawItem.name, icon: 'list', kind: 'list', count: rawItem.count ?? 0 }
-      : { id: rawItem.id, name: rawItem.name, icon: rawItem.icon ?? null, kind: 'page', count: null };
-
-    const asset = resolveCategoryAsset(channel);
-    const li = document.createElement('li');
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'sumi-channel-pill';
-    btn.setAttribute('data-channel-id', channel.id);
-    btn.setAttribute('aria-pressed', String(state.activeChannelId === channel.id));
-
-    const crest = document.createElement('img');
-    crest.className = 'sumi-channel-crest';
-    crest.src = asset.crest;
-    crest.alt = '';
-    crest.width = 18;
-    crest.height = 18;
-
-    const label = document.createElement('span');
-    label.textContent = channel.name;
-
-    btn.append(crest, label);
-
-    btn.addEventListener('pointerenter', () => {
-      activatePreviewChannel(channel, globalIndex, { sound: 'move' });
-    });
-    btn.addEventListener('focus', () => {
-      activatePreviewChannel(channel, globalIndex, { sound: 'move' });
-    });
-    btn.addEventListener('click', () => {
-      soundEngine?.unlock();
-      activatePreviewChannel(channel, globalIndex, { sound: 'select', rippleEl: btn });
-    });
-
-    li.append(btn);
-    listEl.append(li);
-  });
-}
-
-function renderLibraries() {
-  buildChannels();
-  renderCollection('pages-list', 'pages-count', 'pages-empty', state.pages, 0, false);
-  renderCollection('lists-list', 'lists-count', 'lists-empty', state.lists, state.pages.length, true);
-  renderStagePreview();
-}
-
 function renderPlayback() {
   const dockEl = byId('playback-dock');
   const titleEl = byId('playback-title');
@@ -368,12 +198,11 @@ function renderPlayback() {
   }
 }
 
-function renderAll() {
+function applyAllTranslations() {
   applyTranslations(document, state.t);
   renderStatus();
-  renderMeta();
-  renderLibraries();
   renderPlayback();
+  homeStage?.setTranslator(state.t);
 }
 
 function applyAllSettings(raw) {
@@ -382,33 +211,86 @@ function applyAllSettings(raw) {
   inkCanvas?.setSettings(state.settings);
   soundEngine?.setEnabled(state.settings.sound);
   soundEngine?.setCyberFx(state.settings.cyberFx);
-  renderMeta();
+  homeStage?.setSettings(state.settings);
 }
 
-async function refreshSettings() {
+async function openCoreScreen(screen, triggerEl = null) {
+  soundEngine?.unlock();
+  soundEngine?.playSelect();
+  triggerElementRipple(triggerEl, state.settings.paper === 'crepuscule' ? '#e6c686' : '#d94f47');
+  if (!state.mire || !screen) return;
+  showToast(null);
+  try {
+    await state.mire.screens.open(screen);
+  } catch (err) {
+    const message = describeThemeError(err, state.t);
+    if (message) showToast(message);
+  }
+}
+
+function openSearchScreen() {
+  return openCoreScreen('search', byId('btn-search'));
+}
+
+async function syncAllState({ includeLastChannel = false, invalidateSpotlight = false } = {}) {
   if (!state.mire) return;
-  const raw = await state.mire.settings.get();
-  applyAllSettings(raw);
+  const [rawSettings, info, pages, lists, playback, lastChannelId] = await Promise.all([
+    state.mire.settings.get(),
+    state.mire.app.info(),
+    state.mire.pages.list(),
+    state.mire.lists.list(),
+    state.mire.playback.state(),
+    includeLastChannel
+      ? state.mire.storage.get(STORAGE_LAST_CHANNEL).catch(() => null)
+      : Promise.resolve(null),
+  ]);
+
+  applyAllSettings(rawSettings);
+  state.t = createTranslator(info?.language);
+  document.documentElement.lang = state.t.lang;
+  state.pages = Array.isArray(pages) ? pages : [];
+  state.lists = Array.isArray(lists) ? lists : [];
+  state.playback = playback;
+
+  if (invalidateSpotlight) {
+    homeStage?.invalidateCache();
+  }
+  applyAllTranslations();
+
+  const preferredId = includeLastChannel && typeof lastChannelId === 'string' && lastChannelId
+    ? lastChannelId
+    : null;
+  homeStage?.setChannels(state.pages, state.lists, { preferredId });
 }
 
 async function refreshLanguage() {
   if (!state.mire) return;
-  const info = await state.mire.app.info();
+  const [info, pages, lists] = await Promise.all([
+    state.mire.app.info(),
+    state.mire.pages.list(),
+    state.mire.lists.list(),
+  ]);
   state.t = createTranslator(info?.language);
   document.documentElement.lang = state.t.lang;
-  renderAll();
+  state.pages = Array.isArray(pages) ? pages : [];
+  state.lists = Array.isArray(lists) ? lists : [];
+  homeStage?.invalidateCache();
+  applyAllTranslations();
+  homeStage?.setChannels(state.pages, state.lists);
 }
 
 async function refreshPages() {
   if (!state.mire) return;
   state.pages = await state.mire.pages.list();
-  renderLibraries();
+  homeStage?.invalidateCache();
+  homeStage?.setChannels(state.pages, state.lists);
 }
 
 async function refreshLists() {
   if (!state.mire) return;
   state.lists = await state.mire.lists.list();
-  renderLibraries();
+  homeStage?.invalidateCache();
+  homeStage?.setChannels(state.pages, state.lists);
 }
 
 async function refreshPlayback() {
@@ -419,20 +301,9 @@ async function refreshPlayback() {
 
 function bindTopbarActions() {
   for (const btn of document.querySelectorAll('[data-screen]')) {
-    btn.addEventListener('click', async () => {
-      soundEngine?.unlock();
-      soundEngine?.playSelect();
-      triggerElementRipple(btn, state.settings.paper === 'crepuscule' ? '#e6c686' : '#d94f47');
-      if (!state.mire) return;
+    btn.addEventListener('click', () => {
       const screen = btn.getAttribute('data-screen');
-      if (!screen) return;
-      showToast(null);
-      try {
-        await state.mire.screens.open(screen);
-      } catch (err) {
-        const message = describeThemeError(err, state.t);
-        if (message) showToast(message);
-      }
+      if (screen) void openCoreScreen(screen, btn);
     });
   }
 
@@ -464,18 +335,105 @@ function bindGlobalInputs() {
     soundEngine?.unlock();
   }, { passive: true });
 
-  document.addEventListener('keydown', (event) => {
+  window.addEventListener('keydown', (event) => {
     soundEngine?.unlock();
     if (isCoreShortcut(event)) return;
+    if (isEditableTarget(event.target)) return;
+
+    if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key === '/') {
+      event.preventDefault();
+      void openSearchScreen();
+      return;
+    }
+
+    if (event.target?.closest?.('.sumi-topbar, #media-view, #search-overlay, #tags-drawer')) {
+      return;
+    }
+
+    if (state.visible && state.homeInteractive) {
+      homeStage?.handleKey(event);
+    }
+  });
+}
+
+function createHomeController() {
+  return createHomeStage({
+    root: byId('home-stage'),
+    doc: document,
+    win: window,
+    t: state.t,
+    settings: state.settings,
+    audio: soundEngine,
+    inkCanvas,
+    loadLevel: (channelId) => (state.mire ? state.mire.pages.level(channelId) : Promise.resolve(null)),
+    onSaveLastChannel: (channelId) => {
+      state.activeChannelId = channelId;
+      if (!state.mire || !channelId) return;
+      state.mire.storage.set(STORAGE_LAST_CHANNEL, channelId).catch(() => {});
+    },
+    onSelectChannel: (channel) => {
+      const asset = channel?.asset ?? CATEGORY_ASSETS.default;
+      state.activeChannelId = channel?.id ?? null;
+      applyCategoryVariables(asset);
+      inkCanvas?.setCategoryTint(asset.accent);
+    },
+    onOpenChannel: (channel, group = null) => {
+      if (!channel) return;
+      soundEngine?.unlock();
+      soundEngine?.playSlash('in');
+      const origin = homeStage?.getActiveOrigin();
+      if (origin) {
+        inkCanvas?.triggerRipple(origin.x, origin.y, origin.color);
+      }
+      // Point d’accroche prêt pour l’ouverture du navigateur média SUMI-05
+      const label = group ? `${channel.name} · ${group.name}` : channel.name;
+      showToast(`${state.t('home.openCollection')} · ${label}`, 2200);
+    },
+    onOpenElement: async (element) => {
+      if (!element?.id) return;
+      soundEngine?.unlock();
+      soundEngine?.playOpen();
+      const origin = homeStage?.getActiveOrigin();
+      if (origin) {
+        inkCanvas?.triggerRipple(origin.x, origin.y, origin.color);
+      }
+      if (!state.mire) return;
+      showToast(null);
+      try {
+        await state.mire.elements.open(element.id);
+      } catch (err) {
+        const message = describeThemeError(err, state.t);
+        if (message) showToast(message);
+      }
+    },
+    onEditElement: async (element) => {
+      if (!element?.id) return;
+      soundEngine?.unlock();
+      soundEngine?.playSelect();
+      const origin = homeStage?.getActiveOrigin();
+      if (origin) {
+        inkCanvas?.triggerRipple(origin.x, origin.y, origin.color);
+      }
+      if (!state.mire) return;
+      showToast(null);
+      try {
+        await state.mire.elements.edit(element.id);
+      } catch (err) {
+        const message = describeThemeError(err, state.t);
+        if (message) showToast(message);
+      }
+    },
   });
 }
 
 async function start() {
   inkCanvas = createInkCanvas({ canvas: byId('ink-canvas') });
   soundEngine = createSoundEngine();
+  homeStage = createHomeController();
 
   applyAllSettings(DEFAULT_SETTINGS);
-  renderAll();
+  applyAllTranslations();
+  homeStage.setChannels([], []);
   startClock();
   inkCanvas.start();
   bindTopbarActions();
@@ -492,15 +450,10 @@ async function start() {
       document.body.dataset.visible = String(visible);
       inkCanvas?.setVisible(visible);
       soundEngine?.setVisible(visible);
+      homeStage?.setInteractive(visible && state.homeInteractive);
       if (visible) {
         startClock();
-        await Promise.all([
-          refreshSettings(),
-          refreshLanguage(),
-          refreshPages(),
-          refreshLists(),
-          refreshPlayback(),
-        ]);
+        await syncAllState({ invalidateSpotlight: true });
       } else {
         stopClock();
       }
@@ -517,17 +470,22 @@ async function start() {
     mire.on('playback.changed', () => {
       void refreshPlayback();
     });
-    mire.on('input', () => {
+    mire.on('input', (input) => {
       soundEngine?.unlock();
+      if (!state.visible || !state.homeInteractive || !input) return;
+      if (input.device === 'pad') {
+        homeStage?.handlePad(input.button, Boolean(input.repeat));
+      } else if (input.device === 'key') {
+        if (isCoreShortcut({ key: input.key })) return;
+        if (input.key === '/') {
+          void openSearchScreen();
+          return;
+        }
+        homeStage?.handleKey({ key: input.key, repeat: false, preventDefault() {} });
+      }
     });
 
-    await Promise.all([
-      refreshSettings(),
-      refreshLanguage(),
-      refreshPages(),
-      refreshLists(),
-      refreshPlayback(),
-    ]);
+    await syncAllState({ includeLastChannel: true });
     renderStatus();
   } catch (err) {
     state.connected = false;
