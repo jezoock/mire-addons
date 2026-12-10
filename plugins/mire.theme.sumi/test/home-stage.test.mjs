@@ -853,4 +853,96 @@ describe('contrôleur createHomeStage (home-stage.mjs)', () => {
 
     stage.destroy();
   });
+
+  it('synchronise pilier, indicateur, plaque Hero, compteur singulier et spotlight lors de setChannels sans sauvegarde parasite', async () => {
+    const timers = makeFakeTimers();
+    const { doc, root } = makeMockDocument();
+    const saved = [];
+
+    const stage = createHomeStage({
+      root,
+      doc,
+      t: createTranslator('fr', CATALOGS),
+      loadLevel: async (id) => ({
+        page: id,
+        total: id === 'games' ? 1 : 2,
+        next: null,
+        kind: 'elements',
+        elements: id === 'games'
+          ? [{ id: 'gam-1', name: 'Ōkami', kind: 'file', infos: { year: 2006 }, images: { poster: '/okami.webp' } }]
+          : [
+              { id: 'ser-1', name: 'Lain', kind: 'file', infos: { year: 1998 }, images: { poster: '/lain.webp' } },
+              { id: 'ser-2', name: 'Mushishi', kind: 'file', infos: { year: 2005 } },
+            ],
+      }),
+      onSaveLastChannel: (id) => saved.push(id),
+      now: timers.now,
+      setTimeoutFn: timers.setTimeoutFn,
+      clearTimeoutFn: timers.clearTimeoutFn,
+    });
+
+    const pagesFr = [
+      { id: 'series', name: 'Séries', icon: 'tv', pinned: true, order: 1 },
+      { id: 'games', name: 'Jeux', icon: 'gamepad', pinned: true, order: 2 },
+    ];
+    stage.setChannels(pagesFr, [], { preferredId: 'games' });
+    await timers.advanceBy(130);
+
+    // Le canal 'games' doit être actif partout dès le premier rendu (pas de sauvegarde au chargement)
+    assert.deepEqual(saved, []);
+    assert.equal(stage.getActiveChannel().id, 'games');
+    assert.equal(root.querySelector('#hero-title').textContent, 'Jeux');
+    assert.equal(root.querySelector('#hero-kanji').textContent, '〇二');
+    assert.equal(root.querySelector('#hero-count').textContent, '1 élément');
+    const plateA = root.querySelector('#hero-plate-a');
+    const plateB = root.querySelector('#hero-plate-b');
+    const activePlate1 = plateA.classList.contains('is-active') ? plateA : plateB;
+    assert.equal(activePlate1.src, CATEGORY_ASSETS.games.hero);
+
+    let pillars = root.querySelectorAll('.sumi-pillar-btn');
+    assert.equal(pillars[1].classList.contains('is-active'), true);
+    assert.equal(pillars[1].getAttribute('aria-pressed'), 'true');
+    assert.equal(pillars[0].classList.contains('is-active'), false);
+    assert.equal(root.querySelector('.sumi-spotlight-title').textContent, 'Ōkami');
+
+    // Simule un refresh passif (view.changed / language.changed) avec une nouvelle liste de pages en anglais
+    const pagesEn = [
+      { id: 'series', name: 'Series', icon: 'tv', pinned: true, order: 1 },
+      { id: 'games', name: 'Games', icon: 'gamepad', pinned: true, order: 2 },
+    ];
+    stage.invalidateCache(null, { reload: false });
+    stage.setTranslator(createTranslator('en', CATALOGS));
+    stage.setChannels(pagesEn, []);
+    await timers.advanceBy(130);
+
+    assert.deepEqual(saved, []);
+    assert.equal(stage.getActiveChannel().id, 'games');
+    assert.equal(root.querySelector('#hero-title').textContent, 'Games');
+    assert.equal(root.querySelector('#hero-kanji').textContent, '〇二');
+    assert.equal(root.querySelector('#hero-count').textContent, '1 item');
+    const activePlate2 = plateA.classList.contains('is-active') ? plateA : plateB;
+    assert.equal(activePlate2.src, CATEGORY_ASSETS.games.hero);
+    pillars = root.querySelectorAll('.sumi-pillar-btn');
+    assert.equal(pillars[1].classList.contains('is-active'), true);
+    assert.equal(root.querySelector('.sumi-spotlight-title').textContent, 'Ōkami');
+
+    // Retour vers 'series' (2 éléments -> pluriel) + vérification géométrie indicateur dans #pillar-rail
+    stage.selectIndex(0);
+    await timers.advanceBy(130);
+    assert.equal(root.querySelector('#hero-count').textContent, '2 items');
+
+    const pillarList = root.querySelector('#pillar-list');
+    const activeBtn = root.querySelectorAll('.sumi-pillar-btn')[0];
+    assert.equal(activeBtn.classList.contains('is-active'), true);
+    pillarList.offsetTop = 12;
+    activeBtn.offsetParent = pillarList;
+    activeBtn.offsetTop = 8;
+    activeBtn.offsetHeight = 44;
+    stage.focusActive();
+    const indicator = root.querySelector('#pillar-ink-indicator');
+    assert.equal(indicator.style.getPropertyValue('--indicator-y'), '20px');
+    assert.equal(indicator.style.getPropertyValue('--indicator-h'), '44px');
+
+    stage.destroy();
+  });
 });

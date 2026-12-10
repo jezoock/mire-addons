@@ -51,6 +51,13 @@ export function createTranslator(lang, catalogs = CATALOGS) {
   return t;
 }
 
+/** Retourne la forme singulière lorsque `count === 1`, sinon la forme plurielle `{count}`. */
+export function formatCount(t, singularKey, pluralKey, count) {
+  const n = Number.isFinite(count) ? Math.max(0, Math.trunc(count)) : 0;
+  if (typeof t !== 'function') return String(n);
+  return n === 1 ? t(singularKey) : t(pluralKey, { count: n });
+}
+
 /** Applique les traductions aux éléments portant `data-i18n*` dans `root`. */
 export function applyTranslations(root, t) {
   if (!root || typeof root.querySelectorAll !== 'function' || typeof t !== 'function') return;

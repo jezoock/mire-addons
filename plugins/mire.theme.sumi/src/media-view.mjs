@@ -9,6 +9,7 @@
 import { CATEGORY_ASSETS, formatKanjiIndex } from './assets.mjs';
 import { describeThemeError, isSafeImageUrl } from './bridge.mjs';
 import { DEFAULT_SETTINGS, normalizeSettings } from './settings.mjs';
+import { formatCount } from './texts.mjs';
 
 const DEFAULT_PREFETCH_THRESHOLD = 16;
 const DEFAULT_SCROLL_THRESHOLD_PX = 260;
@@ -561,6 +562,7 @@ export function createMediaView({
   let loadingMore = false;
   let runCounter = 0;
   let syncingFocus = false;
+  let pointerSelectOnlyIdx = -1;
   let lastActivateAt = -Infinity;
 
   let ambientActiveLayer = 'a';
@@ -650,7 +652,7 @@ export function createMediaView({
         dom.count.textContent = translate('media.loading');
       } else {
         const displayCount = Math.max(total, items.length);
-        dom.count.textContent = translate('home.itemCount', { count: displayCount });
+        dom.count.textContent = formatCount(translate, 'home.itemCountOne', 'home.itemCount', displayCount);
       }
     }
   }
@@ -752,7 +754,7 @@ export function createMediaView({
       }
       dom.detailBadges?.append(
         createBadge(translate('home.collections'), 'sumi-badge is-accent'),
-        createBadge(translate('home.itemCount', { count: grp.count }), 'sumi-badge'),
+        createBadge(formatCount(translate, 'home.itemCountOne', 'home.itemCount', grp.count), 'sumi-badge'),
       );
       if (dom.detailOverview) {
         dom.detailOverview.textContent = translate('home.openCollection');
@@ -836,7 +838,7 @@ export function createMediaView({
 
   function buildCardMetaText(item) {
     if (item.kind === 'group') {
-      return translate('home.itemCount', { count: item.group.count });
+      return formatCount(translate, 'home.itemCountOne', 'home.itemCount', item.group.count);
     }
     const meta = item.meta;
     const parts = [];
@@ -948,6 +950,20 @@ export function createMediaView({
     body.append(titleEl, metaEl, tagsRow);
     card.append(kanjiBadge, thumb, body);
 
+    card.addEventListener('pointerdown', () => {
+      if (destroyed || !interactive || !open) return;
+      // Mémorise que le focus vient d'être déclenché par ce clic pour éviter d'ouvrir dès le premier clic.
+      pointerSelectOnlyIdx = idx !== focusedIndex ? idx : -1;
+    });
+
+    card.addEventListener('pointercancel', () => {
+      if (pointerSelectOnlyIdx === idx) pointerSelectOnlyIdx = -1;
+    });
+
+    card.addEventListener('blur', () => {
+      if (pointerSelectOnlyIdx === idx) pointerSelectOnlyIdx = -1;
+    });
+
     card.addEventListener('focus', () => {
       if (destroyed || syncingFocus || !open) return;
       if (idx !== focusedIndex) {
@@ -957,7 +973,16 @@ export function createMediaView({
 
     card.addEventListener('click', (event) => {
       if (destroyed || !interactive || !open) return;
-      if (Number(event?.detail) >= 2) return;
+      if (Number(event?.detail) >= 2) {
+        pointerSelectOnlyIdx = -1;
+        return;
+      }
+      if (pointerSelectOnlyIdx === idx) {
+        pointerSelectOnlyIdx = -1;
+        triggerCardRipple(card);
+        return;
+      }
+      pointerSelectOnlyIdx = -1;
       if (idx !== focusedIndex) {
         selectIndex(idx, { scroll: true, focusDom: true, sound: 'move', ripple: true, prefetch: true });
         return;
@@ -968,6 +993,7 @@ export function createMediaView({
 
     card.addEventListener('dblclick', () => {
       if (destroyed || !interactive || !open) return;
+      pointerSelectOnlyIdx = -1;
       const currentNow = now();
       if (currentNow - lastActivateAt < 350 && idx === focusedIndex) return;
       if (idx !== focusedIndex) {
@@ -1126,6 +1152,7 @@ export function createMediaView({
     total = 0;
     nextCursor = null;
     focusedIndex = 0;
+    pointerSelectOnlyIdx = -1;
     if (dom.itemsGrid) {
       dom.itemsGrid.replaceChildren?.();
       dom.itemsGrid.setAttribute('aria-busy', String(Boolean(loading)));

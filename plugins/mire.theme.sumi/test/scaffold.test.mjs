@@ -12,7 +12,7 @@ import { connectMire, describeThemeError, isSafeImageUrl } from '../dist/bridge.
 import { CATALOGS } from '../dist/catalogs.mjs';
 import { connect as connectClient, THEME_API_VERSION, ThemeApiError } from '../dist/mire-theme-client.mjs';
 import { applySettings, DEFAULT_SETTINGS, normalizeSettings, SETTING_OPTIONS } from '../dist/settings.mjs';
-import { applyTranslations, createTranslator, normalizeLanguage } from '../dist/texts.mjs';
+import { applyTranslations, createTranslator, formatCount, normalizeLanguage } from '../dist/texts.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PLUGIN_DIR = path.dirname(HERE);
@@ -207,7 +207,16 @@ describe('modules runtime dist/ (texts, settings, bridge)', () => {
     const tFr = createTranslator('fr-CA', CATALOGS);
     assert.equal(tFr.lang, 'fr');
     assert.equal(tFr('home.itemCount', { count: 7 }), '7 éléments');
+    assert.equal(formatCount(tFr, 'home.itemCountOne', 'home.itemCount', 1), '1 élément');
+    assert.equal(formatCount(tFr, 'home.itemCountOne', 'home.itemCount', 2), '2 éléments');
+    assert.equal(formatCount(tFr, 'home.itemCountOne', 'home.itemCount', 0), '0 éléments');
     assert.equal(tFr('missing.key'), 'missing.key');
+
+    const tEn = createTranslator('en', CATALOGS);
+    assert.equal(formatCount(tEn, 'home.itemCountOne', 'home.itemCount', 1), '1 item');
+    assert.equal(formatCount(tEn, 'home.itemCountOne', 'home.itemCount', 0), '0 items');
+    assert.equal(formatCount(tEn, 'search.resultsCountOne', 'search.resultsCount', 1), '1 result');
+    assert.equal(formatCount(tEn, 'tags.countOne', 'tags.count', 1), '1 tagged item');
 
     const tFallback = createTranslator('fr', {
       en: { greet: 'Hello {name}', onlyEn: 'Fallback {n}' },

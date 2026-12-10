@@ -1011,17 +1011,27 @@ describe('contrôleur createMediaView (media-view.mjs)', () => {
       },
       onEditElement: (el) => edited.push(el.id),
       onReportError: (err) => reportedErrors.push(err.code),
-      loadLevel: async () => ({
-        page: 'movies',
-        total: 3,
-        next: null,
-        kind: 'elements',
-        elements: [
-          { id: 'mov-1', name: 'Paprika', kind: 'file', infos: { year: 2006 } },
-          { id: 'err-inactive', name: 'Hidden', kind: 'file', infos: {} },
-          { id: 'err-no-input', name: 'Blocked', kind: 'file', infos: {} },
-        ],
-      }),
+      loadLevel: async (channelId) => (
+        channelId === 'single-ch'
+          ? {
+              page: 'single-ch',
+              total: 1,
+              next: null,
+              kind: 'elements',
+              elements: [{ id: 'mov-solo', name: 'Solo', kind: 'file', infos: { year: 2020 } }],
+            }
+          : {
+              page: 'movies',
+              total: 3,
+              next: null,
+              kind: 'elements',
+              elements: [
+                { id: 'mov-1', name: 'Paprika', kind: 'file', infos: { year: 2006 } },
+                { id: 'err-inactive', name: 'Hidden', kind: 'file', infos: {} },
+                { id: 'err-no-input', name: 'Blocked', kind: 'file', infos: {} },
+              ],
+            }
+      ),
     });
 
     await view.openChannel({ id: 'movies', name: 'Movies', kanji: '〇一', asset: CATEGORY_ASSETS.movies });
@@ -1052,12 +1062,25 @@ describe('contrôleur createMediaView (media-view.mjs)', () => {
     await flushMicrotasks();
     assert.deepEqual(reportedErrors, ['no-input']);
 
-    // Manette 'a' et 'x' sur carte 0
+    // Séquence réelle navigateur pointerdown -> focus -> click sur carte non focalisée (0) :
+    // 1er clic focalise uniquement sans ouvrir ; 2e clic sur carte focalisée ouvre !
+    cards[0].dispatchEvent('pointerdown');
+    cards[0].focus();
     cards[0].click(1);
+    await flushMicrotasks();
+    assert.equal(view.getState().focusedIndex, 0);
+    assert.equal(root.querySelector('#media-detail-title').textContent, 'Paprika');
+    assert.deepEqual(opened, []);
+
+    cards[0].click(1);
+    await flushMicrotasks();
+    assert.deepEqual(opened, ['mov-1']);
+
+    // Manette 'a' et 'x' sur carte 0
     assert.equal(view.handlePad('a', false), true);
     assert.equal(view.handlePad('x', false), true);
     await flushMicrotasks();
-    assert.deepEqual(opened, ['mov-1']);
+    assert.deepEqual(opened, ['mov-1', 'mov-1']);
     assert.deepEqual(edited, ['mov-1']);
 
     // Retraduction dynamique EN -> FR
@@ -1065,6 +1088,15 @@ describe('contrôleur createMediaView (media-view.mjs)', () => {
     view.setTranslator(createTranslator('fr', CATALOGS));
     assert.equal(root.querySelector('#media-back-btn').textContent, 'Retour');
     assert.equal(root.querySelector('#media-detail-open').textContent, 'Ouvrir');
+
+    // Compteur singulier / pluriel dans l'en-tête média
+    assert.equal(root.querySelector('#media-count').textContent, '3 éléments');
+    await view.openChannel(
+      { id: 'single-ch', name: 'Unique', kanji: '〇九', asset: CATEGORY_ASSETS.movies },
+    );
+    assert.equal(root.querySelector('#media-count').textContent, '1 élément');
+    view.setTranslator(createTranslator('en', CATALOGS));
+    assert.equal(root.querySelector('#media-count').textContent, '1 item');
 
     // Pause interactive
     view.setInteractive(false);

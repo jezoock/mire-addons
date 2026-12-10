@@ -589,8 +589,8 @@ describe('coque HTML Emakimono et système de design CSS (dist/)', () => {
       'id="status-dot"',
       'id="status-text"',
       'id="sumi-clock"',
+      'id="btn-search"',
       'data-action="search"',
-      'data-screen="search"',
       'data-action="tags"',
       'data-screen="explorer"',
       'data-screen="centre"',
@@ -619,6 +619,8 @@ describe('coque HTML Emakimono et système de design CSS (dist/)', () => {
     ]) {
       assert.ok(html.includes(needle), `index.html doit contenir ${needle}`);
     }
+
+    assert.equal(html.includes('data-screen="search"'), false);
 
     assert.equal(/<style\b/i.test(html), false);
     assert.equal(/\bstyle\s*=/i.test(html), false);
