@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Arc calligraphique d'objectif optique -->
+  <path
+    d="M11 33 C7 25, 9 14, 18 9 C27 5, 37 10, 40 19"
+    stroke="#17161e"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M37 33 C32 39, 21 41, 14 36"
+    stroke="#17161e"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    opacity="0.72"
+  />
+  <!-- Diaphragme géométrique cyber et repères de visée -->
+  <circle cx="24" cy="24" r="9.5" stroke="#2196a8" stroke-width="1.2" />
+  <path d="M24 14.5 L28 21.5 M32.5 20.5 L25.5 24.5 M27 33 L23 26 M15.5 27.5 L22.5 23.5" stroke="#c9a66b" stroke-width="1" stroke-linecap="round" />
+  <circle cx="24" cy="24" r="2.3" fill="#d94f47" />
+</svg>

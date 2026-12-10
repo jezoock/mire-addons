@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Silhouette de montagne sumi-e au pinceau -->
+  <path
+    d="M10 31 L19 20 L25 27 L31 22 L38 31"
+    stroke="#17161e"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Cadre passe-partout géométrique -->
+  <rect x="9" y="11" width="30" height="26" rx="2" stroke="#2196a8" stroke-width="1.2" />
+  <path d="M13 15 H18 M30 33 H35" stroke="#c9a66b" stroke-width="1.1" stroke-linecap="round" />
+  <circle cx="31" cy="16.5" r="2.3" fill="#d94f47" />
+</svg>

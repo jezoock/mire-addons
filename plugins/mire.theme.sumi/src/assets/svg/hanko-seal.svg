@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="hanko-vermilion" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e25b52" />
+      <stop offset="100%" stop-color="#c94038" />
+    </linearGradient>
+  </defs>
+  <!-- Corps du sceau vermillon sculpté à la main -->
+  <path
+    d="M11 6.5 L26 6 L27.5 7.2 L39 6.2 L53 6.8 C56.2 7 57.5 8.5 57.6 11.8 L57.2 28 L58 30 L57.4 52.5 C57.2 55.8 55.5 57.4 52.2 57.5 L34 57.2 L32 58 L11.5 57.4 C8.2 57.2 6.6 55.6 6.5 52.2 L6.8 33 L6 31 L6.6 11.5 C6.8 8.3 8.3 6.7 11 6.5 Z"
+    fill="url(#hanko-vermilion)"
+  />
+  <!-- Filet intérieur gravé avec légères brèches de pierre -->
+  <path
+    d="M12.5 12.5 L29 12.2 M34 12.4 L51.5 12.6 L51.6 31 M51.4 36 L51.5 51.5 L31 51.6 M26 51.4 L12.5 51.5 L12.4 29 M12.6 24 L12.5 12.5"
+    stroke="#faf5ef"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    opacity="0.88"
+  />
+  <!-- Glyphe calligraphique stylisé 墨 / Mire -->
+  <path
+    d="M21 19.5 H43 V29 H21 Z M25.5 23.8 H38.5 M32 19.5 V45.5 M22.5 35.5 H41.5 M18.5 45.5 H45.5"
+    stroke="#faf5ef"
+    stroke-width="2.9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M23 39.5 L25.2 42.5 M41 39.5 L38.8 42.5"
+    stroke="#faf5ef"
+    stroke-width="2.1"
+    stroke-linecap="round"
+    opacity="0.92"
+  />
+</svg>
