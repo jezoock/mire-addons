@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "CRT 90 theme",
+      "description": "A 1990s television look for Mire: curved screen, 3D channel dial, and tape-style player controls."
+    },
+    "themes": {
+      "crt90": {
+        "name": "CRT 90",
+        "description": "90s cathode-ray tube television with glowing screen lines, 3D channel ring, and cassette player bar."
+      }
+    },
+    "settings": {
+      "phosphor": {
+        "label": "Screen tint",
+        "options": {
+          "trinitron": "Color TV",
+          "green": "Green screen",
+          "amber": "Amber screen"
+        }
+      },
+      "scanlines": {
+        "label": "Screen lines",
+        "options": {
+          "off": "Off",
+          "subtle": "Light",
+          "medium": "Medium",
+          "strong": "Strong"
+        }
+      },
+      "curvature": {
+        "label": "Curved glass screen"
+      },
+      "bootStatic": {
+        "label": "Warm-up snow on start"
+      },
+      "sound": {
+        "label": "TV clicks and hum"
+      }
+    },
+    "ui": {
+      "title": "CRT 90 — Mire",
+      "boot": {
+        "noSignal": "NO SIGNAL",
+        "tuning": "TUNING CH-01…",
+        "locked": "SIGNAL LOCKED",
+        "signal": "SIGNAL",
+        "skip": "Skip"
+      },
+      "osd": {
+        "av": "AV-1",
+        "brand": "MIRE CRT 90",
+        "stereo": "STEREO",
+        "spMode": "SP MODE",
+        "hifi": "HI-FI STEREO",
+        "channel": "CH {channel}",
+        "items": "{count} items"
+      },
+      "carousel": {
+        "title": "Channels",
+        "hint": "Left/Right to turn · Enter/Click to open · 1–9 jump",
+        "empty": "No channels available yet.",
+        "prev": "Previous channel",
+        "next": "Next channel",
+        "channelTag": "CH-{channel}",
+        "channelTypePage": "CHANNEL",
+        "channelTypeList": "LIST",
+        "openChannel": "Open channel {name}"
+      },
+      "media": {
+        "back": "Back",
+        "browserLabel": "Media browser",
+        "breadcrumbLabel": "Folder trail",
+        "empty": "Nothing in this channel yet.",
+        "loading": "Loading…",
+        "loadingMore": "Loading more items…",
+        "groupCount": "{count} items",
+        "itemsTotal": "{count} items",
+        "itemCounter": "ITEM {current} / {total}",
+        "position": "{current} / {total}",
+        "play": "Open",
+        "openVideo": "Play",
+        "openGroup": "Open folder",
+        "edit": "Edit info",
+        "unavailable": "Unavailable",
+        "previewTag": "PREVIEW // CH-{channel}",
+        "folderTag": "FOLDER // CH-{channel}",
+        "folderBadge": "FOLDER",
+        "vhsTape": "VHS // HI-FI",
+        "noOverview": "No summary available for this item yet.",
+        "hint": "Arrows to move · Enter to open · E to edit · Esc back"
+      },
+      "kind": {
+        "file": "File",
+        "site": "Website",
+        "game": "Game",
+        "program": "App",
+        "stream": "Stream"
+      },
+      "screen": {
+        "search": "Search",
+        "centre": "Hub",
+        "explorer": "Folders",
+        "settings": "Settings"
+      },
+      "vcr": {
+        "play": "PLAY",
+        "pause": "PAUSE",
+        "stop": "STOP",
+        "idle": "STANDBY",
+        "prev": "Previous",
+        "rew": "Rewind 10s",
+        "fwd": "Forward 10s",
+        "next": "Next",
+        "volDown": "Volume down",
+        "volUp": "Volume up",
+        "video": "VIDEO",
+        "audio": "AUDIO",
+        "volume": "VOL {level}%",
+        "transportLabel": "Playback controls"
+      },
+      "search": {
+        "placeholder": "Search all channels…",
+        "empty": "No results for “{query}”.",
+        "results": "{count} results",
+        "title": "TELETEXT SEARCH",
+        "pageTag": "P100",
+        "quickBtn": "Quick search",
+        "close": "Close",
+        "native": "MIRE SEARCH ↗",
+        "hint": "Up/Down to pick · Enter to open · Esc to close",
+        "prompt": "TYPE TO SEARCH",
+        "loading": "SEARCHING…"
+      },
+      "status": {
+        "connecting": "Connecting to Mire…",
+        "opening": "Opening…",
+        "notFound": "This item could not be found.",
+        "failed": "Action could not be completed."
+      }
+    }
+  }
+}

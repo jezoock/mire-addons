@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Thème CRT 90",
+      "description": "Une apparence de téléviseur des années 90 pour Mire : écran bombé, sélecteur de chaînes en 3D et barre façon magnétoscope."
+    },
+    "themes": {
+      "crt90": {
+        "name": "CRT 90",
+        "description": "Téléviseur cathodique des années 90 avec lignes d’écran, anneau de chaînes en 3D et lecteur façon cassette."
+      }
+    },
+    "settings": {
+      "phosphor": {
+        "label": "Couleur de l’écran",
+        "options": {
+          "trinitron": "Télé couleur",
+          "green": "Écran vert",
+          "amber": "Écran ambre"
+        }
+      },
+      "scanlines": {
+        "label": "Lignes de l’écran",
+        "options": {
+          "off": "Désactivées",
+          "subtle": "Légères",
+          "medium": "Moyennes",
+          "strong": "Marquées"
+        }
+      },
+      "curvature": {
+        "label": "Écran en verre bombé"
+      },
+      "bootStatic": {
+        "label": "Neige au démarrage"
+      },
+      "sound": {
+        "label": "Clics et souffle du téléviseur"
+      }
+    },
+    "ui": {
+      "title": "CRT 90 — Mire",
+      "boot": {
+        "noSignal": "AUCUN SIGNAL",
+        "tuning": "CALAGE CH-01…",
+        "locked": "SIGNAL CALÉ",
+        "signal": "SIGNAL",
+        "skip": "Passer"
+      },
+      "osd": {
+        "av": "AV-1",
+        "brand": "MIRE CRT 90",
+        "stereo": "STÉRÉO",
+        "spMode": "MODE SP",
+        "hifi": "STÉRÉO HI-FI",
+        "channel": "CH {channel}",
+        "items": "{count} éléments"
+      },
+      "carousel": {
+        "title": "Chaînes",
+        "hint": "Gauche/Droite pour tourner · Entrée/Clic pour ouvrir · 1–9 direct",
+        "empty": "Aucune chaîne disponible pour le moment.",
+        "prev": "Chaîne précédente",
+        "next": "Chaîne suivante",
+        "channelTag": "CH-{channel}",
+        "channelTypePage": "CHAÎNE",
+        "channelTypeList": "LISTE",
+        "openChannel": "Ouvrir la chaîne {name}"
+      },
+      "media": {
+        "back": "Retour",
+        "browserLabel": "Navigateur des médias",
+        "breadcrumbLabel": "Chemin des dossiers",
+        "empty": "Rien dans cette chaîne pour le moment.",
+        "loading": "Chargement…",
+        "loadingMore": "Chargement de la suite…",
+        "groupCount": "{count} éléments",
+        "itemsTotal": "{count} éléments",
+        "itemCounter": "ÉLÉMENT {current} / {total}",
+        "position": "{current} / {total}",
+        "play": "Ouvrir",
+        "openVideo": "Lire",
+        "openGroup": "Ouvrir le dossier",
+        "edit": "Modifier les infos",
+        "unavailable": "Indisponible",
+        "previewTag": "APERÇU // CH-{channel}",
+        "folderTag": "DOSSIER // CH-{channel}",
+        "folderBadge": "DOSSIER",
+        "vhsTape": "VHS // HI-FI",
+        "noOverview": "Aucun résumé disponible pour cet élément.",
+        "hint": "Flèches pour naviguer · Entrée pour ouvrir · E pour modifier · Échap retour"
+      },
+      "kind": {
+        "file": "Fichier",
+        "site": "Site web",
+        "game": "Jeu",
+        "program": "Programme",
+        "stream": "Flux"
+      },
+      "screen": {
+        "search": "Recherche",
+        "centre": "Centre",
+        "explorer": "Dossiers",
+        "settings": "Réglages"
+      },
+      "vcr": {
+        "play": "LECTURE",
+        "pause": "PAUSE",
+        "stop": "ARRÊT",
+        "idle": "VEILLE",
+        "prev": "Précédent",
+        "rew": "Reculer de 10 s",
+        "fwd": "Avancer de 10 s",
+        "next": "Suivant",
+        "volDown": "Baisser le volume",
+        "volUp": "Monter le volume",
+        "video": "VIDÉO",
+        "audio": "AUDIO",
+        "volume": "VOL {level}%",
+        "transportLabel": "Commandes de lecture"
+      },
+      "search": {
+        "placeholder": "Chercher dans toutes les chaînes…",
+        "empty": "Aucun résultat pour « {query} ».",
+        "results": "{count} résultats",
+        "title": "RECHERCHE TÉLÉTEXTE",
+        "pageTag": "P100",
+        "quickBtn": "Recherche rapide",
+        "close": "Fermer",
+        "native": "RECHERCHE MIRE ↗",
+        "hint": "Haut/Bas pour choisir · Entrée pour ouvrir · Échap pour fermer",
+        "prompt": "TAPEZ UN MOT",
+        "loading": "RECHERCHE…"
+      },
+      "status": {
+        "connecting": "Connexion à Mire…",
+        "opening": "Ouverture…",
+        "notFound": "Cet élément est introuvable.",
+        "failed": "L’action n’a pas pu aboutir."
+      }
+    }
+  }
+}

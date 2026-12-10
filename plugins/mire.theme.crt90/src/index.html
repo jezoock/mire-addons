@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CRT 90 — Mire</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div id="crt-screen" class="crt-screen">
+      <header id="crt-osd-top" class="crt-osd-top">
+        <div class="crt-smpte-strip" aria-hidden="true">
+          <span class="smpte-bar smpte-gray"></span>
+          <span class="smpte-bar smpte-yellow"></span>
+          <span class="smpte-bar smpte-cyan"></span>
+          <span class="smpte-bar smpte-green"></span>
+          <span class="smpte-bar smpte-magenta"></span>
+          <span class="smpte-bar smpte-red"></span>
+          <span class="smpte-bar smpte-blue"></span>
+        </div>
+        <div class="crt-osd-row">
+          <div class="crt-osd-left">
+            <span class="crt-osd-input">
+              <span id="crt-osd-av" class="crt-osd-badge" data-i18n="osd.av">AV-1</span>
+              <span class="crt-osd-sep" aria-hidden="true">//</span>
+              <span id="crt-osd-brand" class="crt-osd-brand" data-i18n="osd.brand">MIRE CRT 90</span>
+            </span>
+            <span id="crt-osd-channel" class="crt-osd-channel">CH 01</span>
+            <span id="crt-osd-items" class="crt-osd-items">0 items</span>
+          </div>
+          <nav class="crt-osd-actions" aria-label="Mire">
+            <button
+              id="crt-btn-quick-search"
+              type="button"
+              class="crt-btn crt-btn-osd crt-btn-osd-search"
+              data-action="quick-search"
+              data-i18n-aria="search.quickBtn"
+              data-i18n-title="search.quickBtn"
+            >
+              <span data-btn-text data-i18n="search.quickBtn">Quick search</span>
+              <kbd class="crt-kbd" aria-hidden="true">/</kbd>
+            </button>
+            <button type="button" class="crt-btn crt-btn-osd" data-screen="search" data-i18n="screen.search">Search</button>
+            <button type="button" class="crt-btn crt-btn-osd" data-screen="centre" data-i18n="screen.centre">Hub</button>
+            <button type="button" class="crt-btn crt-btn-osd" data-screen="explorer" data-i18n="screen.explorer">Folders</button>
+            <button type="button" class="crt-btn crt-btn-osd" data-screen="settings" data-i18n="screen.settings">Settings</button>
+          </nav>
+          <div class="crt-osd-right">
+            <span id="crt-osd-clock" class="crt-osd-clock" aria-label="00:00">
+              <span id="crt-osd-clock-hh">00</span><span class="crt-clock-sep" aria-hidden="true">:</span><span id="crt-osd-clock-mm">00</span>
+            </span>
+            <span id="crt-osd-stereo" class="crt-osd-badge crt-osd-stereo" data-i18n="osd.stereo">STEREO</span>
+          </div>
+        </div>
+      </header>
+
+      <main id="crt-home" class="crt-home">
+        <div id="crt-carousel-stage" class="crt-carousel-stage">
+          <canvas id="crt-carousel-canvas" class="crt-carousel-canvas" aria-hidden="true"></canvas>
+          <button
+            id="crt-carousel-prev"
+            type="button"
+            class="crt-btn crt-carousel-nav crt-carousel-nav-prev"
+            data-i18n-aria="carousel.prev"
+            aria-label="Previous channel"
+          >&#9664;</button>
+          <button
+            id="crt-carousel-next"
+            type="button"
+            class="crt-btn crt-carousel-nav crt-carousel-nav-next"
+            data-i18n-aria="carousel.next"
+            aria-label="Next channel"
+          >&#9654;</button>
+          <div id="crt-carousel-osd" class="crt-carousel-osd">
+            <button id="crt-carousel-open" type="button" class="crt-carousel-plate">
+              <span id="crt-carousel-num" class="crt-carousel-num">CH-01</span>
+              <span class="crt-carousel-sep" aria-hidden="true">&#183;</span>
+              <span id="crt-carousel-name" class="crt-carousel-name">—</span>
+            </button>
+            <div id="crt-carousel-meta" class="crt-carousel-meta"></div>
+            <div id="crt-carousel-dots" class="crt-carousel-dots" role="tablist" data-i18n-aria="carousel.title" aria-label="Channels"></div>
+            <p id="crt-carousel-hint" class="crt-carousel-hint" data-i18n="carousel.hint">Left/Right to turn, OK to open</p>
+          </div>
+          <p id="crt-carousel-empty" class="crt-empty crt-carousel-empty" hidden data-i18n="carousel.empty">No channels available yet.</p>
+        </div>
+      </main>
+
+      <section id="crt-media" class="crt-media" hidden data-i18n-aria="media.browserLabel" aria-label="Media browser">
+        <div class="crt-media-head">
+          <button id="crt-media-back" type="button" class="crt-btn crt-media-back">
+            <span aria-hidden="true">&#9664;</span>
+            <span data-btn-text data-i18n="media.back">Back</span>
+          </button>
+          <nav class="crt-media-trail" data-i18n-aria="media.breadcrumbLabel" aria-label="Folder trail">
+            <ol id="crt-media-crumbs" class="crt-media-crumbs"></ol>
+          </nav>
+          <span id="crt-media-count" class="crt-media-count"></span>
+        </div>
+
+        <div class="crt-media-workspace">
+          <div class="crt-media-grid-wrap">
+            <ul id="crt-media-grid" class="crt-media-grid" role="listbox" tabindex="-1"></ul>
+            <p id="crt-media-empty" class="crt-empty crt-media-empty" hidden data-i18n="media.empty">Nothing in this channel yet.</p>
+            <div id="crt-media-more-indicator" class="crt-media-more" hidden data-i18n="media.loadingMore">Loading more items…</div>
+          </div>
+
+          <aside id="crt-media-detail" class="crt-media-detail" aria-live="polite">
+            <div id="crt-detail-tag" class="crt-detail-tag">PREVIEW // CH-01</div>
+            <div id="crt-detail-visual" class="crt-detail-visual"></div>
+            <h2 id="crt-detail-title" class="crt-detail-title">—</h2>
+            <div id="crt-detail-chips" class="crt-detail-chips"></div>
+            <p id="crt-detail-overview" class="crt-detail-overview"></p>
+            <div class="crt-detail-actions">
+              <button id="crt-detail-open" type="button" class="crt-btn crt-btn-primary">
+                <span aria-hidden="true">&#9654;</span>
+                <span data-btn-text data-i18n="media.play">Open</span>
+              </button>
+              <button id="crt-detail-edit" type="button" class="crt-btn">
+                <span aria-hidden="true">&#9998;</span>
+                <span data-btn-text data-i18n="media.edit">Edit info</span>
+              </button>
+            </div>
+            <p id="crt-media-hint" class="crt-media-hint" data-i18n="media.hint">Arrows to move · Enter to open · E to edit · Esc back</p>
+          </aside>
+        </div>
+      </section>
+
+      <footer id="crt-osd-bottom" class="crt-osd-bottom" data-active="false">
+        <div class="crt-vcr-readout">
+          <span id="crt-vcr-mode" class="crt-vcr-pill" data-i18n="osd.spMode">SP MODE</span>
+          <span id="crt-vcr-state" class="crt-vcr-state" data-i18n="vcr.idle">STANDBY</span>
+          <span class="crt-vcr-timecode">
+            <span id="crt-vcr-counter" class="crt-vcr-counter">00:00:00</span>
+            <span id="crt-vcr-duration" class="crt-vcr-duration" hidden></span>
+          </span>
+          <span id="crt-vcr-title" class="crt-vcr-title">—</span>
+        </div>
+        <div class="crt-vcr-progress" aria-hidden="true">
+          <span id="crt-vcr-progress-fill" class="crt-vcr-progress-fill"></span>
+        </div>
+        <div class="crt-vcr-controls">
+          <div class="crt-vcr-transport" role="group" data-i18n-aria="vcr.transportLabel" aria-label="Playback controls">
+            <button id="crt-vcr-prev" type="button" class="crt-btn crt-btn-deck" data-i18n-aria="vcr.prev" aria-label="Previous" disabled>&#9198;</button>
+            <button id="crt-vcr-rew" type="button" class="crt-btn crt-btn-deck" data-i18n-aria="vcr.rew" aria-label="Rewind 10s" disabled>&#9194;</button>
+            <button id="crt-vcr-toggle" type="button" class="crt-btn crt-btn-deck crt-btn-deck-play" data-i18n-aria="vcr.play" aria-label="PLAY" disabled>&#9654;</button>
+            <button id="crt-vcr-fwd" type="button" class="crt-btn crt-btn-deck" data-i18n-aria="vcr.fwd" aria-label="Forward 10s" disabled>&#9193;</button>
+            <button id="crt-vcr-next" type="button" class="crt-btn crt-btn-deck" data-i18n-aria="vcr.next" aria-label="Next" disabled>&#9197;</button>
+            <button id="crt-vcr-stop" type="button" class="crt-btn crt-btn-deck" data-i18n-aria="vcr.stop" aria-label="STOP" disabled>&#9209;</button>
+          </div>
+          <div class="crt-vcr-volume-group">
+            <button id="crt-vcr-vol-down" type="button" class="crt-btn crt-btn-deck crt-btn-vol" data-i18n-aria="vcr.volDown" aria-label="Volume down" disabled>&#8722;</button>
+            <span id="crt-vcr-vol" class="crt-vcr-vol">VOL 100%</span>
+            <button id="crt-vcr-vol-up" type="button" class="crt-btn crt-btn-deck crt-btn-vol" data-i18n-aria="vcr.volUp" aria-label="Volume up" disabled>+</button>
+          </div>
+        </div>
+      </footer>
+
+      <canvas id="crt-warp-canvas" class="crt-warp-canvas" hidden aria-hidden="true"></canvas>
+
+      <section
+        id="crt-search-overlay"
+        class="crt-search-overlay"
+        hidden
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="crt-search-title"
+      >
+        <div class="crt-search-panel">
+          <div class="crt-smpte-strip crt-search-smpte" aria-hidden="true">
+            <span class="smpte-bar smpte-gray"></span>
+            <span class="smpte-bar smpte-yellow"></span>
+            <span class="smpte-bar smpte-cyan"></span>
+            <span class="smpte-bar smpte-green"></span>
+            <span class="smpte-bar smpte-magenta"></span>
+            <span class="smpte-bar smpte-red"></span>
+            <span class="smpte-bar smpte-blue"></span>
+          </div>
+          <header class="crt-search-header">
+            <div class="crt-search-heading">
+              <span id="crt-search-page-tag" class="crt-search-page-badge" data-i18n="search.pageTag">P100</span>
+              <span class="crt-osd-sep" aria-hidden="true">//</span>
+              <h2 id="crt-search-title" class="crt-search-title" data-i18n="search.title">TELETEXT SEARCH</h2>
+            </div>
+            <div class="crt-search-header-actions">
+              <button id="crt-search-native" type="button" class="crt-btn crt-btn-osd crt-search-native" data-i18n="search.native">MIRE SEARCH ↗</button>
+              <button id="crt-search-close" type="button" class="crt-btn crt-btn-osd crt-search-close" data-i18n-aria="search.close" data-i18n="search.close">Close</button>
+            </div>
+          </header>
+          <div class="crt-search-bar">
+            <span class="crt-search-prompt-glyph" aria-hidden="true">&gt;_</span>
+            <input
+              id="crt-search-input"
+              class="crt-search-input"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="200"
+              data-i18n-placeholder="search.placeholder"
+              data-i18n-aria="search.title"
+              placeholder="Search all channels…"
+            >
+            <span id="crt-search-count" class="crt-search-count" aria-live="polite"></span>
+          </div>
+          <div class="crt-search-body">
+            <div id="crt-search-results" class="crt-search-results" role="listbox" data-i18n-aria="search.title"></div>
+            <p id="crt-search-empty" class="crt-empty crt-search-empty" hidden></p>
+          </div>
+          <footer class="crt-search-footer">
+            <p id="crt-search-hint" class="crt-search-hint" data-i18n="search.hint">Up/Down to pick · Enter to open · Esc to close</p>
+          </footer>
+        </div>
+      </section>
+
+      <div id="crt-boot" class="crt-boot" hidden aria-hidden="true">
+        <canvas id="crt-boot-canvas" class="crt-boot-canvas" aria-hidden="true"></canvas>
+        <div class="crt-boot-bars" aria-hidden="true">
+          <span class="smpte-bar smpte-gray"></span>
+          <span class="smpte-bar smpte-yellow"></span>
+          <span class="smpte-bar smpte-cyan"></span>
+          <span class="smpte-bar smpte-green"></span>
+          <span class="smpte-bar smpte-magenta"></span>
+          <span class="smpte-bar smpte-red"></span>
+          <span class="smpte-bar smpte-blue"></span>
+        </div>
+        <div class="crt-boot-osd">
+          <div class="crt-boot-telemetry">
+            <span id="crt-boot-label" class="crt-boot-label" data-i18n="boot.noSignal">NO SIGNAL</span>
+            <div id="crt-boot-signal" class="crt-boot-signal" data-level="0" aria-hidden="true">
+              <span class="crt-sig-tag" data-i18n="boot.signal">SIGNAL</span>
+              <span class="crt-sig-bars">
+                <span class="crt-sig-bar"></span>
+                <span class="crt-sig-bar"></span>
+                <span class="crt-sig-bar"></span>
+                <span class="crt-sig-bar"></span>
+                <span class="crt-sig-bar"></span>
+              </span>
+            </div>
+          </div>
+          <button id="crt-boot-skip" type="button" class="crt-btn crt-boot-skip" data-i18n="boot.skip">Skip</button>
+        </div>
+      </div>
+
+      <div class="crt-scanlines" aria-hidden="true"></div>
+      <div class="crt-glass-sheen" aria-hidden="true"></div>
+      <div class="crt-vignette" aria-hidden="true"></div>
+    </div>
+
+    <div id="crt-status" class="crt-status" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mire CRT 90 — Banc d'essai local (v2)</title>
+    <link rel="stylesheet" href="./preview.css">
+  </head>
+  <body>
+    <header class="host-toolbar">
+      <div class="host-brand">Hôte Mire v2 (mock)</div>
+      <label class="host-field">
+        Langue
+        <select id="ctrl-language">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <label class="host-field">
+        Phosphore
+        <select id="ctrl-phosphor">
+          <option value="trinitron">trinitron</option>
+          <option value="green">green</option>
+          <option value="amber">amber</option>
+        </select>
+      </label>
+      <label class="host-field">
+        Scanlines
+        <select id="ctrl-scanlines">
+          <option value="off">off</option>
+          <option value="subtle">subtle</option>
+          <option value="medium" selected>medium</option>
+          <option value="strong">strong</option>
+        </select>
+      </label>
+      <label class="host-check">
+        <input id="ctrl-curvature" type="checkbox" checked> Courbure
+      </label>
+      <label class="host-check">
+        <input id="ctrl-boot-static" type="checkbox" checked> Neige
+      </label>
+      <label class="host-check">
+        <input id="ctrl-sound" type="checkbox" checked> Son
+      </label>
+      <label class="host-check">
+        <input id="ctrl-no-input" type="checkbox"> Simuler no-input
+      </label>
+      <button id="btn-visible" type="button">Visible : oui</button>
+      <button id="btn-replay-boot" type="button">Replay Boot</button>
+      <button id="btn-pages-changed" type="button">Émettre pages.changed</button>
+      <button id="btn-sim-playing" type="button">Simuler lecture</button>
+      <button id="btn-pad-left" type="button">Pad ◀</button>
+      <button id="btn-pad-right" type="button">Pad ▶</button>
+      <button id="btn-pad-up" type="button">Pad ▲</button>
+      <button id="btn-pad-down" type="button">Pad ▼</button>
+      <button id="btn-pad-a" type="button">Pad A</button>
+      <button id="btn-pad-b" type="button">Pad B</button>
+      <button id="btn-pad-x" type="button">Pad X</button>
+      <button id="btn-pad-y" type="button">Pad Y</button>
+      <button id="btn-clear-log" type="button">Effacer journal</button>
+    </header>
+
+    <div class="host-workspace">
+      <iframe
+        id="theme-frame"
+        class="theme-frame"
+        src="../dist/index.html"
+        sandbox="allow-scripts"
+        title="CRT 90 preview"
+      ></iframe>
+      <aside class="host-sidebar" aria-label="Journal protocole Mire">
+        <h2 class="host-log-title">Journal RPC / Événements</h2>
+        <pre id="host-log" class="host-log"></pre>
+      </aside>
+    </div>
+
+    <script type="module" src="./preview.mjs"></script>
+  </body>
+</html>
