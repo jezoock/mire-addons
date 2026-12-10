@@ -1,395 +1,1035 @@
-/* Sumi Pastel — papier washi, lavis d'aquarelle, encre de Chine et repères cyber discrets */
+/* ============================================================================
+ * Sumi Pastel — Emakimono Cyber-Éditorial
+ * Papier washi, lavis d'aquarelle pastel, encre de Chine, kintsugi et repères cyber
+ * ============================================================================ */
 
-:root {
-  --paper-bg: #f8f3ef;
-  --paper-surface: rgba(255, 252, 249, 0.84);
-  --paper-elevated: rgba(255, 255, 255, 0.92);
-  --ink-primary: #1c191d;
-  --ink-muted: #605763;
-  --ink-line: rgba(28, 25, 29, 0.14);
-  --pastel-a: #f2d5de;
-  --pastel-b: #d6ebe9;
-  --pastel-c: #e7dff3;
-  --accent-primary: #c95b7a;
-  --accent-seal: #b5455f;
-  --cyber-cyan: #2196a8;
-  --cyber-glow: rgba(33, 150, 168, 0.22);
-  --shadow-soft: 0 14px 36px rgba(34, 24, 32, 0.08);
-  --motion-duration: 240ms;
-  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+:root,
+html[data-paper='sakura'] {
+  --sumi-bg: #faf5ef;
+  --sumi-surface: rgba(252, 248, 243, 0.78);
+  --sumi-surface-elevated: rgba(255, 252, 248, 0.90);
+  --sumi-surface-solid: #fcf8f3;
+  --sumi-ink: #17161e;
+  --sumi-ink-muted: #544f61;
+  --sumi-ink-soft: rgba(23, 22, 30, 0.64);
+  --sumi-line: rgba(23, 22, 30, 0.12);
+  --sumi-line-strong: rgba(23, 22, 30, 0.24);
+  --sumi-wash-a: #f2b5c6;
+  --sumi-wash-b: #b8ddd4;
+  --sumi-wash-c: #c7cbe8;
+  --sumi-hanko: #d94f47;
+  --sumi-hanko-ink: #fffaf7;
+  --sumi-gold: #c49e5c;
+  --sumi-gold-hairline: rgba(196, 158, 92, 0.36);
+  --sumi-cyber: #2a9cb4;
+  --sumi-cyber-glow: rgba(42, 156, 180, 0.24);
+  --sumi-shadow: 0 18px 46px rgba(32, 24, 34, 0.09);
+  --sumi-shadow-frame: 0 24px 64px rgba(23, 22, 30, 0.14);
+  --sumi-vignette: rgba(46, 36, 32, 0.10);
+
+  --sumi-cat-accent: #b5455f;
+  --sumi-cat-soft: rgba(235, 214, 221, 0.36);
+  --sumi-cat-dark: #7a2b3e;
+  --sumi-cat-glow: rgba(181, 69, 95, 0.24);
+
+  --sumi-font-display: 'Shippori Mincho', 'Noto Serif CJK JP', 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif', 'Georgia', serif;
+  --sumi-font-ui: 'Noto Sans JP', 'Noto Sans CJK JP', 'Hiragino Sans', 'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
+  --sumi-font-mono: 'JetBrains Mono', 'Fira Code', 'Noto Sans Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --sumi-duration: 280ms;
+  --sumi-duration-slow: 620ms;
+  --sumi-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:root[data-paper='celadon'] {
-  --paper-bg: #eff5f1;
-  --paper-surface: rgba(249, 253, 250, 0.86);
-  --paper-elevated: rgba(255, 255, 255, 0.92);
-  --ink-primary: #17211d;
-  --ink-muted: #52645d;
-  --ink-line: rgba(23, 33, 29, 0.14);
-  --pastel-a: #cfe8de;
-  --pastel-b: #dbeaf2;
-  --pastel-c: #e8efe0;
-  --accent-primary: #3b8572;
-  --accent-seal: #2f7060;
-  --cyber-cyan: #1e8ea3;
-  --cyber-glow: rgba(30, 142, 163, 0.22);
+html[data-paper='celadon'] {
+  --sumi-bg: #f2f7f5;
+  --sumi-surface: rgba(243, 249, 246, 0.80);
+  --sumi-surface-elevated: rgba(250, 253, 251, 0.92);
+  --sumi-surface-solid: #f3f9f6;
+  --sumi-ink: #131d1b;
+  --sumi-ink-muted: #455a56;
+  --sumi-ink-soft: rgba(19, 29, 27, 0.64);
+  --sumi-line: rgba(19, 29, 27, 0.12);
+  --sumi-line-strong: rgba(19, 29, 27, 0.24);
+  --sumi-wash-a: #a6d9c9;
+  --sumi-wash-b: #b4d2ec;
+  --sumi-wash-c: #f5c4ae;
+  --sumi-hanko: #d86153;
+  --sumi-hanko-ink: #fffaf7;
+  --sumi-gold: #9ab0a1;
+  --sumi-gold-hairline: rgba(154, 176, 161, 0.42);
+  --sumi-cyber: #1f8d85;
+  --sumi-cyber-glow: rgba(31, 141, 133, 0.24);
+  --sumi-shadow: 0 18px 46px rgba(19, 29, 27, 0.09);
+  --sumi-shadow-frame: 0 24px 64px rgba(19, 29, 27, 0.14);
+  --sumi-vignette: rgba(22, 38, 34, 0.10);
 }
 
-:root[data-paper='crepuscule'] {
-  --paper-bg: #151822;
-  --paper-surface: rgba(26, 30, 44, 0.84);
-  --paper-elevated: rgba(34, 39, 58, 0.92);
-  --ink-primary: #f2ede7;
-  --ink-muted: #afa9b8;
-  --ink-line: rgba(242, 237, 231, 0.15);
-  --pastel-a: rgba(214, 118, 150, 0.22);
-  --pastel-b: rgba(74, 184, 198, 0.18);
-  --pastel-c: rgba(145, 130, 210, 0.2);
-  --accent-primary: #e489a6;
-  --accent-seal: #d06786;
-  --cyber-cyan: #57d6e6;
-  --cyber-glow: rgba(87, 214, 230, 0.26);
-  --shadow-soft: 0 18px 42px rgba(5, 7, 14, 0.45);
+html[data-paper='crepuscule'] {
+  --sumi-bg: #141320;
+  --sumi-surface: rgba(21, 20, 37, 0.76);
+  --sumi-surface-elevated: rgba(31, 29, 54, 0.88);
+  --sumi-surface-solid: #151425;
+  --sumi-ink: #f5effb;
+  --sumi-ink-muted: #bab2cf;
+  --sumi-ink-soft: rgba(245, 239, 251, 0.68);
+  --sumi-line: rgba(230, 198, 134, 0.20);
+  --sumi-line-strong: rgba(230, 198, 134, 0.40);
+  --sumi-wash-a: #cab2f2;
+  --sumi-wash-b: #f2acc4;
+  --sumi-wash-c: #9adce8;
+  --sumi-hanko: #f06f67;
+  --sumi-hanko-ink: #1a1019;
+  --sumi-gold: #e6c686;
+  --sumi-gold-hairline: rgba(230, 198, 134, 0.45);
+  --sumi-cyber: #8be2f0;
+  --sumi-cyber-glow: rgba(139, 226, 240, 0.30);
+  --sumi-shadow: 0 22px 54px rgba(5, 4, 12, 0.56);
+  --sumi-shadow-frame: 0 28px 72px rgba(4, 3, 10, 0.68);
+  --sumi-vignette: rgba(5, 4, 14, 0.48);
 }
 
-:root[data-motion='calm'] {
-  --motion-duration: 360ms;
+html[data-motion='calm'] {
+  --sumi-duration: 440ms;
+  --sumi-duration-slow: 840ms;
 }
 
-:root[data-motion='reduced'] {
-  --motion-duration: 0ms;
+html[data-motion='reduced'] {
+  --sumi-duration: 0ms;
+  --sumi-duration-slow: 0ms;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html,
+[hidden] {
+  display: none !important;
+}
+
+html {
+  font-size: clamp(16px, 1.04vw, 20px);
+  min-height: 100%;
+  background: var(--sumi-bg);
+  color: var(--sumi-ink);
+  font-family: var(--sumi-font-ui);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--sumi-duration-slow) var(--sumi-ease),
+    color var(--sumi-duration) var(--sumi-ease);
+}
+
 body {
   margin: 0;
-  min-height: 100%;
-  background: var(--paper-bg);
-  color: var(--ink-primary);
-  font-family: 'Noto Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  color: var(--sumi-ink);
   line-height: 1.5;
-  transition: background-color var(--motion-duration) var(--motion-ease),
-    color var(--motion-duration) var(--motion-ease);
+  overflow-x: hidden;
+  background: transparent;
 }
 
-.sumi-wash {
+/* ============================================================================
+ * Couches de fond Emakimono (.sumi-backdrop) et canevas ambiant
+ * ============================================================================ */
+
+.sumi-backdrop {
   position: fixed;
   inset: 0;
-  pointer-events: none;
   z-index: 0;
-  background:
-    radial-gradient(60vw 50vh at 12% 10%, var(--pastel-a), transparent 70%),
-    radial-gradient(55vw 55vh at 88% 18%, var(--pastel-b), transparent 72%),
-    radial-gradient(50vw 45vh at 52% 90%, var(--pastel-c), transparent 74%);
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--sumi-bg);
 }
 
-.sumi-grain {
-  position: fixed;
+.sumi-paper-img {
+  position: absolute;
   inset: 0;
-  pointer-events: none;
-  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   opacity: 0;
+  transform: scale(1.015);
+  transition: opacity var(--sumi-duration-slow) var(--sumi-ease),
+    transform var(--sumi-duration-slow) var(--sumi-ease);
+}
+
+.sumi-paper-img.is-active {
+  opacity: 0.92;
+  transform: scale(1);
+}
+
+html[data-paper='crepuscule'] .sumi-paper-img.is-active {
+  opacity: 0.88;
+}
+
+.sumi-wash-aura {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(65vw 55vh at 16% 18%, var(--sumi-cat-soft), transparent 70%),
+    radial-gradient(58vw 52vh at 84% 24%, color-mix(in srgb, var(--sumi-wash-b) 42%, transparent), transparent 72%),
+    radial-gradient(60vw 50vh at 48% 88%, color-mix(in srgb, var(--sumi-wash-c) 38%, transparent), transparent 74%),
+    radial-gradient(50vw 44vh at 74% 74%, color-mix(in srgb, var(--sumi-wash-a) 34%, transparent), transparent 70%);
+  transition: background var(--sumi-duration-slow) var(--sumi-ease);
+}
+
+html[data-paper='crepuscule'] .sumi-wash-aura {
+  background:
+    radial-gradient(62vw 54vh at 18% 18%, var(--sumi-cat-soft), transparent 72%),
+    radial-gradient(54vw 50vh at 85% 22%, rgba(202, 178, 242, 0.16), transparent 74%),
+    radial-gradient(56vw 48vh at 52% 88%, rgba(154, 220, 232, 0.14), transparent 76%),
+    radial-gradient(48vw 42vh at 74% 72%, rgba(242, 172, 196, 0.12), transparent 72%);
+}
+
+.sumi-cyber-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.42;
   background-image:
     repeating-linear-gradient(
+      90deg,
+      var(--sumi-gold-hairline) 0,
+      var(--sumi-gold-hairline) 1px,
+      transparent 1px,
+      transparent 96px
+    ),
+    repeating-linear-gradient(
       0deg,
-      rgba(128, 118, 128, 0.03) 0,
-      rgba(128, 118, 128, 0.03) 1px,
+      var(--sumi-gold-hairline) 0,
+      var(--sumi-gold-hairline) 1px,
+      transparent 1px,
+      transparent 96px
+    ),
+    radial-gradient(circle at 80% 18%, var(--sumi-cyber-glow), transparent 46%);
+  transition: opacity var(--sumi-duration) var(--sumi-ease);
+}
+
+.sumi-paper-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(125% 115% at 50% 48%, transparent 56%, var(--sumi-vignette) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 108, 98, 0.025) 0,
+      rgba(120, 108, 98, 0.025) 1px,
       transparent 1px,
       transparent 4px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(128, 118, 128, 0.025) 0,
-      rgba(128, 118, 128, 0.025) 1px,
+      rgba(120, 108, 98, 0.02) 0,
+      rgba(120, 108, 98, 0.02) 1px,
       transparent 1px,
       transparent 5px
     );
-  transition: opacity var(--motion-duration) var(--motion-ease);
+  transition: opacity var(--sumi-duration) var(--sumi-ease);
 }
 
-:root[data-ink-texture='true'] .sumi-grain {
-  opacity: 1;
+html[data-cyber-fx='false'] .sumi-cyber-grid,
+html[data-cyber-fx='false'] .sumi-cyber-sheen {
+  display: none;
+  opacity: 0;
 }
 
-.sumi-shell {
-  position: relative;
+html[data-ink-texture='false'] .sumi-paper-vignette,
+html[data-ink-texture='false'] .sumi-ink-ornament {
+  display: none;
+  opacity: 0;
+}
+
+.sumi-ink-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 1;
-  max-width: 1180px;
+  pointer-events: none;
+}
+
+.sumi-transition-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* ============================================================================
+ * Primitives réutilisables (SUMI-03 / SUMI-04 / SUMI-05 / SUMI-06)
+ * ============================================================================ */
+
+.sumi-glass {
+  background: var(--sumi-surface);
+  border: 1px solid var(--sumi-line);
+  box-shadow: var(--sumi-shadow);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+}
+
+.sumi-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.35rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--sumi-line-strong);
+  background: var(--sumi-surface-elevated);
+  color: var(--sumi-ink);
+  font-family: var(--sumi-font-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  cursor: pointer;
+  transition:
+    transform var(--sumi-duration) var(--sumi-ease),
+    border-color var(--sumi-duration) var(--sumi-ease),
+    background-color var(--sumi-duration) var(--sumi-ease),
+    box-shadow var(--sumi-duration) var(--sumi-ease),
+    color var(--sumi-duration) var(--sumi-ease);
+}
+
+.sumi-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--sumi-cat-accent);
+  box-shadow: 0 8px 20px var(--sumi-cat-glow);
+}
+
+.sumi-btn:active {
+  transform: translateY(0);
+}
+
+.sumi-btn-primary {
+  background: var(--sumi-hanko);
+  color: var(--sumi-hanko-ink);
+  border-color: transparent;
+  box-shadow: 0 8px 22px rgba(217, 79, 71, 0.25);
+}
+
+.sumi-btn-primary:hover {
+  border-color: var(--sumi-gold);
+  box-shadow: 0 10px 26px rgba(217, 79, 71, 0.34);
+}
+
+.sumi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  border-radius: 999px;
+}
+
+.sumi-card {
+  position: relative;
+  border-radius: 22px;
+  padding: 1.15rem 1.25rem;
+  background: var(--sumi-surface);
+  border: 1px solid var(--sumi-line);
+  box-shadow: var(--sumi-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform var(--sumi-duration) var(--sumi-ease),
+    border-color var(--sumi-duration) var(--sumi-ease),
+    box-shadow var(--sumi-duration) var(--sumi-ease);
+}
+
+.sumi-card-focus,
+.sumi-btn:focus-visible,
+.sumi-pill:focus-visible,
+.sumi-card:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid var(--sumi-hanko);
+  outline-offset: 3px;
+  border-color: var(--sumi-cat-accent);
+  box-shadow: 0 0 0 5px var(--sumi-cat-glow), var(--sumi-shadow);
+}
+
+html[data-cyber-fx='false'] .sumi-btn:focus-visible,
+html[data-cyber-fx='false'] .sumi-pill:focus-visible,
+html[data-cyber-fx='false'] .sumi-card:focus-visible,
+html[data-cyber-fx='false'] [tabindex]:focus-visible {
+  box-shadow: var(--sumi-shadow);
+}
+
+.sumi-hanko-dot {
+  width: 0.56rem;
+  height: 0.56rem;
+  border-radius: 999px;
+  background: var(--sumi-hanko);
+  flex-shrink: 0;
+  transition: background-color var(--sumi-duration) var(--sumi-ease),
+    box-shadow var(--sumi-duration) var(--sumi-ease);
+}
+
+.sumi-ink-rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--sumi-line-strong) 22%, var(--sumi-gold) 50%, var(--sumi-line-strong) 78%, transparent);
+}
+
+.sumi-corner-ornament {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  opacity: 0.88;
+  transition: opacity var(--sumi-duration) var(--sumi-ease);
+}
+
+.sumi-corner-ornament.is-tl {
+  top: 10px;
+  left: 10px;
+}
+
+.sumi-corner-ornament.is-tr {
+  top: 10px;
+  right: 10px;
+  transform: scaleX(-1);
+}
+
+.sumi-corner-ornament.is-bl {
+  bottom: 10px;
+  left: 10px;
+  transform: scaleY(-1);
+}
+
+.sumi-corner-ornament.is-br {
+  bottom: 10px;
+  right: 10px;
+  transform: scale(-1);
+}
+
+.sumi-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Adaptation douce des traits d'encre SVG sur papier crépuscule sombre */
+html[data-paper='crepuscule'] .sumi-brush-sash,
+html[data-paper='crepuscule'] .sumi-ink-divider,
+html[data-paper='crepuscule'] .sumi-crest-icon,
+html[data-paper='crepuscule'] .sumi-corner-ornament {
+  filter: invert(0.92) hue-rotate(180deg) saturate(1.12);
+}
+
+/* ============================================================================
+ * Coque applicative principale (.sumi-app-shell)
+ * ============================================================================ */
+
+.sumi-app-shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  max-width: 1580px;
   margin: 0 auto;
-  padding: 28px clamp(18px, 4vw, 44px) 48px;
+  padding: clamp(1rem, 2.2vw, 1.85rem) clamp(1rem, 3vw, 2.6rem);
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: clamp(0.9rem, 1.8vw, 1.5rem);
 }
 
+/* Barre d'encre flottante (.sumi-topbar) */
 .sumi-topbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 16px 20px;
-  background: var(--paper-surface);
-  border: 1px solid var(--ink-line);
-  border-radius: 18px;
-  box-shadow: var(--shadow-soft);
-  backdrop-filter: blur(12px);
+  gap: 0.9rem 1.4rem;
+  padding: 0.72rem 1.15rem;
+  border-radius: 999px;
+  border-color: var(--sumi-gold-hairline);
 }
 
-.sumi-brand {
+.sumi-brand-capsule {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 0.85rem;
 }
 
-.sumi-seal {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #fffaf7;
-  background: var(--accent-seal);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 6px 16px rgba(181, 69, 95, 0.25);
+.sumi-hanko-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(217, 79, 71, 0.24));
 }
 
-.sumi-title {
+.sumi-brand-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.sumi-brand-title {
   margin: 0;
-  font-size: 1.2rem;
+  font-family: var(--sumi-font-display);
+  font-size: 1.18rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
 }
 
 .sumi-status-line {
-  margin: 2px 0 0;
+  margin: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  color: var(--ink-muted);
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--sumi-ink-muted);
 }
 
-.sumi-status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--accent-primary);
+.sumi-hanko-dot[data-state='ready'] {
+  background: var(--sumi-cyber);
 }
 
-.sumi-status-dot[data-state='ready'] {
-  background: var(--cyber-cyan);
+html[data-cyber-fx='true'] .sumi-hanko-dot[data-state='ready'] {
+  box-shadow: 0 0 10px var(--sumi-cyber);
 }
 
-:root[data-cyber-fx='true'] .sumi-status-dot[data-state='ready'] {
-  box-shadow: 0 0 10px var(--cyber-cyan);
+.sumi-telemetry-sep {
+  opacity: 0.45;
 }
 
-.sumi-core-nav {
+.sumi-clock {
+  font-family: var(--sumi-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--sumi-ink);
+}
+
+.sumi-topbar-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 0.52rem;
 }
 
-.sumi-btn {
-  appearance: none;
-  border: 1px solid var(--ink-line);
-  background: var(--paper-elevated);
-  color: var(--ink-primary);
-  padding: 9px 15px;
-  border-radius: 12px;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform var(--motion-duration) var(--motion-ease),
-    border-color var(--motion-duration) var(--motion-ease),
-    box-shadow var(--motion-duration) var(--motion-ease);
+/* Bannière toast flottante */
+.sumi-toast {
+  align-self: center;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  border-color: var(--sumi-hanko);
+  color: var(--sumi-ink);
+  font-size: 0.88rem;
+  font-weight: 500;
 }
 
-.sumi-btn:hover,
-.sumi-btn:focus-visible {
-  outline: none;
-  border-color: var(--cyber-cyan);
-  transform: translateY(-1px);
-}
-
-:root[data-cyber-fx='true'] .sumi-btn:focus-visible {
-  box-shadow: 0 0 0 3px var(--cyber-glow);
-}
-
-.sumi-btn-accent {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-}
-
-.sumi-banner {
-  padding: 12px 16px;
-  border-radius: 12px;
-  background: var(--paper-elevated);
-  border: 1px solid var(--accent-primary);
-  color: var(--ink-primary);
-  font-size: 0.92rem;
-}
-
-.sumi-main {
+/* Zone principale */
+.sumi-viewport {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  justify-content: center;
 }
 
-.sumi-hero {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
+/* ============================================================================
+ * Scène galerie éditoriale (#home-stage — Emakimono Cyber-Éditorial)
+ * ============================================================================ */
+
+.sumi-home-stage {
+  width: 100%;
+}
+
+.sumi-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.12fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 28px;
-  border-radius: 22px;
-  background: var(--paper-surface);
-  border: 1px solid var(--ink-line);
-  box-shadow: var(--shadow-soft);
+  gap: clamp(1.4rem, 3vw, 2.8rem);
 }
 
-:root[data-cyber-fx='true'] .sumi-hero::after {
-  content: '';
-  position: absolute;
-  inset: 10px;
-  border-radius: 16px;
-  border: 1px dashed rgba(33, 150, 168, 0.25);
-  pointer-events: none;
+.sumi-stage-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+.sumi-stage-index-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.sumi-kanji-index {
+  font-family: var(--sumi-font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--sumi-hanko);
+  font-variant-numeric: tabular-nums;
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
+  background: var(--sumi-surface);
+  border: 1px solid var(--sumi-gold-hairline);
+}
+
+.sumi-crest-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.sumi-kicker-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
 }
 
 .sumi-kicker {
-  display: inline-block;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--accent-primary);
+  letter-spacing: 0.16em;
+  color: var(--sumi-cat-accent);
+  transition: color var(--sumi-duration) var(--sumi-ease);
 }
 
-.sumi-hero-heading {
-  margin: 6px 0 12px;
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
+.sumi-stage-subcount {
+  font-family: var(--sumi-font-mono);
+  font-size: 0.78rem;
+  color: var(--sumi-ink-muted);
+}
+
+.sumi-stage-title {
+  margin: 0;
+  font-family: var(--sumi-font-display);
+  font-size: clamp(1.85rem, 3.4vw, 3.1rem);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--sumi-ink);
 }
 
-.sumi-meta-row {
+.sumi-brush-sash {
+  width: min(300px, 74%);
+  height: auto;
+  display: block;
+  opacity: 0.88;
+}
+
+.sumi-meta-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.45rem;
 }
 
-.sumi-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--paper-elevated);
-  border: 1px solid var(--ink-line);
-  font-size: 0.82rem;
-  color: var(--ink-muted);
-}
-
-.sumi-playback-pill {
-  min-width: 220px;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: var(--paper-elevated);
-  border: 1px solid var(--ink-line);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.sumi-playback-label {
+.sumi-meta-pill {
+  padding: 0.28rem 0.72rem;
+  font-family: var(--sumi-font-mono);
   font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--cyber-cyan);
-  font-weight: 700;
+  color: var(--sumi-ink-muted);
+  background: var(--sumi-surface);
+  border: 1px solid var(--sumi-line);
 }
 
-.sumi-playback-title {
-  font-size: 0.98rem;
-  font-weight: 600;
+.sumi-ink-divider {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+  opacity: 0.85;
 }
 
-.sumi-grid {
+.sumi-preview-collections {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
 }
 
-.sumi-card {
-  padding: 22px;
-  border-radius: 20px;
-  background: var(--paper-surface);
-  border: 1px solid var(--ink-line);
-  box-shadow: var(--shadow-soft);
+.sumi-collection-panel {
+  padding: 0.95rem 1.05rem;
 }
 
-.sumi-card-head {
+.sumi-panel-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 0.6rem;
+  margin-bottom: 0.72rem;
 }
 
-.sumi-card-title {
+.sumi-panel-title {
   margin: 0;
-  font-size: 1.05rem;
+  font-family: var(--sumi-font-display);
+  font-size: 1rem;
   font-weight: 700;
 }
 
-.sumi-count {
-  min-width: 28px;
-  height: 28px;
-  padding: 0 9px;
+.sumi-count-badge {
+  min-width: 1.7rem;
+  height: 1.55rem;
+  padding: 0 0.5rem;
   border-radius: 999px;
   display: inline-grid;
   place-items: center;
-  font-size: 0.84rem;
+  font-family: var(--sumi-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
   font-weight: 700;
-  background: var(--pastel-b);
-  color: var(--ink-primary);
+  background: var(--sumi-cat-soft);
+  color: var(--sumi-ink);
+  border: 1px solid var(--sumi-line);
 }
 
-.sumi-chip-list {
+.sumi-channel-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.48rem;
 }
 
-.sumi-chip-list li {
-  padding: 6px 12px;
+.sumi-channel-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.4rem 0.78rem;
   border-radius: 999px;
-  background: var(--paper-elevated);
-  border: 1px solid var(--ink-line);
-  font-size: 0.88rem;
+  border: 1px solid var(--sumi-line-strong);
+  background: var(--sumi-surface-elevated);
+  color: var(--sumi-ink);
+  font-family: var(--sumi-font-ui);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform var(--sumi-duration) var(--sumi-ease),
+    border-color var(--sumi-duration) var(--sumi-ease),
+    background-color var(--sumi-duration) var(--sumi-ease),
+    box-shadow var(--sumi-duration) var(--sumi-ease);
+}
+
+.sumi-channel-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--sumi-cat-accent);
+}
+
+.sumi-channel-pill.is-active {
+  border-color: var(--sumi-cat-accent);
+  background: var(--sumi-cat-soft);
+  box-shadow: 0 6px 18px var(--sumi-cat-glow);
+}
+
+.sumi-channel-crest {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+html[data-paper='crepuscule'] .sumi-channel-crest {
+  filter: invert(0.92) hue-rotate(180deg) saturate(1.1);
 }
 
 .sumi-empty {
   margin: 0;
-  font-size: 0.9rem;
-  color: var(--ink-muted);
+  font-size: 0.85rem;
+  color: var(--sumi-ink-muted);
+}
+
+/* ============================================================================
+ * Cadre d'exposition de la planche Hero (.sumi-hero-frame)
+ * ============================================================================ */
+
+.sumi-stage-gallery {
+  min-width: 0;
+}
+
+.sumi-hero-frame {
+  position: relative;
+  margin: 0;
+  padding: clamp(0.85rem, 1.5vw, 1.35rem);
+  border-radius: 26px;
+  border: 1px solid var(--sumi-gold-hairline);
+  box-shadow: var(--sumi-shadow-frame);
+  overflow: hidden;
+  transition:
+    background-color var(--sumi-duration-slow) var(--sumi-ease),
+    border-color var(--sumi-duration) var(--sumi-ease),
+    box-shadow var(--sumi-duration) var(--sumi-ease);
+}
+
+/* Sur sakura et celadon, la planche washi fusionne organiquement avec le papier */
+html[data-paper='sakura'] .sumi-hero-frame,
+html[data-paper='celadon'] .sumi-hero-frame {
+  background: linear-gradient(155deg, rgba(255, 253, 249, 0.56), rgba(250, 245, 239, 0.34));
+}
+
+html[data-paper='sakura'] .sumi-hero-plate,
+html[data-paper='celadon'] .sumi-hero-plate {
+  mix-blend-mode: multiply;
+}
+
+/* Sur crépuscule, passe-partout lumineux d'exposition avec filet kintsugi doré */
+html[data-paper='crepuscule'] .sumi-hero-frame {
+  background: linear-gradient(155deg, rgba(32, 30, 56, 0.90), rgba(19, 18, 34, 0.94));
+  border-color: var(--sumi-gold-hairline);
+  box-shadow:
+    0 28px 72px rgba(4, 3, 12, 0.72),
+    inset 0 0 0 1px rgba(230, 198, 134, 0.22);
+}
+
+html[data-paper='crepuscule'] .sumi-hero-viewport {
+  background: linear-gradient(145deg, #faf5ed, #f2ebe0);
+  border: 1px solid rgba(230, 198, 134, 0.55);
+  box-shadow: inset 0 0 28px rgba(23, 22, 30, 0.08);
+}
+
+html[data-paper='crepuscule'] .sumi-hero-plate {
+  mix-blend-mode: normal;
+}
+
+.sumi-hero-viewport {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.sumi-hero-plate {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: opacity var(--sumi-duration) var(--sumi-ease),
+    transform var(--sumi-duration-slow) var(--sumi-ease);
+}
+
+.sumi-cyber-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    var(--sumi-cyber-glow) 46%,
+    transparent 68%
+  );
+  opacity: 0.42;
+  transform: translateX(-35%);
+  animation: sumi-sheen-drift 9s var(--sumi-ease) infinite alternate;
+}
+
+@keyframes sumi-sheen-drift {
+  0% {
+    transform: translateX(-35%);
+    opacity: 0.28;
+  }
+  100% {
+    transform: translateX(35%);
+    opacity: 0.52;
+  }
+}
+
+.sumi-hero-caption {
+  margin-top: 0.78rem;
+  padding: 0.35rem 0.55rem 0.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.58rem;
+  font-size: 0.84rem;
+}
+
+.sumi-plate-label {
+  font-family: var(--sumi-font-display);
+  font-weight: 700;
+  color: var(--sumi-ink);
+  letter-spacing: 0.02em;
+}
+
+.sumi-plate-tag {
+  margin-left: auto;
+  padding: 0.16rem 0.58rem;
+  border-radius: 999px;
+  font-family: var(--sumi-font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sumi-cyber);
+  border: 1px solid var(--sumi-line);
+  background: var(--sumi-surface-elevated);
+}
+
+/* ============================================================================
+ * Points de montage des couches SUMI-05 & SUMI-06
+ * ============================================================================ */
+
+.sumi-layer-view {
+  width: 100%;
+}
+
+.sumi-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: rgba(18, 17, 26, 0.36);
+  backdrop-filter: blur(12px);
+}
+
+/* ============================================================================
+ * Médaillon de lecture flottant (#playback-dock)
+ * ============================================================================ */
+
+.sumi-playback-dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 0.72rem 1.2rem;
+  border-radius: 999px;
+  border-color: var(--sumi-gold-hairline);
+}
+
+.sumi-dock-medallion {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--sumi-surface-elevated);
+  border: 1px solid var(--sumi-line-strong);
+  flex-shrink: 0;
+}
+
+.sumi-dock-ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--sumi-cyber);
+  opacity: 0.55;
+}
+
+.sumi-playback-dock[data-playing='true'] .sumi-dock-ring {
+  opacity: 1;
+  animation: sumi-dock-spin 12s linear infinite;
+}
+
+@keyframes sumi-dock-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sumi-dock-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sumi-dock-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--sumi-cyber);
+}
+
+.sumi-dock-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sumi-dock-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-shrink: 0;
+}
+
+.sumi-dock-state {
+  font-family: var(--sumi-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  color: var(--sumi-ink-muted);
+}
+
+.sumi-dock-ink-bar {
+  width: 96px;
+  height: 5px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--sumi-line);
+}
+
+.sumi-dock-ink-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--sumi-hanko), var(--sumi-cyber));
+  transition: width var(--sumi-duration) var(--sumi-ease);
+}
+
+/* ============================================================================
+ * Réduction des mouvements et adaptation responsive (TV 4K / 1080p → 768px)
+ * ============================================================================ */
+
+@media (max-width: 980px) {
+  .sumi-stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sumi-topbar {
+    border-radius: 22px;
+  }
+
+  .sumi-playback-dock {
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sumi-preview-collections {
+    grid-template-columns: 1fr;
+  }
+
+  .sumi-dock-ink-bar {
+    display: none;
+  }
+}
+
+html[data-motion='reduced'] *,
+html[data-motion='reduced'] *::before,
+html[data-motion='reduced'] *::after {
+  animation: none !important;
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --motion-duration: 0ms;
+    --sumi-duration: 0ms;
+    --sumi-duration-slow: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

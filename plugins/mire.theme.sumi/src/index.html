@@ -8,77 +8,142 @@
     <script type="module" src="./app.mjs"></script>
   </head>
   <body>
-    <div class="sumi-wash" aria-hidden="true"></div>
-    <div class="sumi-grain" aria-hidden="true"></div>
+    <div class="sumi-backdrop" aria-hidden="true">
+      <img id="paper-bg-a" class="sumi-paper-img is-active" src="./assets/bg/sakura.webp" alt="" decoding="async" />
+      <img id="paper-bg-b" class="sumi-paper-img" src="./assets/bg/sakura.webp" alt="" decoding="async" />
+      <div class="sumi-wash-aura"></div>
+      <div class="sumi-cyber-grid"></div>
+      <div class="sumi-paper-vignette"></div>
+    </div>
 
-    <div class="sumi-shell">
-      <header class="sumi-topbar">
-        <div class="sumi-brand">
-          <span class="sumi-seal" aria-hidden="true">墨</span>
-          <div class="sumi-brand-text">
-            <h1 class="sumi-title">Sumi Pastel</h1>
+    <canvas id="ink-canvas" class="sumi-ink-canvas" aria-hidden="true"></canvas>
+
+    <div class="sumi-app-shell">
+      <header class="sumi-topbar sumi-glass">
+        <div class="sumi-brand-capsule">
+          <img class="sumi-hanko-mark" src="./assets/svg/hanko-seal.svg" alt="" width="32" height="32" />
+          <div class="sumi-brand-meta">
+            <h1 class="sumi-brand-title">Sumi Pastel</h1>
             <p class="sumi-status-line">
-              <span class="sumi-status-dot" id="status-dot" data-state="connecting" aria-hidden="true"></span>
+              <span id="status-dot" class="sumi-hanko-dot" data-state="connecting" aria-hidden="true"></span>
               <span id="status-text" data-i18n="status.connecting">Connecting to Mire…</span>
+              <span class="sumi-telemetry-sep" aria-hidden="true">·</span>
+              <time id="sumi-clock" class="sumi-clock" aria-live="off">00:00</time>
             </p>
           </div>
         </div>
 
-        <nav class="sumi-core-nav" aria-label="Mire">
-          <button type="button" class="sumi-btn" data-screen="search" data-i18n="nav.search" data-i18n-aria="nav.search">
+        <nav class="sumi-topbar-actions" aria-label="Mire">
+          <button type="button" id="btn-search" class="sumi-btn sumi-pill" data-action="search" data-screen="search" data-i18n="nav.search" data-i18n-aria="nav.search">
             Search
           </button>
-          <button type="button" class="sumi-btn" data-screen="explorer" data-i18n="nav.explorer" data-i18n-aria="nav.explorer">
+          <button type="button" id="btn-tags" class="sumi-btn sumi-pill" data-action="tags" data-i18n="nav.tags" data-i18n-aria="nav.tags">
+            Tags
+          </button>
+          <button type="button" class="sumi-btn sumi-pill" data-screen="explorer" data-i18n="nav.explorer" data-i18n-aria="nav.explorer">
             Explorer
           </button>
-          <button type="button" class="sumi-btn" data-screen="centre" data-i18n="nav.centre" data-i18n-aria="nav.centre">
+          <button type="button" class="sumi-btn sumi-pill" data-screen="centre" data-i18n="nav.centre" data-i18n-aria="nav.centre">
             Centre
           </button>
-          <button type="button" class="sumi-btn sumi-btn-accent" data-screen="settings" data-i18n="nav.settings" data-i18n-aria="nav.settings">
+          <button type="button" class="sumi-btn sumi-btn-primary sumi-pill" data-screen="settings" data-i18n="nav.settings" data-i18n-aria="nav.settings">
             Settings
           </button>
         </nav>
       </header>
 
-      <div id="feedback-banner" class="sumi-banner" role="status" aria-live="polite" hidden></div>
+      <div id="sumi-toast" class="sumi-toast sumi-glass" role="status" aria-live="polite" hidden></div>
 
-      <main class="sumi-main">
-        <section class="sumi-hero">
-          <div class="sumi-hero-copy">
-            <span class="sumi-kicker" data-i18n="home.spotlight">Spotlight</span>
-            <h2 class="sumi-hero-heading" data-i18n="home.explore">Explore</h2>
-            <div class="sumi-meta-row" id="theme-meta">
-              <span class="sumi-chip" id="chip-paper">sakura</span>
-              <span class="sumi-chip" id="chip-motion">dynamic</span>
-              <span class="sumi-chip" id="chip-lang">en</span>
+      <main id="sumi-viewport" class="sumi-viewport">
+        <section id="home-stage" class="sumi-home-stage" aria-label="Sumi Pastel Gallery">
+          <div class="sumi-stage-grid">
+            <div class="sumi-stage-editorial">
+              <div class="sumi-stage-index-bar">
+                <span id="stage-kanji" class="sumi-kanji-index" aria-hidden="true">〇一</span>
+                <img id="stage-crest" class="sumi-crest-icon" src="./assets/svg/crest-default.svg" alt="" width="34" height="34" />
+                <div class="sumi-kicker-group">
+                  <span class="sumi-kicker" data-i18n="home.spotlight">Spotlight</span>
+                  <span id="stage-count" class="sumi-stage-subcount"></span>
+                </div>
+              </div>
+
+              <h2 id="stage-title" class="sumi-stage-title" data-i18n="home.explore">Explore</h2>
+              <img class="sumi-brush-sash" src="./assets/svg/brush-sash.svg" alt="" aria-hidden="true" />
+
+              <div class="sumi-meta-chips" id="theme-meta">
+                <span class="sumi-pill sumi-meta-pill" id="chip-paper">sakura</span>
+                <span class="sumi-pill sumi-meta-pill" id="chip-motion">dynamic</span>
+                <span class="sumi-pill sumi-meta-pill" id="chip-lang">en</span>
+              </div>
+
+              <img class="sumi-ink-divider" src="./assets/svg/ink-divider.svg" alt="" aria-hidden="true" />
+
+              <div class="sumi-preview-collections">
+                <article class="sumi-card sumi-collection-panel">
+                  <header class="sumi-panel-head">
+                    <h3 class="sumi-panel-title" data-i18n="home.pages">Pages</h3>
+                    <span class="sumi-count-badge" id="pages-count">0</span>
+                  </header>
+                  <ul class="sumi-channel-list" id="pages-list"></ul>
+                  <p class="sumi-empty" id="pages-empty" data-i18n="home.emptyLibrary" hidden>No items in the library yet.</p>
+                </article>
+
+                <article class="sumi-card sumi-collection-panel">
+                  <header class="sumi-panel-head">
+                    <h3 class="sumi-panel-title" data-i18n="home.lists">Lists</h3>
+                    <span class="sumi-count-badge" id="lists-count">0</span>
+                  </header>
+                  <ul class="sumi-channel-list" id="lists-list"></ul>
+                  <p class="sumi-empty" id="lists-empty" data-i18n="media.empty" hidden>No items to show.</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="sumi-stage-gallery">
+              <figure class="sumi-hero-frame sumi-glass">
+                <img class="sumi-corner-ornament is-tl" src="./assets/svg/corner-bracket.svg" alt="" aria-hidden="true" width="28" height="28" />
+                <img class="sumi-corner-ornament is-tr" src="./assets/svg/corner-bracket.svg" alt="" aria-hidden="true" width="28" height="28" />
+                <img class="sumi-corner-ornament is-bl" src="./assets/svg/corner-bracket.svg" alt="" aria-hidden="true" width="28" height="28" />
+                <img class="sumi-corner-ornament is-br" src="./assets/svg/corner-bracket.svg" alt="" aria-hidden="true" width="28" height="28" />
+
+                <div class="sumi-hero-viewport">
+                  <img id="stage-hero-img" class="sumi-hero-plate" src="./assets/hero/default.webp" alt="" decoding="async" />
+                  <div class="sumi-cyber-sheen" aria-hidden="true"></div>
+                </div>
+
+                <figcaption class="sumi-hero-caption">
+                  <span class="sumi-hanko-dot" aria-hidden="true"></span>
+                  <span id="stage-plate-label" class="sumi-plate-label">〇一 · Sumi Pastel</span>
+                  <span id="stage-plate-category" class="sumi-plate-tag">default</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
-          <div class="sumi-playback-pill">
-            <span class="sumi-playback-label" data-i18n="playback.nowPlaying">Now playing</span>
-            <strong class="sumi-playback-title" id="playback-title" data-i18n="playback.standby">Nothing playing</strong>
-          </div>
         </section>
 
-        <section class="sumi-grid" aria-label="Library summary">
-          <article class="sumi-card">
-            <header class="sumi-card-head">
-              <h3 class="sumi-card-title" data-i18n="home.pages">Pages</h3>
-              <span class="sumi-count" id="pages-count">0</span>
-            </header>
-            <ul class="sumi-chip-list" id="pages-list"></ul>
-            <p class="sumi-empty" id="pages-empty" data-i18n="home.emptyLibrary" hidden>No items in the library yet.</p>
-          </article>
-
-          <article class="sumi-card">
-            <header class="sumi-card-head">
-              <h3 class="sumi-card-title" data-i18n="home.lists">Lists</h3>
-              <span class="sumi-count" id="lists-count">0</span>
-            </header>
-            <ul class="sumi-chip-list" id="lists-list"></ul>
-            <p class="sumi-empty" id="lists-empty" data-i18n="media.empty" hidden>No items to show.</p>
-          </article>
-        </section>
+        <section id="media-view" class="sumi-layer-view" hidden></section>
+        <section id="search-overlay" class="sumi-overlay" role="dialog" aria-modal="true" data-i18n-aria="search.title" hidden></section>
+        <section id="tags-drawer" class="sumi-overlay" role="dialog" aria-modal="true" data-i18n-aria="tags.title" hidden></section>
       </main>
+
+      <footer id="playback-dock" class="sumi-playback-dock sumi-glass" data-playing="false" data-kind="idle">
+        <div class="sumi-dock-medallion" aria-hidden="true">
+          <span class="sumi-dock-ring"></span>
+          <span class="sumi-hanko-dot"></span>
+        </div>
+        <div class="sumi-dock-copy">
+          <span class="sumi-dock-label" data-i18n="playback.nowPlaying">Now playing</span>
+          <strong id="playback-title" class="sumi-dock-title" data-i18n="playback.standby">Nothing playing</strong>
+        </div>
+        <div class="sumi-dock-telemetry">
+          <span id="playback-state-text" class="sumi-dock-state"></span>
+          <div class="sumi-dock-ink-bar" aria-hidden="true">
+            <span id="playback-progress-fill" class="sumi-dock-ink-fill"></span>
+          </div>
+        </div>
+      </footer>
     </div>
+
+    <canvas id="transition-canvas" class="sumi-transition-canvas" aria-hidden="true"></canvas>
   </body>
 </html>
