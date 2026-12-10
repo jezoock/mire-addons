@@ -422,7 +422,8 @@ export function createMediaView(options = {}) {
 
     // Bandeau supérieur façon tranche de cassette VHS.
     const spine = el('span', 'crt-card-spine');
-    const spineBadge = el('span', 'crt-card-badge', isGroup ? 'DIR' : String(telemetry.kind || 'vhs').toUpperCase());
+    const spineLabel = isGroup ? t('media.folderBadge') : telemetry.kindLabel || t('media.vhsTape');
+    const spineBadge = el('span', 'crt-card-badge', String(spineLabel).toUpperCase());
     const spineIdx = el('span', 'crt-card-num', `#${String(index + 1).padStart(2, '0')}`);
     spine.append(spineBadge, spineIdx);
 

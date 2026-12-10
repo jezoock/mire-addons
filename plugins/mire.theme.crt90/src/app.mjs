@@ -1,12 +1,15 @@
 /**
  * Point d'entrée du thème CRT 90 : poignée de main immédiate avec Mire (API v2),
- * démarrage cathodique, carrousel 3D filaire, transition zoom caméra et navigateur média VHS.
+ * démarrage cathodique, carrousel 3D filaire, transition zoom caméra, navigateur média VHS,
+ * platine magnétoscope Hi-Fi et recherche rapide Télétexte.
  */
 import { createCrtAudio } from './audio.mjs';
 import { BOOT_PHASES, createBootSequence } from './boot.mjs';
 import { createCarousel3D } from './carousel.mjs';
 import { createMediaView } from './media-view.mjs';
 import { connect, ThemeApiError } from './mire-theme-client.mjs';
+import { createPlaybackDeck } from './playback.mjs';
+import { createSearchOverlay } from './search.mjs';
 import { applySettings, DEFAULT_SETTINGS, normalizeSettings } from './settings.mjs';
 import { t, useLanguage } from './texts.mjs';
 import { createZoomTransition } from './transition.mjs';
@@ -21,7 +24,6 @@ const state = {
   settings: { ...DEFAULT_SETTINGS },
   channels: [],
   activeIndex: 0,
-  playback: { kind: null, playing: false, position: 0, duration: null, volume: 1, title: null },
   statusTimer: null,
   clockTimer: null,
 };
@@ -34,6 +36,7 @@ const els = {
   bootLabel: document.getElementById('crt-boot-label'),
   bootSignal: document.getElementById('crt-boot-signal'),
   bootSkip: document.getElementById('crt-boot-skip'),
+  btnQuickSearch: document.getElementById('crt-btn-quick-search'),
   osdChannel: document.getElementById('crt-osd-channel'),
   osdItems: document.getElementById('crt-osd-items'),
   clock: document.getElementById('crt-osd-clock'),
@@ -66,9 +69,29 @@ const els = {
   detailOpen: document.getElementById('crt-detail-open'),
   detailEdit: document.getElementById('crt-detail-edit'),
   mediaHint: document.getElementById('crt-media-hint'),
+  vcrRoot: document.getElementById('crt-osd-bottom'),
+  vcrMode: document.getElementById('crt-vcr-mode'),
   vcrState: document.getElementById('crt-vcr-state'),
+  vcrCounter: document.getElementById('crt-vcr-counter'),
+  vcrDuration: document.getElementById('crt-vcr-duration'),
   vcrTitle: document.getElementById('crt-vcr-title'),
+  vcrProgressFill: document.getElementById('crt-vcr-progress-fill'),
+  vcrVol: document.getElementById('crt-vcr-vol'),
+  vcrPrev: document.getElementById('crt-vcr-prev'),
+  vcrRew: document.getElementById('crt-vcr-rew'),
   vcrToggle: document.getElementById('crt-vcr-toggle'),
+  vcrFwd: document.getElementById('crt-vcr-fwd'),
+  vcrNext: document.getElementById('crt-vcr-next'),
+  vcrStop: document.getElementById('crt-vcr-stop'),
+  vcrVolDown: document.getElementById('crt-vcr-vol-down'),
+  vcrVolUp: document.getElementById('crt-vcr-vol-up'),
+  searchOverlay: document.getElementById('crt-search-overlay'),
+  searchInput: document.getElementById('crt-search-input'),
+  searchCount: document.getElementById('crt-search-count'),
+  searchResults: document.getElementById('crt-search-results'),
+  searchEmpty: document.getElementById('crt-search-empty'),
+  searchClose: document.getElementById('crt-search-close'),
+  searchNative: document.getElementById('crt-search-native'),
   status: document.getElementById('crt-status'),
 };
 
@@ -146,6 +169,60 @@ const mediaView = createMediaView({
   onExitToHome: exitToHomeWithZoom,
 });
 
+const playbackDeck = createPlaybackDeck({
+  rootEl: els.vcrRoot,
+  modeEl: els.vcrMode,
+  stateEl: els.vcrState,
+  counterEl: els.vcrCounter,
+  durationEl: els.vcrDuration,
+  titleEl: els.vcrTitle,
+  progressFillEl: els.vcrProgressFill,
+  volTextEl: els.vcrVol,
+  prevBtn: els.vcrPrev,
+  rewBtn: els.vcrRew,
+  toggleBtn: els.vcrToggle,
+  fwdBtn: els.vcrFwd,
+  nextBtn: els.vcrNext,
+  stopBtn: els.vcrStop,
+  volDownBtn: els.vcrVolDown,
+  volUpBtn: els.vcrVolUp,
+  client: {
+    playback: {
+      state: () => state.client?.playback.state(),
+      control: (...args) => state.client?.playback.control(...args),
+    },
+  },
+  audio,
+  t,
+  onReportError: reportApiError,
+});
+
+const searchOverlay = createSearchOverlay({
+  overlayEl: els.searchOverlay,
+  inputEl: els.searchInput,
+  countEl: els.searchCount,
+  resultsEl: els.searchResults,
+  emptyEl: els.searchEmpty,
+  closeBtn: els.searchClose,
+  nativeSearchBtn: els.searchNative,
+  client: {
+    search: (...args) => state.client?.search(...args),
+    elements: {
+      open: (...args) => state.client?.elements.open(...args),
+    },
+    screens: {
+      open: (...args) => state.client?.screens.open(...args),
+    },
+  },
+  audio,
+  t,
+  onStatus: showStatus,
+  onReportError: reportApiError,
+  onAfterOpenElement: () => {
+    searchOverlay.close({ silent: true });
+  },
+});
+
 const bootSeq = createBootSequence({
   overlay: els.bootOverlay,
   canvas: els.bootCanvas,
@@ -157,7 +234,7 @@ const bootSeq = createBootSequence({
   t,
   audio,
   onComplete: () => {
-    if (!state.visible || els.home?.hidden) return;
+    if (!state.visible || els.home?.hidden || searchOverlay.isOpen()) return;
     if (document.activeElement === els.bootSkip || document.activeElement === document.body) {
       els.carouselOpen?.focus();
     }
@@ -222,7 +299,7 @@ function reportApiError(err) {
   showStatus(t('status.failed'));
 }
 
-/** Met à jour tous les libellés statiques marqués `data-i18n` et `data-i18n-aria`. */
+/** Met à jour tous les libellés statiques et contrôleurs localisés. */
 function applyTranslations() {
   document.title = t('title');
   for (const node of document.querySelectorAll('[data-i18n]')) {
@@ -233,10 +310,19 @@ function applyTranslations() {
     const key = node.getAttribute('data-i18n-aria');
     if (key) node.setAttribute('aria-label', t(key));
   }
+  for (const node of document.querySelectorAll('[data-i18n-placeholder]')) {
+    const key = node.getAttribute('data-i18n-placeholder');
+    if (key) node.setAttribute('placeholder', t(key));
+  }
+  for (const node of document.querySelectorAll('[data-i18n-title]')) {
+    const key = node.getAttribute('data-i18n-title');
+    if (key) node.setAttribute('title', t(key));
+  }
   carousel.refresh();
   mediaView.refreshTexts();
+  playbackDeck.refreshTexts();
+  searchOverlay.refreshTexts();
   renderOsd();
-  renderPlayback();
 }
 
 /** Met à jour l'OSD supérieur selon la chaîne sélectionnée. */
@@ -250,22 +336,6 @@ function renderOsd() {
   const activeChannel = state.channels[state.activeIndex];
   if (els.carouselOpen && activeChannel) {
     els.carouselOpen.setAttribute('aria-label', t('carousel.openChannel', { name: activeChannel.name }));
-  }
-}
-
-/** Met à jour la barre magnétoscope inférieure selon l'état de lecture. */
-function renderPlayback() {
-  const pb = state.playback;
-  if (els.vcrState) {
-    if (!pb.kind) els.vcrState.textContent = t('vcr.idle');
-    else els.vcrState.textContent = pb.playing ? t('vcr.play') : t('vcr.pause');
-  }
-  if (els.vcrTitle) {
-    els.vcrTitle.textContent = pb.title || '—';
-  }
-  if (els.vcrToggle) {
-    els.vcrToggle.textContent = pb.playing ? t('vcr.pause') : t('vcr.play');
-    els.vcrToggle.dataset.playing = String(Boolean(pb.kind && pb.playing));
   }
 }
 
@@ -310,7 +380,9 @@ function openChannelWithZoom(channel, index = state.activeIndex) {
     },
     onComplete: () => {
       syncCarouselVisibility();
-      mediaView.focusCurrent();
+      if (!searchOverlay.isOpen()) {
+        mediaView.focusCurrent();
+      }
     },
   });
 }
@@ -328,7 +400,9 @@ function exitToHomeWithZoom() {
     },
     onComplete: () => {
       syncCarouselVisibility();
-      els.carouselOpen?.focus();
+      if (!searchOverlay.isOpen()) {
+        els.carouselOpen?.focus();
+      }
     },
   });
 }
@@ -345,7 +419,7 @@ async function invokeAction(fn) {
 
 /** Traite les entrées de navigation sur le carrousel 3D d'accueil. */
 function handleHomeDirection(dir) {
-  if (transition.isActive() || mediaView.isOpen()) return;
+  if (transition.isActive() || mediaView.isOpen() || searchOverlay.isOpen()) return;
   if (dir === 'left' || dir === 'up') {
     carousel.step(-1, { source: 'input' });
   } else if (dir === 'right' || dir === 'down') {
@@ -358,7 +432,7 @@ function handleHomeDirection(dir) {
 
 /** Saute directement vers une chaîne via les touches 1–9 (télécommande TV). */
 function jumpToChannelNumber(digit) {
-  if (transition.isActive() || mediaView.isOpen()) return;
+  if (transition.isActive() || mediaView.isOpen() || searchOverlay.isOpen()) return;
   const idx = digit - 1;
   if (idx >= 0 && idx < state.channels.length) {
     carousel.select(idx, { source: 'digit' });
@@ -421,6 +495,12 @@ function isCoreShortcut(event) {
   return false;
 }
 
+function isEditableTarget(target) {
+  if (!target) return false;
+  const tag = String(target.tagName || '').toUpperCase();
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(target.isContentEditable);
+}
+
 function wireDomInteractions() {
   document.addEventListener('pointerdown', () => audio.unlock(), { passive: true });
 
@@ -428,6 +508,12 @@ function wireDomInteractions() {
     event.stopPropagation();
     audio.unlock();
     if (bootSeq.isActive()) bootSeq.skip();
+  });
+
+  els.btnQuickSearch?.addEventListener('click', () => {
+    audio.unlock();
+    if (bootSeq.isActive() || transition.isActive()) return;
+    searchOverlay.open();
   });
 
   els.carouselOpen?.addEventListener('click', () => {
@@ -442,15 +528,6 @@ function wireDomInteractions() {
       audio.playSelect();
       const screen = btn.getAttribute('data-screen');
       if (screen) void invokeAction(() => state.client?.screens.open(screen));
-    });
-  }
-
-  for (const btn of document.querySelectorAll('[data-playback]')) {
-    btn.addEventListener('click', () => {
-      audio.unlock();
-      audio.playSelect();
-      const cmd = btn.getAttribute('data-playback');
-      if (cmd) void invokeAction(() => state.client?.playback.control(cmd));
     });
   }
 
@@ -471,6 +548,37 @@ function wireDomInteractions() {
 
     if (transition.isActive()) {
       event.preventDefault();
+      return;
+    }
+
+    if (event.key === 'MediaPlayPause') {
+      event.preventDefault();
+      void playbackDeck.control('toggle');
+      return;
+    }
+
+    if (searchOverlay.isOpen()) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        searchOverlay.handleAction('close');
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        searchOverlay.handleAction('down');
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        searchOverlay.handleAction('up');
+      } else if (event.key === 'Enter') {
+        if (event.target !== els.searchClose && event.target !== els.searchNative) {
+          event.preventDefault();
+          searchOverlay.handleAction('activate');
+        }
+      }
+      return;
+    }
+
+    if (event.key === '/' && !isEditableTarget(event.target)) {
+      event.preventDefault();
+      searchOverlay.open();
       return;
     }
 
@@ -579,9 +687,9 @@ async function boot() {
       savedChannelPromise,
     ]);
     state.channels = buildChannels(pages, lists);
-    state.playback = playback;
     renderChannels(typeof savedChannel === 'string' ? savedChannel : undefined);
-    renderPlayback();
+    playbackDeck.update(playback);
+    playbackDeck.setVisible(state.visible);
     syncCarouselVisibility();
     showStatus('');
 
@@ -596,10 +704,7 @@ async function boot() {
       })();
     });
     client.on('playback.changed', () => {
-      void (async () => {
-        state.playback = await client.playback.state();
-        renderPlayback();
-      })();
+      void playbackDeck.refresh();
     });
     client.on('view.changed', (view) => {
       state.visible = Boolean(view?.visible);
@@ -607,15 +712,15 @@ async function boot() {
       bootSeq.setVisible(state.visible);
       audio.setVisible(state.visible);
       transition.setVisible(state.visible);
+      playbackDeck.setVisible(state.visible);
       syncCarouselVisibility();
       if (state.visible) {
         startClock();
         void refreshSettings();
-        void client.playback.state().then((pb) => {
-          state.playback = pb;
-          renderPlayback();
-        });
-        if (mediaView.isOpen()) {
+        void playbackDeck.refresh();
+        if (searchOverlay.isOpen()) {
+          els.searchInput?.focus();
+        } else if (mediaView.isOpen()) {
           mediaView.focusCurrent();
         }
       } else {
@@ -629,6 +734,31 @@ async function boot() {
         return;
       }
       if (transition.isActive()) return;
+
+      if (input.device === 'key' && input.key === 'MediaPlayPause') {
+        void playbackDeck.control('toggle');
+        return;
+      }
+
+      if (searchOverlay.isOpen()) {
+        if (input.device === 'pad') {
+          if (input.button === 'up') searchOverlay.handleAction('up');
+          else if (input.button === 'down') searchOverlay.handleAction('down');
+          else if (input.button === 'a') searchOverlay.handleAction('activate');
+          else if (input.button === 'b' || input.button === 'y') searchOverlay.handleAction('close');
+        } else if (input.device === 'key') {
+          if (input.key === 'Escape') searchOverlay.handleAction('close');
+          else if (input.key === 'ArrowUp') searchOverlay.handleAction('up');
+          else if (input.key === 'ArrowDown') searchOverlay.handleAction('down');
+          else if (input.key === 'Enter') searchOverlay.handleAction('activate');
+        }
+        return;
+      }
+
+      if ((input.device === 'pad' && input.button === 'y') || (input.device === 'key' && input.key === '/')) {
+        searchOverlay.open();
+        return;
+      }
 
       if (mediaView.isOpen()) {
         if (input.device === 'pad') {

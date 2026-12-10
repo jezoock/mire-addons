@@ -5,6 +5,7 @@
 import {
   THEME_API_VERSION,
   THEME_HANDSHAKE_KEY,
+  THEME_LIMITS,
   themeEvents,
   themeMethods,
 } from '../dist/mire-theme-api.mjs';
@@ -572,6 +573,95 @@ function requireActiveAndInput() {
   if (host.simulateNoInput) throw 'no-input';
 }
 
+function toPublicElement(entry) {
+  const { page: _page, ...element } = entry;
+  return element;
+}
+
+function playableQueue() {
+  return allElements().filter((e) => (e.kind === 'file' || e.kind === 'stream') && !e.unavailable);
+}
+
+function playbackFromElement(item, volume = host.playback.volume) {
+  const isMusic = item.page === 'music' || Boolean(item.infos?.artist);
+  return {
+    kind: isMusic ? 'music' : 'video',
+    playing: true,
+    position: 0,
+    duration: isMusic ? 245 : 5400,
+    volume: Math.round(Math.max(0, Math.min(1, volume)) * 100) / 100,
+    title: item.name,
+  };
+}
+
+function elementMatchesQuery(entry, q) {
+  if (!q) return false;
+  const haystacks = [
+    entry.name,
+    ...(entry.tags ?? []),
+    entry.infos?.artist,
+    entry.infos?.album,
+    entry.infos?.overview,
+    entry.infos?.year !== undefined ? String(entry.infos.year) : '',
+    ...(Array.isArray(entry.infos?.genres) ? entry.infos.genres : []),
+  ];
+  return haystacks.some((val) => typeof val === 'string' && val.toLowerCase().includes(q));
+}
+
+function performSearch(rawQuery, rawOpts) {
+  const cleanQuery = String(rawQuery ?? '').trim().slice(0, THEME_LIMITS.query);
+  const q = cleanQuery.toLowerCase();
+  const limitRaw = Number(rawOpts?.limit ?? 40);
+  const limit = Number.isFinite(limitRaw)
+    ? Math.max(1, Math.min(THEME_LIMITS.searchLimit, Math.trunc(limitRaw)))
+    : 40;
+
+  if (!q) {
+    return { query: cleanQuery, total: 0, groups: [] };
+  }
+
+  const allMatches = allElements().filter((entry) => elementMatchesQuery(entry, q));
+  const pages = getPages();
+  const pageNames = new Map(pages.map((p) => [p.id, p.name]));
+  const byPage = new Map();
+
+  for (const entry of allMatches) {
+    const pageId = entry.page || 'other';
+    if (!byPage.has(pageId)) byPage.set(pageId, []);
+    byPage.get(pageId).push(entry);
+  }
+
+  const groups = [];
+  let remaining = limit;
+  for (const [pageId, list] of byPage) {
+    if (remaining <= 0) break;
+    const slice = list.slice(0, remaining).map(toPublicElement);
+    remaining -= slice.length;
+    groups.push({
+      page: pageId,
+      name: pageNames.get(pageId) ?? pageId,
+      total: list.length,
+      elements: slice,
+    });
+  }
+
+  return {
+    query: cleanQuery,
+    total: allMatches.length,
+    groups,
+  };
+}
+
+function stepMockPlayback(delta) {
+  const queue = playableQueue();
+  if (queue.length === 0) return false;
+  const currentIdx = queue.findIndex((item) => item.name === host.playback.title);
+  const baseIdx = currentIdx >= 0 ? currentIdx : 0;
+  const nextIdx = (((baseIdx + delta) % queue.length) + queue.length) % queue.length;
+  host.playback = playbackFromElement(queue[nextIdx], host.playback.volume);
+  return true;
+}
+
 function handleCall(method, args) {
   switch (method) {
     case 'app.info':
@@ -590,11 +680,11 @@ function handleCall(method, args) {
     case 'pages.level': {
       const [page, groupRef, cursor] = args;
       if (page === 'list:favorites') {
-        const items = allElements().slice(0, 2);
+        const items = allElements().slice(0, 2).map(toPublicElement);
         return { page, total: items.length, next: null, kind: 'elements', elements: items };
       }
       if (page === 'list:watchlist') {
-        const items = allElements().slice(2, 3);
+        const items = allElements().slice(2, 3).map(toPublicElement);
         return { page, total: items.length, next: null, kind: 'elements', elements: items };
       }
       const data = MOCK_LIBRARY[page];
@@ -619,7 +709,8 @@ function handleCall(method, args) {
     }
     case 'elements.get': {
       const [id] = args;
-      return allElements().find((e) => e.id === id) ?? null;
+      const found = allElements().find((e) => e.id === id);
+      return found ? toPublicElement(found) : null;
     }
     case 'elements.open': {
       requireActiveAndInput();
@@ -627,15 +718,7 @@ function handleCall(method, args) {
       const found = allElements().find((e) => e.id === id);
       if (!found) return false;
       if (found.kind === 'file' || found.kind === 'stream') {
-        const isMusic = found.page === 'music' || Boolean(found.infos?.artist);
-        host.playback = {
-          kind: isMusic ? 'music' : 'video',
-          playing: true,
-          position: 0,
-          duration: isMusic ? 320 : 5400,
-          volume: host.playback.volume,
-          title: found.name,
-        };
+        host.playback = playbackFromElement(found, host.playback.volume);
         emit('playback.changed');
       }
       return true;
@@ -658,12 +741,18 @@ function handleCall(method, args) {
       if (cmd === 'pause') host.playback.playing = false;
       else if (cmd === 'resume') host.playback.playing = true;
       else if (cmd === 'toggle') host.playback.playing = !host.playback.playing;
-      else if (cmd === 'seek' && typeof value === 'number') {
-        host.playback.position = Math.max(0, host.playback.position + value);
-      } else if (cmd === 'volume' && typeof value === 'number') {
-        host.playback.volume = Math.max(0, Math.min(1, value));
+      else if (cmd === 'previous') stepMockPlayback(-1);
+      else if (cmd === 'next') stepMockPlayback(1);
+      else if (cmd === 'seek' && typeof value === 'number' && Number.isFinite(value)) {
+        const clampedDelta = Math.max(-THEME_LIMITS.seek, Math.min(THEME_LIMITS.seek, value));
+        const maxPos = host.playback.duration ?? Infinity;
+        host.playback.position = Math.max(0, Math.min(maxPos, host.playback.position + clampedDelta));
+      } else if (cmd === 'volume' && typeof value === 'number' && Number.isFinite(value)) {
+        host.playback.volume = Math.round(Math.max(0, Math.min(1, value)) * 100) / 100;
       } else if (cmd === 'stop') {
         host.playback = { kind: null, playing: false, position: 0, duration: null, volume: 1, title: null };
+      } else {
+        throw 'invalid-args';
       }
       emit('playback.changed');
       return true;
@@ -677,15 +766,8 @@ function handleCall(method, args) {
       return host.storage.delete(args[0]);
     case 'storage.keys':
       return [...host.storage.keys()];
-    case 'search': {
-      const q = String(args[0] ?? '').toLowerCase();
-      const matches = allElements().filter((e) => e.name.toLowerCase().includes(q));
-      return {
-        query: String(args[0] ?? ''),
-        total: matches.length,
-        groups: matches.length ? [{ page: null, name: 'Results', total: matches.length, elements: matches }] : [],
-      };
-    }
+    case 'search':
+      return performSearch(args[0], args[1]);
     default:
       throw 'unknown-method';
   }
@@ -780,6 +862,30 @@ document.getElementById('btn-pages-changed').addEventListener('click', () => {
   emit('pages.changed');
 });
 
+let simTrackToggle = false;
+document.getElementById('btn-sim-playing')?.addEventListener('click', () => {
+  host.lastInputAt = Date.now();
+  simTrackToggle = !simTrackToggle;
+  host.playback = simTrackToggle
+    ? {
+        kind: 'music',
+        playing: true,
+        position: 94,
+        duration: 245,
+        volume: 0.8,
+        title: 'Daft Punk — Da Funk (1997)',
+      }
+    : {
+        kind: 'video',
+        playing: true,
+        position: 1620,
+        duration: 5820,
+        volume: 0.75,
+        title: 'Blade Runner (1982)',
+      };
+  emit('playback.changed');
+});
+
 for (const [id, button] of [
   ['btn-pad-left', 'left'],
   ['btn-pad-right', 'right'],
@@ -788,12 +894,25 @@ for (const [id, button] of [
   ['btn-pad-a', 'a'],
   ['btn-pad-b', 'b'],
   ['btn-pad-x', 'x'],
+  ['btn-pad-y', 'y'],
 ]) {
   document.getElementById(id)?.addEventListener('click', () => {
     host.lastInputAt = Date.now();
     emit('input', { device: 'pad', button, repeat: false });
   });
 }
+
+setInterval(() => {
+  if (!host.playback.kind || !host.playback.playing) return;
+  const next = host.playback.position + 1;
+  if (host.playback.duration && next >= host.playback.duration) {
+    host.playback.position = host.playback.duration;
+    host.playback.playing = false;
+    emit('playback.changed');
+  } else {
+    host.playback.position = next;
+  }
+}, 1000);
 
 document.getElementById('btn-clear-log').addEventListener('click', () => {
   logEl.textContent = '';

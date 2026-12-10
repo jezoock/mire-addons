@@ -112,12 +112,30 @@
         "play": "PLAY",
         "pause": "PAUSE",
         "stop": "STOP",
-        "idle": "STANDBY"
+        "idle": "STANDBY",
+        "prev": "Previous",
+        "rew": "Rewind 10s",
+        "fwd": "Forward 10s",
+        "next": "Next",
+        "volDown": "Volume down",
+        "volUp": "Volume up",
+        "video": "VIDEO",
+        "audio": "AUDIO",
+        "volume": "VOL {level}%",
+        "transportLabel": "Playback controls"
       },
       "search": {
         "placeholder": "Search all channels…",
         "empty": "No results for “{query}”.",
-        "results": "{count} results"
+        "results": "{count} results",
+        "title": "TELETEXT SEARCH",
+        "pageTag": "P100",
+        "quickBtn": "Quick search",
+        "close": "Close",
+        "native": "MIRE SEARCH ↗",
+        "hint": "Up/Down to pick · Enter to open · Esc to close",
+        "prompt": "TYPE TO SEARCH",
+        "loading": "SEARCHING…"
       },
       "status": {
         "connecting": "Connecting to Mire…",
