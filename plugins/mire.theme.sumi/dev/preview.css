@@ -1,0 +1,134 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #14161d;
+  color: #ebedf3;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.host-toolbar,
+.host-padbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #1c202a;
+  border-bottom: 1px solid #2d3344;
+  font-size: 13px;
+}
+
+.host-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 8px;
+}
+
+.host-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #2b3245;
+  color: #8ee3ee;
+  font-size: 12px;
+}
+
+.host-control,
+.host-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.host-control select {
+  background: #13161e;
+  color: #ebedf3;
+  border: 1px solid #384158;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.host-btn,
+.host-pad-btn {
+  border: 1px solid #3d465f;
+  background: #252b3b;
+  color: #ebedf3;
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.host-btn:hover,
+.host-pad-btn:hover {
+  border-color: #6fd3e0;
+}
+
+.host-pad-label {
+  color: #9ba5ba;
+  font-weight: 600;
+}
+
+.host-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+}
+
+#theme-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.host-log {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #2d3344;
+  background: #11131a;
+  min-height: 0;
+}
+
+.host-log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid #2d3344;
+  font-size: 13px;
+}
+
+#event-log {
+  flex: 1;
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #c5cedf;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 900px) {
+  .host-stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 220px;
+  }
+
+  .host-log {
+    border-left: 0;
+    border-top: 1px solid #2d3344;
+  }
+}
