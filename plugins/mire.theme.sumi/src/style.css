@@ -1263,11 +1263,710 @@ html[data-cyber-fx='false'] .sumi-spotlight-sheen {
 }
 
 /* ============================================================================
- * Points de montage des couches SUMI-05 & SUMI-06
+ * Navigateur média Emakimono (#media-view — SUMI-05)
  * ============================================================================ */
 
 .sumi-layer-view {
   width: 100%;
+  position: relative;
+}
+
+#media-view:not([hidden]) {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  min-height: 0;
+}
+
+.sumi-media-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sumi-media-ambient-img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  filter: blur(42px) saturate(1.18);
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity var(--sumi-duration-slow) var(--sumi-ease),
+    transform var(--sumi-duration-slow) var(--sumi-ease);
+}
+
+.sumi-media-ambient-img.is-active {
+  opacity: 0.24;
+  transform: scale(1);
+}
+
+html[data-paper='crepuscule'] .sumi-media-ambient-img.is-active {
+  opacity: 0.28;
+}
+
+.sumi-media-ambient-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    90% 80% at 50% 42%,
+    color-mix(in srgb, var(--sumi-bg) 52%, transparent),
+    color-mix(in srgb, var(--sumi-bg) 88%, transparent) 100%
+  );
+}
+
+.sumi-media-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 0.78rem 1.15rem;
+  border-radius: 24px;
+  border-color: var(--sumi-gold-hairline);
+}
+
+.sumi-media-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sumi-media-back {
+  flex-shrink: 0;
+}
+
+.sumi-media-title-cluster {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sumi-media-kanji {
+  font-family: var(--sumi-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--sumi-hanko);
+  padding: 0.2rem 0.5rem;
+  border-radius: 10px;
+  background: var(--sumi-surface-elevated);
+  border: 1px solid var(--sumi-gold-hairline);
+  flex-shrink: 0;
+}
+
+.sumi-media-title-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sumi-media-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.sumi-media-title {
+  margin: 0;
+  font-family: var(--sumi-font-display);
+  font-size: clamp(1.18rem, 2vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sumi-media-count {
+  font-family: var(--sumi-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.74rem;
+  color: var(--sumi-ink-muted);
+  flex-shrink: 0;
+}
+
+.sumi-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+}
+
+.sumi-crumb-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.14rem 0.54rem;
+  background: transparent;
+  color: var(--sumi-ink-muted);
+  font-family: var(--sumi-font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--sumi-duration) var(--sumi-ease),
+    background-color var(--sumi-duration) var(--sumi-ease),
+    border-color var(--sumi-duration) var(--sumi-ease);
+}
+
+.sumi-crumb-btn:hover:not(.is-current) {
+  color: var(--sumi-ink);
+  background: var(--sumi-surface-elevated);
+  border-color: var(--sumi-gold-hairline);
+}
+
+.sumi-crumb-btn.is-current {
+  color: var(--sumi-ink);
+  background: var(--sumi-cat-soft);
+  border-color: var(--sumi-gold-hairline);
+  cursor: default;
+}
+
+.sumi-crumb-sep {
+  opacity: 0.45;
+  font-weight: 700;
+}
+
+.sumi-layout-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem;
+  border-radius: 999px;
+  background: var(--sumi-surface-elevated);
+  border: 1px solid var(--sumi-line);
+  flex-shrink: 0;
+}
+
+.sumi-layout-btn {
+  min-height: 2rem;
+  padding: 0.34rem 0.82rem;
+  font-size: 0.8rem;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sumi-layout-btn.is-active {
+  background: var(--sumi-hanko);
+  color: var(--sumi-hanko-ink);
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(217, 79, 71, 0.24);
+}
+
+.sumi-media-workspace {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(295px, 28vw, 395px);
+  align-items: start;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.sumi-media-list-wrap {
+  min-width: 0;
+  max-height: clamp(340px, 60vh, 720px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.35rem 0.55rem 1rem 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sumi-gold-hairline) transparent;
+}
+
+.sumi-media-list-wrap::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sumi-media-list-wrap::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--sumi-gold-hairline);
+}
+
+.sumi-media-grid {
+  display: grid;
+  width: 100%;
+}
+
+.sumi-media-grid[data-layout='gallery'] {
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 0.95rem;
+}
+
+.sumi-media-grid[data-layout='scroll'] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+.sumi-media-card {
+  appearance: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.48rem;
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: left;
+  color: var(--sumi-ink);
+  cursor: pointer;
+  animation: sumi-card-rise var(--sumi-duration) var(--sumi-ease) both;
+  animation-delay: calc(min(var(--card-i, 0), 11) * 28ms);
+  transition:
+    transform var(--sumi-duration) var(--sumi-ease),
+    border-color var(--sumi-duration) var(--sumi-ease),
+    box-shadow var(--sumi-duration) var(--sumi-ease),
+    background-color var(--sumi-duration) var(--sumi-ease);
+}
+
+html[data-motion='calm'] .sumi-media-card {
+  animation-delay: calc(min(var(--card-i, 0), 11) * 45ms);
+}
+
+.sumi-media-card::before,
+.sumi-media-card::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--sumi-duration) var(--sumi-ease),
+    transform var(--sumi-duration) var(--sumi-ease);
+}
+
+.sumi-media-card::before {
+  top: 7px;
+  left: 7px;
+  border-top: 2px solid var(--sumi-hanko);
+  border-left: 2px solid var(--sumi-hanko);
+  border-top-left-radius: 6px;
+  transform: translate(3px, 3px);
+}
+
+.sumi-media-card::after {
+  bottom: 7px;
+  right: 7px;
+  border-bottom: 2px solid var(--sumi-hanko);
+  border-right: 2px solid var(--sumi-hanko);
+  border-bottom-right-radius: 6px;
+  transform: translate(-3px, -3px);
+}
+
+.sumi-media-card:hover::before,
+.sumi-media-card:hover::after,
+.sumi-media-card.is-focused::before,
+.sumi-media-card.is-focused::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.sumi-media-card:hover,
+.sumi-media-card.is-focused {
+  transform: translateY(-4px) scale(1.015);
+  border-color: var(--sumi-cat-accent);
+  background: var(--sumi-surface-elevated);
+  box-shadow: 0 14px 30px var(--sumi-cat-glow), var(--sumi-shadow);
+}
+
+.sumi-media-card[data-unavailable='true'] {
+  opacity: 0.72;
+}
+
+.sumi-media-card-kanji {
+  position: absolute;
+  top: 0.78rem;
+  left: 0.78rem;
+  z-index: 2;
+  padding: 0.14rem 0.42rem;
+  border-radius: 8px;
+  font-family: var(--sumi-font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--sumi-ink);
+  background: color-mix(in srgb, var(--sumi-surface-elevated) 86%, transparent);
+  border: 1px solid var(--sumi-gold-hairline);
+}
+
+.sumi-media-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--sumi-cat-soft), var(--sumi-surface-elevated));
+  border: 1px solid var(--sumi-line);
+}
+
+.sumi-media-poster {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform var(--sumi-duration-slow) var(--sumi-ease);
+}
+
+.sumi-media-card:hover .sumi-media-poster,
+.sumi-media-card.is-focused .sumi-media-poster {
+  transform: scale(1.045);
+}
+
+.sumi-media-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.65rem;
+}
+
+.sumi-media-monogram {
+  font-family: var(--sumi-font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--sumi-cat-dark);
+}
+
+html[data-paper='crepuscule'] .sumi-media-monogram,
+html[data-paper='crepuscule'] .sumi-detail-monogram {
+  color: var(--sumi-gold);
+}
+
+.sumi-media-card-crest {
+  width: 24px;
+  height: 24px;
+  opacity: 0.78;
+}
+
+.sumi-media-badge-unavailable {
+  position: absolute;
+  left: 0.45rem;
+  right: 0.45rem;
+  bottom: 0.45rem;
+  z-index: 2;
+  padding: 0.18rem 0.45rem;
+  border-radius: 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(23, 22, 30, 0.78);
+  color: #fffaf7;
+}
+
+.sumi-media-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 24%,
+    var(--sumi-cyber-glow) 50%,
+    transparent 76%
+  );
+  opacity: 0;
+  transform: translateX(-110%);
+  transition:
+    transform 520ms var(--sumi-ease),
+    opacity var(--sumi-duration) var(--sumi-ease);
+}
+
+.sumi-media-card:hover .sumi-media-sheen,
+.sumi-media-card.is-focused .sumi-media-sheen {
+  opacity: 0.62;
+  transform: translateX(110%);
+}
+
+html[data-cyber-fx='false'] .sumi-media-sheen {
+  display: none;
+}
+
+.sumi-media-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+  padding: 0.62rem 0.35rem 0.25rem;
+  min-width: 0;
+}
+
+.sumi-media-card-title {
+  font-family: var(--sumi-font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.24;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sumi-media-card-meta {
+  font-family: var(--sumi-font-mono);
+  font-size: 0.7rem;
+  color: var(--sumi-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sumi-media-card-tags {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  margin-top: 0.16rem;
+}
+
+.sumi-media-card-tag {
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--sumi-ink-muted);
+  background: var(--sumi-surface-elevated);
+  border: 1px solid var(--sumi-line);
+}
+
+/* Mode Rouleau calligraphique (liste large 1 colonne) */
+.sumi-media-grid[data-layout='scroll'] .sumi-media-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.62rem 0.85rem;
+  border-left: 3px solid transparent;
+}
+
+.sumi-media-grid[data-layout='scroll'] .sumi-media-card:hover,
+.sumi-media-grid[data-layout='scroll'] .sumi-media-card.is-focused {
+  transform: translateX(6px);
+  border-left-color: var(--sumi-hanko);
+  background: linear-gradient(
+    94deg,
+    var(--sumi-cat-soft) 0%,
+    var(--sumi-surface-elevated) 55%
+  );
+}
+
+.sumi-media-grid[data-layout='scroll'] .sumi-media-card-kanji {
+  position: static;
+  flex-shrink: 0;
+  font-size: 0.88rem;
+  padding: 0.25rem 0.52rem;
+}
+
+.sumi-media-grid[data-layout='scroll'] .sumi-media-thumb {
+  width: 68px;
+  aspect-ratio: 2 / 3;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.sumi-media-grid[data-layout='scroll'] .sumi-media-monogram {
+  font-size: 1.05rem;
+}
+
+.sumi-media-grid[data-layout='scroll'] .sumi-media-card-body {
+  flex: 1 1 auto;
+  padding: 0;
+  gap: 0.28rem;
+}
+
+.sumi-media-grid[data-layout='scroll'] .sumi-media-card-title {
+  font-size: 1.04rem;
+  -webkit-line-clamp: 1;
+}
+
+.sumi-media-grid[data-layout='scroll'] .sumi-media-card-tags {
+  display: flex;
+}
+
+.sumi-media-empty,
+.sumi-media-more {
+  padding: 1rem 1.2rem;
+  text-align: center;
+  border-radius: 18px;
+  background: var(--sumi-surface);
+  border: 1px solid var(--sumi-line);
+  margin-top: 0.5rem;
+}
+
+.sumi-media-more {
+  font-family: var(--sumi-font-mono);
+  font-size: 0.8rem;
+  color: var(--sumi-ink-muted);
+}
+
+/* Panneau éditorial de détails (droite) */
+.sumi-detail-panel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.88rem;
+  padding: 1rem 1.1rem 1.15rem;
+  border-radius: 26px;
+  border-color: var(--sumi-gold-hairline);
+  max-height: clamp(340px, 60vh, 720px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sumi-gold-hairline) transparent;
+}
+
+.sumi-detail-poster-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--sumi-cat-soft), var(--sumi-surface-elevated));
+  border: 1px solid var(--sumi-line);
+}
+
+.sumi-detail-poster {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.sumi-detail-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.sumi-detail-monogram {
+  font-family: var(--sumi-font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--sumi-cat-dark);
+}
+
+.sumi-detail-crest {
+  width: 34px;
+  height: 34px;
+  opacity: 0.78;
+}
+
+.sumi-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+}
+
+.sumi-detail-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sumi-detail-logo {
+  max-width: 100%;
+  max-height: 58px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  align-self: flex-start;
+}
+
+.sumi-detail-title {
+  margin: 0;
+  font-family: var(--sumi-font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.sumi-detail-badges,
+.sumi-detail-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+
+.sumi-badge {
+  padding: 0.16rem 0.56rem;
+  border-radius: 999px;
+  font-family: var(--sumi-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--sumi-ink);
+  background: var(--sumi-surface-elevated);
+  border: 1px solid var(--sumi-line);
+}
+
+.sumi-badge.is-accent {
+  border-color: var(--sumi-cat-accent);
+  background: var(--sumi-cat-soft);
+}
+
+.sumi-badge.is-cyber {
+  border-color: var(--sumi-cyber);
+  color: var(--sumi-cyber);
+}
+
+.sumi-badge.is-gold {
+  border-color: var(--sumi-gold-hairline);
+  color: var(--sumi-gold);
+}
+
+.sumi-badge.is-unavailable {
+  border-color: var(--sumi-hanko);
+  color: var(--sumi-hanko);
+}
+
+.sumi-chip {
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--sumi-ink-muted);
+  background: var(--sumi-surface-elevated);
+  border: 1px solid var(--sumi-line);
+}
+
+.sumi-chip.is-genre {
+  border-color: var(--sumi-gold-hairline);
+  color: var(--sumi-ink);
+}
+
+.sumi-detail-overview {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.52;
+  color: var(--sumi-ink-muted);
+}
+
+.sumi-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-top: 0.25rem;
 }
 
 .sumi-overlay {
@@ -1388,6 +2087,10 @@ html[data-cyber-fx='false'] .sumi-spotlight-sheen {
   .sumi-spotlight-strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .sumi-media-workspace {
+    grid-template-columns: minmax(0, 1fr) clamp(260px, 32vw, 340px);
+  }
 }
 
 @media (max-width: 980px) {
@@ -1397,6 +2100,16 @@ html[data-cyber-fx='false'] .sumi-spotlight-sheen {
 
   .sumi-pillar-rail {
     max-height: 250px;
+  }
+
+  .sumi-media-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .sumi-media-list-wrap,
+  .sumi-detail-panel {
+    max-height: none;
+    position: static;
   }
 
   .sumi-topbar {
@@ -1411,6 +2124,10 @@ html[data-cyber-fx='false'] .sumi-spotlight-sheen {
 @media (max-width: 768px) {
   .sumi-spotlight-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sumi-media-grid[data-layout='gallery'] {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   }
 
   .sumi-dock-ink-bar {
