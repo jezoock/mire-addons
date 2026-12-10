@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Trois traits calligraphiques de rouleau éditorial -->
+  <path d="M11 16 H33" stroke="#17161e" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M11 24 H37" stroke="#17161e" stroke-width="2.3" stroke-linecap="round" />
+  <path d="M11 32 H29" stroke="#17161e" stroke-width="2.1" stroke-linecap="round" opacity="0.84" />
+  <!-- Repères d'index géométriques -->
+  <path d="M8 11 V37 H14" stroke="#2196a8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M35 12 H40 V19" stroke="#c9a66b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="35" cy="32" r="2.3" fill="#d94f47" />
+</svg>

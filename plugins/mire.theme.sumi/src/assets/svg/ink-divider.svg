@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 16" fill="none">
+  <!-- Trait d'encre fuselé gauche -->
+  <path
+    d="M6 8 C54 6.2, 122 5.8, 186 7.4 L186 8.8 C122 9.8, 54 9.5, 6 8 Z"
+    fill="#17161e"
+    opacity="0.86"
+  />
+  <!-- Trait d'encre fuselé droit -->
+  <path
+    d="M394 8 C346 9.8, 278 10.2, 214 8.6 L214 7.2 C278 6.2, 346 6.5, 394 8 Z"
+    fill="#17161e"
+    opacity="0.86"
+  />
+  <!-- Filets cyber fins -->
+  <line x1="24" y1="8" x2="184" y2="8" stroke="#c9a66b" stroke-width="0.8" opacity="0.55" />
+  <line x1="216" y1="8" x2="376" y2="8" stroke="#c9a66b" stroke-width="0.8" opacity="0.55" />
+  <!-- Nœud losange central cyber -->
+  <path d="M200 2.5 L205.5 8 L200 13.5 L194.5 8 Z" stroke="#2196a8" stroke-width="1.3" fill="none" />
+  <circle cx="200" cy="8" r="1.9" fill="#d94f47" />
+</svg>
