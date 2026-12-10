@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Sumi Pastel theme",
+      "description": "Pastel watercolor washes, India ink calligraphy and subtle cyber accents."
+    },
+    "themes": {
+      "sumi": {
+        "name": "Sumi Pastel",
+        "description": "Pastel watercolor paper, India ink calligraphy and refined cyber highlights."
+      }
+    },
+    "settings": {
+      "paper": {
+        "label": "Paper tone",
+        "options": {
+          "sakura": "Sakura (warm ivory & blossom)",
+          "celadon": "Celadon (mineral mist)",
+          "crepuscule": "Twilight (indigo ink)"
+        }
+      },
+      "motion": {
+        "label": "Motion",
+        "options": {
+          "dynamic": "Dynamic",
+          "calm": "Calm",
+          "reduced": "Reduced"
+        }
+      },
+      "inkTexture": {
+        "label": "Paper grain & ink texture"
+      },
+      "cyberFx": {
+        "label": "Cyber hairlines & glow"
+      },
+      "sound": {
+        "label": "Interface sound cues"
+      }
+    },
+    "ui": {
+      "nav": {
+        "search": "Search",
+        "tags": "Tags",
+        "explorer": "Explorer",
+        "centre": "Centre",
+        "settings": "Settings",
+        "home": "Home",
+        "back": "Back"
+      },
+      "home": {
+        "pages": "Pages",
+        "lists": "Lists",
+        "explore": "Explore",
+        "spotlight": "Spotlight",
+        "itemCount": "{count} items",
+        "emptyLibrary": "No items in the library yet.",
+        "openCollection": "Open collection"
+      },
+      "media": {
+        "root": "All items",
+        "viewGallery": "Gallery view",
+        "viewScroll": "Scroll view",
+        "open": "Open",
+        "edit": "Edit details",
+        "unavailable": "Unavailable",
+        "loading": "Loading…",
+        "empty": "No items to show.",
+        "details": "Details",
+        "genres": "Genres",
+        "tags": "Tags",
+        "duration": "Duration",
+        "year": "Year",
+        "rating": "Rating",
+        "artist": "Artist",
+        "album": "Album",
+        "seasonEpisode": "S{season} E{episode}",
+        "overviewEmpty": "No description available.",
+        "loadMore": "Load more"
+      },
+      "kind": {
+        "file": "File",
+        "site": "Website",
+        "game": "Game",
+        "program": "App",
+        "stream": "Stream"
+      },
+      "search": {
+        "title": "Search",
+        "placeholder": "Search titles, artists, genres…",
+        "hint": "Type a keyword to filter your library.",
+        "emptyPrompt": "Start typing to search your library.",
+        "noResults": "No matching items found.",
+        "resultsCount": "{count} results",
+        "openCoreSearch": "Open Mire search",
+        "close": "Close"
+      },
+      "tags": {
+        "title": "Tags",
+        "all": "All tags",
+        "empty": "No tags available.",
+        "count": "{count} tagged items",
+        "close": "Close"
+      },
+      "playback": {
+        "nowPlaying": "Now playing",
+        "standby": "Nothing playing",
+        "play": "Play",
+        "pause": "Pause",
+        "previous": "Previous",
+        "next": "Next",
+        "seekBack": "Rewind",
+        "seekForward": "Forward",
+        "stop": "Stop",
+        "volumeUp": "Volume up",
+        "volumeDown": "Volume down",
+        "video": "Video",
+        "music": "Music",
+        "volume": "Volume {level}%"
+      },
+      "status": {
+        "connecting": "Connecting to Mire…",
+        "ready": "Connected to Mire",
+        "errorNotFound": "This item could not be found.",
+        "errorNoInput": "Interact with the screen first to run this action.",
+        "errorFailed": "Mire could not complete this action.",
+        "errorGeneric": "An unexpected error occurred."
+      }
+    }
+  }
+}
