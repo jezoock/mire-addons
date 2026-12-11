@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mire Host Mock — Sumi Pastel</title>
+    <link rel="stylesheet" href="./preview.css" />
+    <script type="module" src="./preview.mjs"></script>
+  </head>
+  <body>
+    <header class="host-toolbar">
+      <div class="host-title">
+        <strong>Mire Host v2</strong>
+        <span class="host-badge" id="handshake-badge">Attente…</span>
+      </div>
+
+      <label class="host-control">
+        <span>Paper</span>
+        <select id="ctrl-paper">
+          <option value="sakura">sakura</option>
+          <option value="celadon">celadon</option>
+          <option value="crepuscule">crepuscule</option>
+        </select>
+      </label>
+
+      <label class="host-control">
+        <span>Motion</span>
+        <select id="ctrl-motion">
+          <option value="dynamic">dynamic</option>
+          <option value="calm">calm</option>
+          <option value="reduced">reduced</option>
+        </select>
+      </label>
+
+      <label class="host-check">
+        <input type="checkbox" id="ctrl-ink" checked />
+        <span>inkTexture</span>
+      </label>
+
+      <label class="host-check">
+        <input type="checkbox" id="ctrl-cyber" checked />
+        <span>cyberFx</span>
+      </label>
+
+      <label class="host-check">
+        <input type="checkbox" id="ctrl-sound" checked />
+        <span>sound</span>
+      </label>
+
+      <label class="host-control">
+        <span>Langue</span>
+        <select id="ctrl-lang">
+          <option value="fr">fr</option>
+          <option value="en">en</option>
+        </select>
+      </label>
+
+      <button type="button" id="ctrl-view" class="host-btn">view.changed: visible</button>
+      <button type="button" id="ctrl-playback" class="host-btn">Basculer lecture</button>
+    </header>
+
+    <div class="host-padbar" aria-label="Manette virtuelle">
+      <span class="host-pad-label">Manette :</span>
+      <button type="button" class="host-pad-btn" data-pad="up">↑</button>
+      <button type="button" class="host-pad-btn" data-pad="down">↓</button>
+      <button type="button" class="host-pad-btn" data-pad="left">←</button>
+      <button type="button" class="host-pad-btn" data-pad="right">→</button>
+      <button type="button" class="host-pad-btn" data-pad="a">A</button>
+      <button type="button" class="host-pad-btn" data-pad="b">B</button>
+      <button type="button" class="host-pad-btn" data-pad="x">X</button>
+      <button type="button" class="host-pad-btn" data-pad="y">Y</button>
+      <button type="button" class="host-pad-btn" data-pad="lb">LB</button>
+      <button type="button" class="host-pad-btn" data-pad="rb">RB</button>
+      <button type="button" class="host-pad-btn" data-pad="start">Start</button>
+    </div>
+
+    <main class="host-stage">
+      <iframe id="theme-frame" title="Sumi Pastel" src="/theme/index.html"></iframe>
+      <aside class="host-log" aria-label="Journal des messages">
+        <div class="host-log-head">
+          <strong>Journal v2</strong>
+          <button type="button" id="ctrl-clear-log" class="host-btn">Vider</button>
+        </div>
+        <pre id="event-log"></pre>
+      </aside>
+    </main>
+  </body>
+</html>

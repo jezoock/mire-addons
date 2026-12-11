@@ -1,0 +1,20 @@
+{
+  "name": "mire.theme.sumi",
+  "private": true,
+  "type": "module",
+  "description": "Thème Sumi Pastel pour Mire : aquarelle pastel, calligraphie à l’encre de Chine et touches cyber",
+  "files": [
+    "mire-plugin.json",
+    "theme.json",
+    "i18n/",
+    "dist/"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "validate": "mire-plugin validate . --official",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}

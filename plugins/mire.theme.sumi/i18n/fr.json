@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Thème Sumi Pastel",
+      "description": "Lavis d’aquarelle pastel, calligraphie à l’encre de Chine et fines touches cyber."
+    },
+    "themes": {
+      "sumi": {
+        "name": "Sumi Pastel",
+        "description": "Papier aquarelle pastel, calligraphie à l’encre de Chine et reflets cyber discrets."
+      }
+    },
+    "settings": {
+      "paper": {
+        "label": "Teinte du papier",
+        "options": {
+          "sakura": "Sakura (ivoire chaud et fleur)",
+          "celadon": "Céladon (brume minérale)",
+          "crepuscule": "Crépuscule (encre indigo)"
+        }
+      },
+      "motion": {
+        "label": "Animations",
+        "options": {
+          "dynamic": "Dynamiques",
+          "calm": "Douces",
+          "reduced": "Réduites"
+        }
+      },
+      "inkTexture": {
+        "label": "Grain du papier et texture d’encre"
+      },
+      "cyberFx": {
+        "label": "Repères et lueurs cyber"
+      },
+      "sound": {
+        "label": "Sons de l’interface"
+      }
+    },
+    "ui": {
+      "nav": {
+        "search": "Rechercher",
+        "tags": "Tags",
+        "explorer": "Explorateur",
+        "centre": "Centre",
+        "settings": "Réglages",
+        "home": "Accueil",
+        "back": "Retour"
+      },
+      "home": {
+        "pages": "Pages",
+        "lists": "Listes",
+        "collections": "Collections",
+        "explore": "Explorer",
+        "spotlight": "À l’affiche",
+        "itemCount": "{count} éléments",
+        "itemCountOne": "1 élément",
+        "emptyLibrary": "Aucun élément dans la bibliothèque pour le moment.",
+        "openCollection": "Ouvrir la collection"
+      },
+      "media": {
+        "root": "Tous les éléments",
+        "viewGallery": "Vue galerie",
+        "viewScroll": "Vue défilement",
+        "open": "Ouvrir",
+        "edit": "Modifier les infos",
+        "unavailable": "Indisponible",
+        "loading": "Chargement…",
+        "empty": "Aucun élément à afficher.",
+        "details": "Détails",
+        "genres": "Genres",
+        "tags": "Tags",
+        "duration": "Durée",
+        "year": "Année",
+        "rating": "Note",
+        "artist": "Artiste",
+        "album": "Album",
+        "seasonEpisode": "S{season} É{episode}",
+        "overviewEmpty": "Aucune description disponible.",
+        "loadMore": "Afficher la suite"
+      },
+      "kind": {
+        "file": "Fichier",
+        "site": "Site web",
+        "game": "Jeu",
+        "program": "Application",
+        "stream": "Flux"
+      },
+      "search": {
+        "title": "Rechercher",
+        "placeholder": "Rechercher un titre, un artiste, un genre…",
+        "hint": "Saisissez un mot-clé pour filtrer la bibliothèque.",
+        "emptyPrompt": "Commencez à écrire pour rechercher dans la bibliothèque.",
+        "noResults": "Aucun élément correspondant.",
+        "resultsCount": "{count} résultats",
+        "resultsCountOne": "1 résultat",
+        "openCoreSearch": "Ouvrir la recherche Mire",
+        "close": "Fermer"
+      },
+      "tags": {
+        "title": "Tags",
+        "all": "Tous les tags",
+        "empty": "Aucun tag disponible.",
+        "count": "{count} éléments étiquetés",
+        "countOne": "1 élément étiqueté",
+        "close": "Fermer"
+      },
+      "playback": {
+        "nowPlaying": "En cours de lecture",
+        "standby": "Aucune lecture en cours",
+        "play": "Lire",
+        "pause": "Pause",
+        "previous": "Précédent",
+        "next": "Suivant",
+        "seekBack": "Reculer",
+        "seekForward": "Avancer",
+        "stop": "Arrêter",
+        "volumeUp": "Monter le volume",
+        "volumeDown": "Baisser le volume",
+        "video": "Vidéo",
+        "music": "Musique",
+        "volume": "Volume {level} %"
+      },
+      "status": {
+        "connecting": "Connexion à Mire…",
+        "ready": "Connecté à Mire",
+        "errorNotFound": "Cet élément est introuvable.",
+        "errorNoInput": "Interagissez d’abord avec l’écran pour lancer cette action.",
+        "errorFailed": "Mire n’a pas pu effectuer cette action.",
+        "errorGeneric": "Une erreur inattendue s’est produite."
+      }
+    }
+  }
+}

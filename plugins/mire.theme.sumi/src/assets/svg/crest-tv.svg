@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Horizon d'encre et onde porteuse -->
+  <path
+    d="M8 33 C17 28, 31 28, 40 33"
+    stroke="#17161e"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+  <path
+    d="M14 25 C20 21, 28 21, 34 25"
+    stroke="#17161e"
+    stroke-width="1.7"
+    stroke-linecap="round"
+    opacity="0.78"
+  />
+  <!-- Arcs de diffusion concentriques cyber & antennes -->
+  <path d="M12 18 C18 11, 30 11, 36 18" stroke="#2196a8" stroke-width="1.2" stroke-linecap="round" />
+  <path d="M17 10 L24 17 L31 10" stroke="#c9a66b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+  <line x1="24" y1="30" x2="24" y2="39" stroke="#2196a8" stroke-width="1.2" stroke-linecap="round" />
+  <circle cx="24" cy="17" r="2.3" fill="#d94f47" />
+</svg>
