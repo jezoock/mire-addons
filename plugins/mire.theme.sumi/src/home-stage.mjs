@@ -12,7 +12,7 @@ import {
 } from './assets.mjs';
 import { isSafeImageUrl } from './bridge.mjs';
 import { DEFAULT_SETTINGS, normalizeSettings } from './settings.mjs';
-import { applyTranslations } from './texts.mjs';
+import { applyTranslations, formatCount } from './texts.mjs';
 
 const DEFAULT_DEBOUNCE_MS = 120;
 const DEFAULT_WHEEL_COOLDOWN_MS = 150;
@@ -549,7 +549,14 @@ export function createHomeStage({
     indicator.hidden = false;
     const btn = pillarButtons[activeIndex];
     const hasMetrics = Number.isFinite(btn.offsetHeight) && btn.offsetHeight > 0;
-    const y = hasMetrics ? (Number(btn.offsetTop) || 0) : activeIndex * 56;
+    let y = activeIndex * 56;
+    if (hasMetrics) {
+      const btnTop = Number(btn.offsetTop) || 0;
+      const listOffset = dom.pillarList && btn.offsetParent === dom.pillarList
+        ? (Number(dom.pillarList.offsetTop) || 0)
+        : 0;
+      y = btnTop + listOffset;
+    }
     const h = hasMetrics ? btn.offsetHeight : 48;
     indicator.style?.setProperty?.('--indicator-y', `${y}px`);
     indicator.style?.setProperty?.('--indicator-h', `${h}px`);
@@ -579,7 +586,7 @@ export function createHomeStage({
 
   function formatCardMeta(card) {
     if (card.kind === 'group') {
-      return translate('home.itemCount', { count: card.count });
+      return formatCount(translate, 'home.itemCountOne', 'home.itemCount', card.count);
     }
     const el = card.element;
     if (el?.unavailable) {
@@ -607,12 +614,12 @@ export function createHomeStage({
       return;
     }
     if (typeof channel.count === 'number') {
-      dom.heroCount.textContent = translate('home.itemCount', { count: channel.count });
+      dom.heroCount.textContent = formatCount(translate, 'home.itemCountOne', 'home.itemCount', channel.count);
       return;
     }
     const cached = spotlightCache.get(channel.id);
     if (cached && Number.isFinite(cached.total)) {
-      dom.heroCount.textContent = translate('home.itemCount', { count: cached.total });
+      dom.heroCount.textContent = formatCount(translate, 'home.itemCountOne', 'home.itemCount', cached.total);
       return;
     }
     dom.heroCount.textContent = `${channel.index} / ${channels.length}`;
@@ -872,6 +879,7 @@ export function createHomeStage({
 
   function focusActive() {
     if (destroyed) return;
+    updatePillarIndicator();
     if (focusZone === 'spotlight' && spotlightButtons[spotlightIndex]) {
       focusElementSafely(spotlightButtons[spotlightIndex]);
     } else if (pillarButtons[activeIndex]) {
@@ -1133,10 +1141,14 @@ export function createHomeStage({
     return true;
   }
 
-  function setChannels(pages, lists, { preferredId = null } = {}) {
+  function setChannels(pages, lists, { preferredId = null, invalidate = false } = {}) {
     if (destroyed) return [];
     const prevId = activeChannel?.id ?? null;
     channels = buildHomeChannels(pages, lists);
+
+    if (invalidate) {
+      spotlightCache.clear();
+    }
 
     if (channels.length === 0) {
       activeIndex = 0;
@@ -1395,15 +1407,18 @@ export function createHomeStage({
       if (destroyed) return;
       interactive = Boolean(nextInteractive);
       stageRoot.setAttribute?.('data-interactive', String(interactive));
+      if (interactive) {
+        updatePillarIndicator();
+      }
     },
-    invalidateCache(channelId = null) {
+    invalidateCache(channelId = null, { reload = true } = {}) {
       if (destroyed) return;
       if (typeof channelId === 'string' && channelId) {
         spotlightCache.delete(channelId);
       } else {
         spotlightCache.clear();
       }
-      if (activeChannel && (!channelId || channelId === activeChannel.id)) {
+      if (reload && activeChannel && (!channelId || channelId === activeChannel.id)) {
         scheduleSpotlightLoad(activeChannel);
       }
     },

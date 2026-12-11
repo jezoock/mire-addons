@@ -1,7 +1,8 @@
 /**
  * Point d’entrée du thème Sumi Pastel : poignée de main v2 avec Mire,
  * coque éditoriale Emakimono, canevas aquarelle/encre, moteur audio zen-cyber,
- * moteur cinétique de transitions, scène d’accueil et navigateur média complet.
+ * moteur cinétique de transitions, scène d’accueil, navigateur média complet,
+ * ruban de lecture flottant, recherche calligraphique et tiroir de tags.
  */
 import {
   CATEGORY_ASSETS,
@@ -12,7 +13,10 @@ import { connectMire, describeThemeError } from './bridge.mjs';
 import { buildHomeChannels, createHomeStage } from './home-stage.mjs';
 import { createInkCanvas } from './ink-canvas.mjs';
 import { createMediaView } from './media-view.mjs';
+import { createPlaybackDock } from './playback.mjs';
+import { createSearchOverlay } from './search.mjs';
 import { applySettings, DEFAULT_SETTINGS } from './settings.mjs';
+import { createTagsDrawer } from './tags.mjs';
 import { applyTranslations, createTranslator } from './texts.mjs';
 import { createTransitionEngine } from './transition.mjs';
 
@@ -25,6 +29,7 @@ const state = {
   settings: { ...DEFAULT_SETTINGS },
   pages: [],
   lists: [],
+  tags: [],
   activeChannelId: null,
   playback: null,
   connected: false,
@@ -43,6 +48,10 @@ let soundEngine = null;
 let transitionEngine = null;
 let homeStage = null;
 let mediaView = null;
+let playbackDock = null;
+let searchOverlay = null;
+let tagsDrawer = null;
+let switchingOverlay = false;
 
 function byId(id) {
   return document.getElementById(id);
@@ -170,50 +179,91 @@ function renderStatus() {
   }
 }
 
-function renderPlayback() {
-  const dockEl = byId('playback-dock');
-  const titleEl = byId('playback-title');
-  const stateEl = byId('playback-state-text');
-  const fillEl = byId('playback-progress-fill');
-  if (!titleEl) return;
+function syncInteractiveLayers() {
+  const searchOpen = Boolean(searchOverlay?.isOpen());
+  const tagsOpen = Boolean(tagsDrawer?.isOpen());
+  const modalOpen = searchOpen || tagsOpen;
+  state.homeInteractive = state.viewMode === 'home' && !modalOpen;
 
-  const pb = state.playback;
-  if (!pb || !pb.kind) {
-    dockEl?.setAttribute('data-playing', 'false');
-    dockEl?.setAttribute('data-kind', 'idle');
-    titleEl.setAttribute('data-i18n', 'playback.standby');
-    titleEl.textContent = state.t('playback.standby');
-    if (stateEl) stateEl.textContent = '';
-    fillEl?.style?.setProperty('width', '0%');
-    return;
+  homeStage?.setInteractive(state.visible && state.homeInteractive);
+  mediaView?.setVisible(state.visible);
+  mediaView?.setInteractive(state.visible && state.viewMode === 'media' && !modalOpen);
+  searchOverlay?.setVisible(state.visible);
+  tagsDrawer?.setVisible(state.visible);
+  playbackDock?.setVisible(state.visible);
+}
+
+function handleOverlayClosed() {
+  syncInteractiveLayers();
+  if (switchingOverlay || !state.visible) return;
+  if (searchOverlay?.isOpen() || tagsDrawer?.isOpen()) return;
+  if (state.viewMode === 'media') {
+    mediaView?.focusActive();
+  } else {
+    homeStage?.focusActive();
   }
+}
 
-  dockEl?.setAttribute('data-playing', String(Boolean(pb.playing)));
-  dockEl?.setAttribute('data-kind', pb.kind);
-  titleEl.removeAttribute('data-i18n');
-  const kindLabel = state.t(`playback.${pb.kind}`);
-  titleEl.textContent = pb.title ? `${kindLabel} · ${pb.title}` : kindLabel;
-
-  if (stateEl) {
-    const statusLabel = pb.playing ? state.t('playback.play') : state.t('playback.pause');
-    const volPct = Number.isFinite(pb.volume) ? Math.round(pb.volume * 100) : null;
-    stateEl.textContent = volPct !== null
-      ? `${statusLabel} · ${state.t('playback.volume', { level: volPct })}`
-      : statusLabel;
+function openSearchOverlay() {
+  if (!searchOverlay) return;
+  if (tagsDrawer?.isOpen()) {
+    switchingOverlay = true;
+    try {
+      tagsDrawer.close({ silent: true });
+    } finally {
+      switchingOverlay = false;
+    }
   }
+  searchOverlay.open();
+  syncInteractiveLayers();
+}
 
-  if (fillEl?.style?.setProperty) {
-    const ratio = pb.duration && pb.duration > 0
-      ? Math.max(0, Math.min(100, (Number(pb.position || 0) / pb.duration) * 100))
-      : (pb.playing ? 32 : 0);
-    fillEl.style.setProperty('width', `${ratio.toFixed(1)}%`);
+function toggleSearchOverlay() {
+  if (!searchOverlay) return;
+  if (searchOverlay.isOpen()) {
+    searchOverlay.close();
+  } else {
+    openSearchOverlay();
+  }
+}
+
+function openTagsDrawer() {
+  if (!tagsDrawer) return;
+  if (searchOverlay?.isOpen()) {
+    switchingOverlay = true;
+    try {
+      searchOverlay.close({ silent: true });
+    } finally {
+      switchingOverlay = false;
+    }
+  }
+  tagsDrawer.open();
+  syncInteractiveLayers();
+  if (state.mire && state.tags.length === 0) {
+    void state.mire.tags.list()
+      .then((tags) => {
+        state.tags = Array.isArray(tags) ? tags : [];
+        tagsDrawer?.setTags(state.tags);
+      })
+      .catch((err) => reportThemeError(err));
+  }
+}
+
+function toggleTagsDrawer() {
+  if (!tagsDrawer) return;
+  if (tagsDrawer.isOpen()) {
+    tagsDrawer.close();
+  } else {
+    openTagsDrawer();
   }
 }
 
 function applyAllTranslations() {
   applyTranslations(document, state.t);
   renderStatus();
-  renderPlayback();
+  playbackDock?.setTranslator(state.t);
+  searchOverlay?.setTranslator(state.t);
+  tagsDrawer?.setTranslator(state.t);
   homeStage?.setTranslator(state.t);
   mediaView?.setTranslator(state.t);
 }
@@ -242,15 +292,11 @@ async function openCoreScreen(screen, triggerEl = null) {
   }
 }
 
-function openSearchScreen() {
-  return openCoreScreen('search', byId('btn-search'));
-}
-
 async function openElementAction(element) {
   if (!element?.id) return;
   soundEngine?.unlock();
   soundEngine?.playOpen();
-  if (state.viewMode === 'home') {
+  if (state.viewMode === 'home' && !searchOverlay?.isOpen() && !tagsDrawer?.isOpen()) {
     const origin = homeStage?.getActiveOrigin();
     if (origin) inkCanvas?.triggerRipple(origin.x, origin.y, origin.color);
   }
@@ -267,7 +313,7 @@ async function editElementAction(element) {
   if (!element?.id) return;
   soundEngine?.unlock();
   soundEngine?.playSelect();
-  if (state.viewMode === 'home') {
+  if (state.viewMode === 'home' && !searchOverlay?.isOpen() && !tagsDrawer?.isOpen()) {
     const origin = homeStage?.getActiveOrigin();
     if (origin) inkCanvas?.triggerRipple(origin.x, origin.y, origin.color);
   }
@@ -303,7 +349,7 @@ function enterMediaView(channel, initialGroup = null) {
     state.viewMode = 'media';
     if (homeEl) homeEl.hidden = true;
     if (mediaEl) mediaEl.hidden = false;
-    mediaView?.setInteractive(state.visible);
+    syncInteractiveLayers();
     void mediaView?.openChannel(channel, initialGroup);
   };
 
@@ -316,9 +362,7 @@ function enterMediaView(channel, initialGroup = null) {
       incomingEl: mediaEl,
       onMidpoint: swapToMedia,
       onComplete: () => {
-        if (state.viewMode === 'media') {
-          mediaView?.setInteractive(state.visible);
-        }
+        syncInteractiveLayers();
       },
     });
   } else {
@@ -341,12 +385,11 @@ function exitMediaView({ animate = true } = {}) {
     mediaView?.close();
     if (mediaEl) mediaEl.hidden = true;
     if (homeEl) homeEl.hidden = false;
-    state.homeInteractive = true;
-    homeStage?.setInteractive(state.visible);
+    syncInteractiveLayers();
   };
 
   const finalizeHome = () => {
-    if (state.viewMode === 'home' && state.visible) {
+    if (state.viewMode === 'home' && state.visible && !searchOverlay?.isOpen() && !tagsDrawer?.isOpen()) {
       homeStage?.focusActive();
     }
   };
@@ -383,13 +426,25 @@ async function syncActiveMediaView() {
   await mediaView.refresh(found);
 }
 
+let librarySyncRun = 0;
+let playbackSyncRun = 0;
+let pendingLibraryRefresh = null;
+let needsLanguageRefresh = false;
+let needsSpotlightInvalidation = false;
+
 async function syncAllState({ includeLastChannel = false, invalidateSpotlight = false } = {}) {
   if (!state.mire) return;
-  const [rawSettings, info, pages, lists, playback, lastChannelId, storedLayout] = await Promise.all([
+  const libRun = ++librarySyncRun;
+  const pbRun = ++playbackSyncRun;
+  if (invalidateSpotlight) needsSpotlightInvalidation = true;
+  const doInvalidate = needsSpotlightInvalidation;
+
+  const [rawSettings, info, pages, lists, tags, playback, lastChannelId, storedLayout] = await Promise.all([
     state.mire.settings.get(),
     state.mire.app.info(),
     state.mire.pages.list(),
     state.mire.lists.list(),
+    state.mire.tags.list().catch(() => state.tags),
     state.mire.playback.state(),
     includeLastChannel
       ? state.mire.storage.get(STORAGE_LAST_CHANNEL).catch(() => null)
@@ -405,16 +460,29 @@ async function syncAllState({ includeLastChannel = false, invalidateSpotlight = 
     mediaView?.setLayout(storedLayout, { animate: false });
   }
 
+  if (pbRun === playbackSyncRun) {
+    state.playback = playback;
+    playbackDock?.setState(state.playback);
+  }
+
+  if (libRun !== librarySyncRun) return;
+
+  needsLanguageRefresh = false;
+  if (doInvalidate) {
+    needsSpotlightInvalidation = false;
+  }
+
   state.t = createTranslator(info?.language);
   document.documentElement.lang = state.t.lang;
   state.pages = Array.isArray(pages) ? pages : [];
   state.lists = Array.isArray(lists) ? lists : [];
-  state.playback = playback;
+  state.tags = Array.isArray(tags) ? tags : [];
 
-  if (invalidateSpotlight) {
-    homeStage?.invalidateCache();
+  if (doInvalidate) {
+    homeStage?.invalidateCache(null, { reload: false });
   }
   applyAllTranslations();
+  tagsDrawer?.setTags(state.tags);
 
   const preferredId = includeLastChannel && typeof lastChannelId === 'string' && lastChannelId
     ? lastChannelId
@@ -422,49 +490,77 @@ async function syncAllState({ includeLastChannel = false, invalidateSpotlight = 
   homeStage?.setChannels(state.pages, state.lists, { preferredId });
 }
 
-async function refreshLanguage() {
+async function refreshLibrary({ includeLanguage = false, invalidateSpotlight = true } = {}) {
   if (!state.mire) return;
-  const [info, pages, lists] = await Promise.all([
-    state.mire.app.info(),
+  if (includeLanguage) needsLanguageRefresh = true;
+  if (invalidateSpotlight) needsSpotlightInvalidation = true;
+  const syncLang = needsLanguageRefresh;
+  const doInvalidate = needsSpotlightInvalidation;
+  const runId = ++librarySyncRun;
+  const [info, pages, lists, tags] = await Promise.all([
+    syncLang ? state.mire.app.info() : Promise.resolve(null),
     state.mire.pages.list(),
     state.mire.lists.list(),
+    state.mire.tags.list().catch(() => state.tags),
   ]);
-  state.t = createTranslator(info?.language);
-  document.documentElement.lang = state.t.lang;
+  if (runId !== librarySyncRun) return;
+
+  if (syncLang && info) {
+    state.t = createTranslator(info?.language);
+    document.documentElement.lang = state.t.lang;
+    needsLanguageRefresh = false;
+  }
   state.pages = Array.isArray(pages) ? pages : [];
   state.lists = Array.isArray(lists) ? lists : [];
-  homeStage?.invalidateCache();
-  applyAllTranslations();
+  state.tags = Array.isArray(tags) ? tags : [];
+
+  if (doInvalidate) {
+    homeStage?.invalidateCache(null, { reload: false });
+    needsSpotlightInvalidation = false;
+  }
+  if (syncLang) {
+    applyAllTranslations();
+  }
+  tagsDrawer?.setTags(state.tags);
   homeStage?.setChannels(state.pages, state.lists);
   if (state.viewMode === 'media') {
     await syncActiveMediaView();
   }
 }
 
-async function refreshPages() {
-  if (!state.mire) return;
-  state.pages = await state.mire.pages.list();
-  homeStage?.invalidateCache();
-  homeStage?.setChannels(state.pages, state.lists);
-  if (state.viewMode === 'media') {
-    await syncActiveMediaView();
+function scheduleLibraryRefresh({ includeLanguage = false, invalidateSpotlight = true } = {}) {
+  if (includeLanguage) needsLanguageRefresh = true;
+  if (invalidateSpotlight) needsSpotlightInvalidation = true;
+  if (!pendingLibraryRefresh) {
+    const batch = {
+      includeLanguage: needsLanguageRefresh,
+      invalidateSpotlight: needsSpotlightInvalidation,
+      promise: null,
+    };
+    batch.promise = Promise.resolve().then(async () => {
+      if (pendingLibraryRefresh === batch) {
+        pendingLibraryRefresh = null;
+      }
+      await refreshLibrary({
+        includeLanguage: batch.includeLanguage,
+        invalidateSpotlight: batch.invalidateSpotlight,
+      });
+    });
+    pendingLibraryRefresh = batch;
+  } else {
+    if (includeLanguage) pendingLibraryRefresh.includeLanguage = true;
+    if (invalidateSpotlight) pendingLibraryRefresh.invalidateSpotlight = true;
   }
-}
-
-async function refreshLists() {
-  if (!state.mire) return;
-  state.lists = await state.mire.lists.list();
-  homeStage?.invalidateCache();
-  homeStage?.setChannels(state.pages, state.lists);
-  if (state.viewMode === 'media') {
-    await syncActiveMediaView();
-  }
+  return pendingLibraryRefresh.promise;
 }
 
 async function refreshPlayback() {
   if (!state.mire) return;
-  state.playback = await state.mire.playback.state();
-  renderPlayback();
+  const runId = ++playbackSyncRun;
+  const playback = await state.mire.playback.state();
+  if (runId !== playbackSyncRun) return;
+  state.playback = playback;
+  playbackDock?.setState(state.playback);
 }
 
 function bindTopbarActions() {
@@ -475,25 +571,20 @@ function bindTopbarActions() {
     });
   }
 
+  const searchBtn = byId('btn-search');
+  searchBtn?.addEventListener('click', () => {
+    soundEngine?.unlock();
+    soundEngine?.playToggle();
+    triggerElementRipple(searchBtn, '#2a9cb4');
+    toggleSearchOverlay();
+  });
+
   const tagsBtn = byId('btn-tags');
-  tagsBtn?.addEventListener('click', async () => {
+  tagsBtn?.addEventListener('click', () => {
     soundEngine?.unlock();
     soundEngine?.playToggle();
     triggerElementRipple(tagsBtn, '#2a9cb4');
-    if (!state.mire) {
-      showToast(state.t('tags.empty'));
-      return;
-    }
-    try {
-      const tags = await state.mire.tags.list();
-      const count = Array.isArray(tags) ? tags.length : 0;
-      const summary = count > 0
-        ? `${state.t('tags.title')} · ${tags.slice(0, 4).map((tag) => tag.name).join(' · ')}`
-        : state.t('tags.empty');
-      showToast(summary);
-    } catch (err) {
-      reportThemeError(err);
-    }
+    toggleTagsDrawer();
   });
 }
 
@@ -505,19 +596,43 @@ function bindGlobalInputs() {
   window.addEventListener('keydown', (event) => {
     soundEngine?.unlock();
     if (isCoreShortcut(event)) return;
+    if (!state.visible) return;
+
+    if (event.key === 'MediaPlayPause') {
+      event.preventDefault();
+      if (!event.repeat) void playbackDock?.toggle();
+      return;
+    }
+
+    if (searchOverlay?.isOpen()) {
+      searchOverlay.handleKey(event);
+      return;
+    }
+
     if (isEditableTarget(event.target)) return;
 
-    if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key === '/') {
-      event.preventDefault();
-      void openSearchScreen();
+    if (!event.ctrlKey && !event.metaKey && !event.altKey) {
+      if (event.key === '/') {
+        event.preventDefault();
+        if (!event.repeat) toggleSearchOverlay();
+        return;
+      }
+      if (event.key === 't' || event.key === 'T') {
+        event.preventDefault();
+        if (!event.repeat) toggleTagsDrawer();
+        return;
+      }
+    }
+
+    if (tagsDrawer?.isOpen()) {
+      tagsDrawer.handleKey(event);
       return;
     }
 
-    if (event.target?.closest?.('.sumi-topbar, #search-overlay, #tags-drawer')) {
+    if (event.target?.closest?.('.sumi-topbar, #playback-dock, #search-overlay, #tags-drawer')) {
       return;
     }
 
-    if (!state.visible) return;
     if (state.viewMode === 'media') {
       mediaView?.handleKey(event);
     } else if (state.homeInteractive) {
@@ -583,17 +698,71 @@ function createMediaController() {
   });
 }
 
+function createPlaybackController() {
+  return createPlaybackDock({
+    root: byId('playback-dock'),
+    doc: document,
+    t: state.t,
+    audio: soundEngine,
+    onControl: (command, value) => (
+      state.mire ? state.mire.playback.control(command, value) : Promise.resolve(false)
+    ),
+    onReportError: reportThemeError,
+  });
+}
+
+function createSearchController() {
+  return createSearchOverlay({
+    root: byId('search-overlay'),
+    doc: document,
+    t: state.t,
+    audio: soundEngine,
+    inkCanvas,
+    onSearch: (query, opts) => (
+      state.mire ? state.mire.search(query, opts) : Promise.resolve({ query, total: 0, groups: [] })
+    ),
+    onOpenElement: openElementAction,
+    onEditElement: editElementAction,
+    onOpenCoreSearch: () => {
+      void openCoreScreen('search', byId('search-core-btn'));
+    },
+    onClose: handleOverlayClosed,
+    onReportError: reportThemeError,
+  });
+}
+
+function createTagsController() {
+  return createTagsDrawer({
+    root: byId('tags-drawer'),
+    doc: document,
+    t: state.t,
+    audio: soundEngine,
+    inkCanvas,
+    onSearchTag: (tag) => (
+      state.mire ? state.mire.search(tag.name, { limit: 60 }) : Promise.resolve({ query: tag.name, total: 0, groups: [] })
+    ),
+    onOpenElement: openElementAction,
+    onEditElement: editElementAction,
+    onClose: handleOverlayClosed,
+    onReportError: reportThemeError,
+  });
+}
+
 async function start() {
   inkCanvas = createInkCanvas({ canvas: byId('ink-canvas') });
   soundEngine = createSoundEngine();
   transitionEngine = createTransitionEngine({ canvas: byId('transition-canvas') });
   homeStage = createHomeController();
   mediaView = createMediaController();
-  mediaView.setInteractive(false);
+  playbackDock = createPlaybackController();
+  searchOverlay = createSearchController();
+  tagsDrawer = createTagsController();
 
+  syncInteractiveLayers();
   applyAllSettings(DEFAULT_SETTINGS);
   applyAllTranslations();
   homeStage.setChannels([], []);
+  playbackDock.setState(null);
   startClock();
   inkCanvas.start();
   bindTopbarActions();
@@ -611,13 +780,16 @@ async function start() {
       inkCanvas?.setVisible(visible);
       soundEngine?.setVisible(visible);
       transitionEngine?.setVisible(visible);
-      mediaView?.setVisible(visible);
-      mediaView?.setInteractive(visible && state.viewMode === 'media');
-      homeStage?.setInteractive(visible && state.viewMode === 'home' && state.homeInteractive);
+      syncInteractiveLayers();
       if (visible) {
         startClock();
         await syncAllState({ invalidateSpotlight: true });
-        if (state.viewMode === 'media') {
+        syncInteractiveLayers();
+        if (searchOverlay?.isOpen()) {
+          searchOverlay.open();
+        } else if (tagsDrawer?.isOpen()) {
+          tagsDrawer.open();
+        } else if (state.viewMode === 'media') {
           await syncActiveMediaView();
           mediaView?.focusActive();
         } else {
@@ -628,13 +800,13 @@ async function start() {
       }
     });
     mire.on('language.changed', () => {
-      void refreshLanguage();
+      void scheduleLibraryRefresh({ includeLanguage: true, invalidateSpotlight: true });
     });
     mire.on('pages.changed', () => {
-      void refreshPages();
+      void scheduleLibraryRefresh({ invalidateSpotlight: true });
     });
     mire.on('lists.changed', () => {
-      void refreshLists();
+      void scheduleLibraryRefresh({ invalidateSpotlight: true });
     });
     mire.on('playback.changed', () => {
       void refreshPlayback();
@@ -643,6 +815,18 @@ async function start() {
       soundEngine?.unlock();
       if (!state.visible || !input) return;
       if (input.device === 'pad') {
+        if (input.button === 'y') {
+          if (!input.repeat) toggleSearchOverlay();
+          return;
+        }
+        if (searchOverlay?.isOpen()) {
+          searchOverlay.handlePad(input.button, Boolean(input.repeat));
+          return;
+        }
+        if (tagsDrawer?.isOpen()) {
+          tagsDrawer.handlePad(input.button, Boolean(input.repeat));
+          return;
+        }
         if (state.viewMode === 'media') {
           mediaView?.handlePad(input.button, Boolean(input.repeat));
         } else if (state.homeInteractive) {
@@ -650,11 +834,27 @@ async function start() {
         }
       } else if (input.device === 'key') {
         if (isCoreShortcut({ key: input.key })) return;
-        if (input.key === '/') {
-          void openSearchScreen();
+        if (input.key === 'MediaPlayPause') {
+          void playbackDock?.toggle();
           return;
         }
         const ev = { key: input.key, repeat: false, preventDefault() {} };
+        if (searchOverlay?.isOpen()) {
+          searchOverlay.handleKey(ev);
+          return;
+        }
+        if (input.key === '/') {
+          toggleSearchOverlay();
+          return;
+        }
+        if (input.key === 't' || input.key === 'T') {
+          toggleTagsDrawer();
+          return;
+        }
+        if (tagsDrawer?.isOpen()) {
+          tagsDrawer.handleKey(ev);
+          return;
+        }
         if (state.viewMode === 'media') {
           mediaView?.handleKey(ev);
         } else if (state.homeInteractive) {

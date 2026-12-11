@@ -39,12 +39,12 @@ const MOCK_PAGES = [
 ];
 
 const MOCK_TAGS = [
-  { id: 'anime', names: { fr: 'Animation', en: 'Animation' }, count: 4 },
-  { id: 'cyber', names: { fr: 'Cyberpunk', en: 'Cyberpunk' }, count: 3 },
-  { id: 'ambient', names: { fr: 'Ambiant', en: 'Ambient' }, count: 2 },
-  { id: 'indie', names: { fr: 'Indépendant', en: 'Indie' }, count: 2 },
-  { id: 'live', names: { fr: 'En direct', en: 'Live' }, count: 2 },
-  { id: 'hd', names: { fr: 'Haute définition', en: 'High Definition' }, count: 6 },
+  { id: 'anime', names: { fr: 'Animation', en: 'Animation' } },
+  { id: 'cyber', names: { fr: 'Cyberpunk', en: 'Cyberpunk' } },
+  { id: 'ambient', names: { fr: 'Ambiant', en: 'Ambient' } },
+  { id: 'indie', names: { fr: 'Indépendant', en: 'Indie' } },
+  { id: 'live', names: { fr: 'En direct', en: 'Live' } },
+  { id: 'hd', names: { fr: 'Haute définition', en: 'High Definition' } },
 ];
 
 const MOCK_ELEMENTS = [
@@ -257,13 +257,22 @@ function handleLevel(page, group) {
   return { page, total: elements.length, next: null, kind: 'elements', elements };
 }
 
+const TAG_SEARCH_SYNONYMS = new Map(
+  MOCK_TAGS.map((t) => [t.id, [t.id, t.names?.fr, t.names?.en].filter(Boolean)]),
+);
+
+const PLAYABLE_MOCK_ELEMENTS = MOCK_ELEMENTS.filter(
+  (e) => e.page === 'music' || e.page === 'movies' || e.page === 'series',
+);
+
 function handleSearch(query, opts = {}) {
   const q = String(query ?? '').trim().toLowerCase();
   const limit = Number.isFinite(opts?.limit) ? Math.max(1, Math.min(200, opts.limit)) : 50;
   if (!q) return { query: q, total: 0, groups: [] };
 
   const matches = MOCK_ELEMENTS.filter((el) => {
-    const hay = [el.name, el.infos.artist, el.infos.album, ...(el.infos.genres ?? []), ...el.tags]
+    const expandedTags = (el.tags ?? []).flatMap((tagId) => TAG_SEARCH_SYNONYMS.get(tagId) ?? [tagId]);
+    const hay = [el.name, el.infos.artist, el.infos.album, ...(el.infos.genres ?? []), ...expandedTags]
       .filter(Boolean)
       .join(' ')
       .toLowerCase();
@@ -287,6 +296,27 @@ function handleSearch(query, opts = {}) {
   return { query: String(query), total: matches.length, groups };
 }
 
+function stepMockPlayback(delta) {
+  if (!hostState.playback.kind || PLAYABLE_MOCK_ELEMENTS.length === 0) return false;
+  const curIdx = PLAYABLE_MOCK_ELEMENTS.findIndex((e) => e.name === hostState.playback.title);
+  const len = PLAYABLE_MOCK_ELEMENTS.length;
+  const base = curIdx >= 0 ? curIdx : 0;
+  const nextEl = PLAYABLE_MOCK_ELEMENTS[(((base + delta) % len) + len) % len];
+  hostState.playback = {
+    kind: nextEl.page === 'music' ? 'music' : 'video',
+    playing: true,
+    position: 0,
+    duration: Number(nextEl.infos.duration ?? 120),
+    volume: hostState.playback.volume,
+    title: nextEl.name,
+  };
+  return true;
+}
+
+function countMockTagItems(tagId) {
+  return MOCK_ELEMENTS.filter((el) => Array.isArray(el.tags) && el.tags.includes(tagId)).length;
+}
+
 function handleCall(method, args) {
   switch (method) {
     case 'app.info':
@@ -303,7 +333,10 @@ function handleCall(method, args) {
       return { ok: true, value: el ? stripPage(el) : null };
     }
     case 'tags.list':
-      return { ok: true, value: MOCK_TAGS.map((t) => ({ id: t.id, name: t.names[hostState.language], count: t.count })) };
+      return {
+        ok: true,
+        value: MOCK_TAGS.map((t) => ({ id: t.id, name: t.names[hostState.language], count: countMockTagItems(t.id) })),
+      };
     case 'lists.list':
       return { ok: true, value: MOCK_LISTS.map((l) => ({ id: l.id, name: l.names[hostState.language], count: l.items.length })) };
     case 'search':
@@ -325,11 +358,16 @@ function handleCall(method, args) {
       const err = checkInteractive(false);
       if (err) return { ok: false, error: err };
       const [cmd, val] = args;
+      if (!hostState.playback.kind) return { ok: true, value: false };
       if (cmd === 'pause') hostState.playback.playing = false;
       else if (cmd === 'resume') hostState.playback.playing = true;
       else if (cmd === 'toggle') hostState.playback.playing = !hostState.playback.playing;
-      else if (cmd === 'seek') hostState.playback.position = Math.max(0, hostState.playback.position + Number(val || 0));
-      else if (cmd === 'volume') hostState.playback.volume = Math.max(0, Math.min(1, Number(val ?? 1)));
+      else if (cmd === 'seek') {
+        const maxDur = hostState.playback.duration > 0 ? hostState.playback.duration : Number.POSITIVE_INFINITY;
+        hostState.playback.position = Math.max(0, Math.min(maxDur, hostState.playback.position + Number(val || 0)));
+      } else if (cmd === 'volume') hostState.playback.volume = Math.max(0, Math.min(1, Number(val ?? 1)));
+      else if (cmd === 'next') stepMockPlayback(1);
+      else if (cmd === 'previous') stepMockPlayback(-1);
       else if (cmd === 'stop') hostState.playback = { kind: null, playing: false, position: 0, duration: null, volume: hostState.playback.volume, title: null };
       sendEvent('playback.changed');
       return { ok: true, value: true };

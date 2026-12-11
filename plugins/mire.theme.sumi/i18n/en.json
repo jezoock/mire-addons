@@ -59,6 +59,7 @@
         "explore": "Explore",
         "spotlight": "Spotlight",
         "itemCount": "{count} items",
+        "itemCountOne": "1 item",
         "emptyLibrary": "No items in the library yet.",
         "openCollection": "Open collection"
       },
@@ -97,6 +98,7 @@
         "emptyPrompt": "Start typing to search your library.",
         "noResults": "No matching items found.",
         "resultsCount": "{count} results",
+        "resultsCountOne": "1 result",
         "openCoreSearch": "Open Mire search",
         "close": "Close"
       },
@@ -105,6 +107,7 @@
         "all": "All tags",
         "empty": "No tags available.",
         "count": "{count} tagged items",
+        "countOne": "1 tagged item",
         "close": "Close"
       },
       "playback": {

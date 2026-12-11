@@ -121,6 +121,12 @@ const server = http.createServer(async (req, res) => {
   try {
     const urlPath = (req.url || '/').split('?')[0];
 
+    if (urlPath === '/favicon.ico') {
+      res.writeHead(204, { 'Cache-Control': 'no-store' });
+      res.end();
+      return;
+    }
+
     if (urlPath.startsWith('/theme/_core/image/')) {
       const name = urlPath.slice('/theme/_core/image/'.length);
       if (!name || name.includes('/') || name.includes('..')) {

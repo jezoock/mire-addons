@@ -59,6 +59,7 @@
         "explore": "Explorer",
         "spotlight": "À l’affiche",
         "itemCount": "{count} éléments",
+        "itemCountOne": "1 élément",
         "emptyLibrary": "Aucun élément dans la bibliothèque pour le moment.",
         "openCollection": "Ouvrir la collection"
       },
@@ -97,6 +98,7 @@
         "emptyPrompt": "Commencez à écrire pour rechercher dans la bibliothèque.",
         "noResults": "Aucun élément correspondant.",
         "resultsCount": "{count} résultats",
+        "resultsCountOne": "1 résultat",
         "openCoreSearch": "Ouvrir la recherche Mire",
         "close": "Fermer"
       },
@@ -105,6 +107,7 @@
         "all": "Tous les tags",
         "empty": "Aucun tag disponible.",
         "count": "{count} éléments étiquetés",
+        "countOne": "1 élément étiqueté",
         "close": "Fermer"
       },
       "playback": {
