@@ -1,0 +1,30 @@
+[
+  {
+    "stationuuid": "9617a958-0601-11e8-ae97-52543be04c81",
+    "name": "FIP",
+    "url_resolved": "https://icecast.radiofrance.fr/fip-midfi.mp3",
+    "tags": "eclectic,jazz",
+    "country": "France",
+    "language": "french",
+    "codec": "MP3",
+    "bitrate": 128,
+    "hls": 0,
+    "lastcheckok": 1,
+    "votes": 5300
+  },
+  {
+    "stationuuid": "bbbb0001-0000-4000-8000-000000000001",
+    "name": "Radio belge",
+    "url_resolved": "https://flux.exemple.be/belge.aac",
+    "favicon": "https://flux.exemple.be/logo.png",
+    "tags": "pop,hits",
+    "country": "Belgium",
+    "countrycode": "BE",
+    "language": "dutch,french",
+    "codec": "AAC",
+    "bitrate": 96,
+    "hls": 0,
+    "lastcheckok": 1,
+    "votes": 7000
+  }
+]

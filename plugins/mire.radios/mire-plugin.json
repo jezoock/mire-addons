@@ -1,0 +1,51 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.radios",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "sources": [
+      {
+        "id": "svc-radios",
+        "main": "src/source.mjs",
+        "tags": ["radio"],
+        "infos": {
+          "country": { "type": "text" },
+          "language": { "type": "text" },
+          "codec": { "type": "text", "searchable": false },
+          "bitrate": { "type": "number" }
+        }
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["de1.api.radio-browser.info", "fi1.api.radio-browser.info", "nl1.api.radio-browser.info"]
+  },
+  "settings": [
+    {
+      "key": "countries",
+      "type": "list",
+      "default": []
+    },
+    {
+      "key": "limit",
+      "type": "choice",
+      "default": "250",
+      "options": ["100", "250", "500", "1000"]
+    },
+    {
+      "key": "tag",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "secureOnly",
+      "type": "toggle",
+      "default": true
+    }
+  ],
+  "i18n": "i18n/"
+}
