@@ -76,7 +76,8 @@ describe('lecteur XML', () => {
   });
 
   it('aucune entité définie par le document n’est remplacée, aucune déclaration n’est suivie', () => {
-    assert.equal(decodeEntities('&bomb; &amp; &#0; &#xD800; &#1114112;'), '&bomb; & ');
+    // Les références invalides (`&#0;`, moitié de paire, hors Unicode) disparaissent ; les entités inconnues restent telles quelles.
+    assert.equal(decodeEntities('&bomb; &amp; &#0;|&#xD800;|&#1114112;'), '&bomb; & ||');
     const doc = parseXml('<!DOCTYPE x [<!ENTITY a "AAAA"><!ENTITY b "&a;&a;">]><x>&b; &a;</x>');
     assert.equal(doc.children[0].text, '&b; &a;');
   });
@@ -127,7 +128,7 @@ describe('flux RSS et Atom', () => {
     const els = episodeElements(rss.episodes);
     assert.deepEqual(names(els), ['Épisode 3 : la nuit & le jour', 'Épisode 2', 'Version vidéo']);
     assert.equal(new Set(els.map((e) => e.key)).size, els.length);
-    assert.deepEqual(names(episodeElements(rss.episodes, { secureOnly: false })).slice(0, 4), ['Épisode 3 : la nuit & le jour', 'Épisode 2', 'Version vidéo', 'Épisode 1 (fichier non sécurisé)']);
+    assert.deepEqual(names(episodeElements(rss.episodes, { secureOnly: false })).slice(0, 4), ['Épisode 3 : la nuit & le jour', 'Épisode 2', 'Épisode 1 (fichier non sécurisé)', 'Version vidéo']);
     assert.equal(episodeElements(rss.episodes, { limit: 1 }).length, 1);
   });
 

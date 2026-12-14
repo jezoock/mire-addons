@@ -86,7 +86,7 @@ export function fakeContext({ granted = [], pages = {}, answers, down = false, s
 
 /** Réponses de l'annuaire enregistrées : la recherche et les épisodes du podcast `1234567890`. */
 export const directoryAnswers = (u) => {
-  if (u.pathname === '/search') return JSON.parse(fixture('annuaire-recherche.json'));
+  if (u.pathname === '/search') return u.searchParams.get('term') === 'Les Voix du Soir' ? JSON.parse(fixture('annuaire-recherche.json')) : { resultCount: 0, results: [] };
   if (u.pathname === '/lookup' && u.searchParams.get('id') === '1234567890') return JSON.parse(fixture('annuaire-episodes.json'));
   return { resultCount: 0, results: [] };
 };
