@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "IGDB",
+      "description": "Info, covers and backgrounds for your games (console and PC), from the IGDB database. Needs a free Twitch application: enter its client ID and secret in the settings."
+    },
+    "settings": {
+      "clientId": {
+        "label": "Twitch application client ID",
+        "help": "Create an application at dev.twitch.tv/console (category “Application Integration”), then copy its “Client ID”."
+      },
+      "clientSecret": {
+        "label": "Twitch application client secret",
+        "help": "In the same application, “New Secret”. It is only kept in this setting and only sent to Twitch to get an access token."
+      }
+    },
+    "igdb": {
+      "skipped": "games (IGDB credentials missing)",
+      "noKey": "Add your Twitch application’s client ID and secret in the IGDB plugin settings to look up games.",
+      "keyRefused": "Twitch client ID or secret refused. Check them in the IGDB plugin settings.",
+      "unreachable": "Can’t reach IGDB. Check your internet connection.",
+      "busy": "IGDB is receiving too many requests. Try again in a moment.",
+      "status": "IGDB responded with code {status}.",
+      "genres": {
+        "pointAndClick": "Point-and-click",
+        "fighting": "Fighting",
+        "shooter": "Shooter",
+        "music": "Music",
+        "platform": "Platform",
+        "puzzle": "Puzzle",
+        "racing": "Racing",
+        "rts": "Real Time Strategy",
+        "rpg": "Role-playing (RPG)",
+        "simulator": "Simulator",
+        "sport": "Sport",
+        "strategy": "Strategy",
+        "tbs": "Turn-based strategy",
+        "tactical": "Tactical",
+        "hackAndSlash": "Hack and slash/Beat’em up",
+        "quiz": "Quiz/Trivia",
+        "pinball": "Pinball",
+        "adventure": "Adventure",
+        "indie": "Indie",
+        "arcade": "Arcade",
+        "visualNovel": "Visual Novel",
+        "cardAndBoard": "Card & Board Game",
+        "moba": "MOBA"
+      }
+    }
+  }
+}

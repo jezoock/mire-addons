@@ -1,0 +1,16 @@
+{
+  "name": "mire.igdb",
+  "private": true,
+  "description": "Infos et images des jeux (IGDB), avec l'application Twitch de l'utilisateur",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "src/"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}
