@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "AniList",
+      "description": "Infos et affiches des séries animées et des films d’animation depuis le catalogue AniList. Aucune clé ni aucun compte à créer. Les résumés sont en anglais."
+    },
+    "settings": {
+      "titles": {
+        "label": "Titres affichés",
+        "options": {
+          "romaji": "Romaji (Shingeki no Kyojin)",
+          "english": "Anglais (Attack on Titan)",
+          "native": "Japonais (進撃の巨人)"
+        }
+      }
+    },
+    "anilist": {
+      "unreachable": "Le catalogue AniList est injoignable. Vérifiez la connexion Internet.",
+      "busy": "AniList reçoit trop de demandes pour le moment. Réessayez dans quelques instants.",
+      "status": "AniList a répondu avec le code {status}.",
+      "series": "Série",
+      "movie": "Film",
+      "special": "Épisode spécial"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "mire.anilist",
+  "private": true,
+  "description": "Infos en ligne des séries animées et des films d'animation (AniList), sans clé",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "src/"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}

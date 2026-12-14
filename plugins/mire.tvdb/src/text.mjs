@@ -128,6 +128,7 @@ export function plainText(s) {
       return ENTITIES[e.toLowerCase()] ?? m;
     })
     .replace(/[ \t]+/g, ' ')
-    .replace(/\s*\n\s*/g, '\n')
+    .replace(/[ \t]*\n[ \t]*/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
     .trim();
 }

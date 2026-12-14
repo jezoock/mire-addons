@@ -1,9 +1,21 @@
 {
+  "_comment": "Réponses écrites d'après le format documenté de l'API TVmaze (réseau fermé à la rédaction : rien n'a été enregistré en direct). Clés : adresse exacte de la requête.",
   "https://api.tvmaze.com/search/shows?q=Le+Bureau+des+l%C3%A9gendes": {
     "json": [
       {
         "score": 0.9,
-        "show": { "id": 5001, "name": "Bureau Noir", "premiered": "2012-01-01", "genres": ["Drama"], "summary": "<p>Autre.</p>", "image": { "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/0/1.jpg" } }
+        "show": {
+          "id": 5001,
+          "name": "Bureau Noir",
+          "premiered": "2012-01-01",
+          "genres": [
+            "Drama"
+          ],
+          "summary": "<p>Autre.</p>",
+          "image": {
+            "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/0/1.jpg"
+          }
+        }
       }
     ]
   },
@@ -15,9 +27,15 @@
           "id": 526,
           "name": "The Office",
           "premiered": "2005-03-24",
-          "genres": ["Comedy", "Romance", "Drama"],
+          "genres": [
+            "Comedy",
+            "Romance",
+            "Drama"
+          ],
           "summary": "<p>A <b>mockumentary</b> on a group of typical office workers &amp; their boss.<br>Second line &quot;quoted&quot;.</p>",
-          "network": { "name": "BBC Two" },
+          "network": {
+            "name": "BBC Two"
+          },
           "image": {
             "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/0/1.jpg",
             "original": "http://static.tvmaze.com/uploads/images/original_untouched/0/1.jpg"
@@ -26,7 +44,19 @@
       },
       {
         "score": 0.7,
-        "show": { "id": 2381, "name": "The Office", "premiered": "2001-07-09", "genres": ["Comedy"], "summary": null, "webChannel": { "name": "Web Network" }, "image": null }
+        "show": {
+          "id": 2381,
+          "name": "The Office",
+          "premiered": "2001-07-09",
+          "genres": [
+            "Comedy"
+          ],
+          "summary": null,
+          "webChannel": {
+            "name": "Web Network"
+          },
+          "image": null
+        }
       }
     ]
   },
@@ -35,9 +65,14 @@
       "id": 526,
       "name": "The Office",
       "premiered": "2005-03-24",
-      "genres": ["Comedy"],
+      "genres": [
+        "Comedy"
+      ],
       "summary": "<p>Mockumentary.</p>",
-      "image": { "medium": "https://static.tvmaze.com/m.jpg", "original": "https://static.tvmaze.com/o.jpg" }
+      "image": {
+        "medium": "https://static.tvmaze.com/m.jpg",
+        "original": "https://static.tvmaze.com/o.jpg"
+      }
     }
   }
 }
