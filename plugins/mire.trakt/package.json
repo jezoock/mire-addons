@@ -1,0 +1,16 @@
+{
+  "name": "mire.trakt",
+  "private": true,
+  "description": "Infos en ligne des films et séries (Trakt) et ce qui est vu sur Trakt, avec l'application et le compte de l'utilisateur",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "src/"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}
