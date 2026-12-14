@@ -1,0 +1,24 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.theme.affiches",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "affiches",
+        "file": "theme.json"
+      }
+    ],
+    "palettes": [
+      {
+        "id": "affiches",
+        "file": "palettes/affiches.json"
+      }
+    ]
+  },
+  "i18n": "i18n/"
+}

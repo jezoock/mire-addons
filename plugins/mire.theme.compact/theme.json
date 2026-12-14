@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "compact",
+  "name": {
+    "key": "themes.compact.name"
+  },
+  "description": {
+    "key": "themes.compact.description"
+  },
+  "palette": "compact",
+  "fonts": {
+    "body": {
+      "family": "system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    }
+  },
+  "menu": {
+    "position": "left"
+  },
+  "home": {
+    "layout": "grid"
+  },
+  "page": {
+    "layout": "grid",
+    "card": "line",
+    "size": "s",
+    "background": "none"
+  }
+}
