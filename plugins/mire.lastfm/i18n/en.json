@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Last.fm",
+      "description": "Info and covers for the albums in your music: genres, a short presentation and the cover, from Last.fm. Needs a free Last.fm API key (your own)."
+    },
+    "settings": {
+      "key": {
+        "label": "Last.fm API key",
+        "help": "Create an account on last.fm, ask for an API key on the “API” page, then paste it here. Keep it to yourself."
+      }
+    },
+    "lastfm": {
+      "skipped": "albums (no Last.fm key)",
+      "noKey": "Add a Last.fm API key in the Last.fm plugin settings to look up albums.",
+      "keyRefused": "Last.fm key refused. Check it in the Last.fm plugin settings.",
+      "unreachable": "Can’t reach Last.fm. Check your internet connection.",
+      "busy": "Last.fm is receiving too many requests right now. Try again in a moment.",
+      "status": "Last.fm responded with code {status}.",
+      "album": "Album"
+    }
+  }
+}

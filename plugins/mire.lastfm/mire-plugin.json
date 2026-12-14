@@ -1,0 +1,28 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.lastfm",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "lastfm",
+        "main": "src/metadata.mjs",
+        "kinds": ["album"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["ws.audioscrobbler.com", "lastfm.freetls.fastly.net"]
+  },
+  "settings": [
+    {
+      "key": "key",
+      "type": "secret"
+    }
+  ],
+  "i18n": "i18n/"
+}
