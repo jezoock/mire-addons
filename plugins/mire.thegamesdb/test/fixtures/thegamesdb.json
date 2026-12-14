@@ -1,0 +1,59 @@
+{
+  "_note": "Réponses de l'API TheGamesDB v1 au format de sa documentation (api.thegamesdb.net), écrites à la main : les tests ne joignent jamais le vrai service. Aucune clé réelle.",
+  "genres": {
+    "code": 200,
+    "status": "Success",
+    "data": { "count": 3, "genres": { "1": { "id": 1, "name": "Action" }, "2": { "id": 2, "name": "Adventure" }, "7": { "id": 7, "name": "Role-Playing" } } }
+  },
+  "zelda": {
+    "code": 200,
+    "status": "Success",
+    "data": {
+      "count": 2,
+      "games": [
+        { "id": 1001, "game_title": "The Legend of Zelda: A Link to the Past", "release_date": "1992-04-13", "platform": 6, "region_id": 1, "country_id": 50, "overview": "Link must rescue the princess and save Hyrule.", "genres": [2, 1, 7] },
+        { "id": 1002, "game_title": "The Legend of Zelda: A Link to the Past & Four Swords", "release_date": "2002-12-02", "platform": 5, "region_id": 1, "country_id": 50, "overview": "Compilation.", "genres": [2] }
+      ]
+    },
+    "include": {
+      "boxart": {
+        "base_url": {
+          "original": "https://cdn.thegamesdb.net/images/original/",
+          "small": "https://cdn.thegamesdb.net/images/small/",
+          "thumb": "https://cdn.thegamesdb.net/images/thumb/",
+          "cropped_center_thumb": "https://cdn.thegamesdb.net/images/cropped_center_thumb/",
+          "medium": "https://cdn.thegamesdb.net/images/medium/",
+          "large": "https://cdn.thegamesdb.net/images/large/"
+        },
+        "data": {
+          "1001": [
+            { "id": 5, "type": "boxart", "side": "back", "filename": "boxart/back/1001-2.jpg", "resolution": "1525x2166" },
+            { "id": 4, "type": "boxart", "side": "front", "filename": "boxart/front/1001-1.jpg", "resolution": "1525x2166" },
+            { "id": 6, "type": "screenshot", "side": null, "filename": "screenshots/1001-1.jpg", "resolution": "1920x1080" },
+            { "id": 9, "type": "fanart", "side": null, "filename": "fanart/original/1001-1.jpg", "resolution": "1920x1080" }
+          ],
+          "1002": [{ "id": 8, "type": "boxart", "side": "front", "filename": "boxart/front/1002-1.jpg", "resolution": "800x1100" }]
+        }
+      },
+      "platform": { "data": { "6": { "id": 6, "name": "Super Nintendo (SNES)", "alias": "snes" }, "5": { "id": 5, "name": "Nintendo Game Boy Advance", "alias": "gba" } } }
+    },
+    "pages": { "previous": null, "current": 1, "next": null },
+    "remaining_monthly_allowance": 5000,
+    "extra_allowance": 0
+  },
+  "tetris": {
+    "code": 200,
+    "status": "Success",
+    "data": { "count": 1, "games": [{ "id": 77, "game_title": "Tetris", "release_date": "1989-06-14", "platform": 4, "overview": "Un jeu de blocs.", "genres": [999] }] },
+    "include": { "boxart": { "base_url": {}, "data": { "77": [{ "id": 1, "type": "screenshot", "side": null, "filename": "screenshots/77-1.jpg" }] } }, "platform": { "data": {} } }
+  },
+  "autre": { "code": 200, "status": "Success", "data": { "count": 1, "games": [{ "id": 5, "game_title": "Un tout autre jeu" }] }, "include": { "boxart": { "base_url": {}, "data": {} } } },
+  "sansRien": { "code": 200, "status": "Success", "data": { "count": 1, "games": [{ "id": 6, "game_title": "Jeu vide" }] }, "include": { "boxart": { "base_url": {}, "data": {} } } },
+  "foreignHost": {
+    "code": 200,
+    "status": "Success",
+    "data": { "count": 1, "games": [{ "id": 8, "game_title": "Jeu d'ailleurs", "release_date": "2000-01-01" }] },
+    "include": { "boxart": { "base_url": { "large": "https://exemple.org/images/large/", "original": "https://exemple.org/images/original/" }, "data": { "8": [{ "type": "boxart", "side": "front", "filename": "boxart/front/8-1.jpg" }] } } }
+  },
+  "empty": { "code": 200, "status": "Success", "data": { "count": 0 } }
+}

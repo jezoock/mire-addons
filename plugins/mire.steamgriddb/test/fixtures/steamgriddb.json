@@ -1,0 +1,50 @@
+{
+  "_note": "Réponses de l'API SteamGridDB v2 au format de sa documentation (steamgriddb.com/api/v2), écrites à la main : les tests ne joignent jamais le vrai service. Aucune clé réelle.",
+  "autocompleteZelda": {
+    "success": true,
+    "data": [
+      { "id": 5254, "name": "The Legend of Zelda: A Link to the Past", "types": ["steam"], "verified": true, "release_date": 690768000 },
+      { "id": 5300, "name": "The Legend of Zelda: A Link to the Past & Four Swords", "types": [], "verified": false, "release_date": 1253232000 }
+    ]
+  },
+  "autocompleteAutre": { "success": true, "data": [{ "id": 1, "name": "Un tout autre jeu", "types": [], "verified": false }] },
+  "gameSteam": { "success": true, "data": { "id": 5258, "name": "Hades", "types": ["steam"], "verified": true, "release_date": 1600905600 } },
+  "gridsPortrait": {
+    "success": true,
+    "page": 0,
+    "total": 2,
+    "limit": 50,
+    "data": [
+      { "id": 11, "score": 9, "style": "alternate", "width": 600, "height": 900, "nsfw": false, "humor": false, "mime": "image/png", "language": "en", "url": "https://cdn2.steamgriddb.com/grid/a1b2c3.png", "thumb": "https://cdn2.steamgriddb.com/thumb/a1b2c3.jpg" },
+      { "id": 12, "score": 3, "style": "material", "width": 600, "height": 900, "nsfw": false, "humor": false, "mime": "image/png", "language": "en", "url": "https://cdn2.steamgriddb.com/grid/d4e5f6.png", "thumb": "https://cdn2.steamgriddb.com/thumb/d4e5f6.jpg" }
+    ]
+  },
+  "gridsAny": {
+    "success": true,
+    "page": 0,
+    "total": 2,
+    "limit": 50,
+    "data": [
+      { "id": 21, "score": 8, "style": "alternate", "width": 920, "height": 430, "mime": "image/png", "url": "https://cdn2.steamgriddb.com/grid/wide.png" },
+      { "id": 22, "score": 2, "style": "alternate", "width": 512, "height": 768, "mime": "image/webp", "url": "https://cdn2.steamgriddb.com/grid/tall.webp" }
+    ]
+  },
+  "gridsWideOnly": {
+    "success": true,
+    "data": [{ "id": 31, "width": 920, "height": 430, "url": "https://cdn2.steamgriddb.com/grid/wide.png" }]
+  },
+  "gridsForeignHost": {
+    "success": true,
+    "data": [
+      { "id": 41, "width": 600, "height": 900, "url": "https://exemple.org/grid/ailleurs.png" },
+      { "id": 42, "width": 600, "height": 900, "url": "http://cdn2.steamgriddb.com/grid/clair.png" },
+      { "id": 43, "width": 600, "height": 900, "url": "javascript:alert(1)" }
+    ]
+  },
+  "heroes": {
+    "success": true,
+    "data": [{ "id": 51, "score": 5, "style": "alternate", "width": 1920, "height": 620, "url": "https://cdn2.steamgriddb.com/hero/h1.jpg", "thumb": "https://cdn2.steamgriddb.com/thumb/h1.jpg" }]
+  },
+  "empty": { "success": true, "page": 0, "total": 0, "limit": 50, "data": [] },
+  "notFound": { "success": false, "errors": ["Game not found"] }
+}

@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Discogs",
+      "description": "Info and covers for the albums in your music: year, genres and the cover, from the Discogs database. Needs a free Discogs token (your own)."
+    },
+    "settings": {
+      "token": {
+        "label": "Discogs token",
+        "help": "Create an account on discogs.com, then in Settings → Developers generate a “personal access token” and paste it here. Keep it to yourself."
+      }
+    },
+    "discogs": {
+      "skipped": "albums (no Discogs token)",
+      "noKey": "Add a Discogs token in the Discogs plugin settings to look up albums.",
+      "keyRefused": "Discogs token refused. Check it in the Discogs plugin settings.",
+      "unreachable": "Can’t reach Discogs. Check your internet connection.",
+      "busy": "Discogs is receiving too many requests right now. Try again in a moment.",
+      "status": "Discogs responded with code {status}.",
+      "album": "Album"
+    }
+  }
+}

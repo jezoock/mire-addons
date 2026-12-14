@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "TheGamesDB",
+      "description": "Info, covers and backgrounds for your games (console and PC), from the TheGamesDB community database. Needs a free API key, entered in the settings."
+    },
+    "settings": {
+      "apiKey": {
+        "label": "TheGamesDB API key",
+        "help": "Create an account on forums.thegamesdb.net, then request an API key from your profile (“Request API key”)."
+      }
+    },
+    "thegamesdb": {
+      "skipped": "games (TheGamesDB key missing)",
+      "noKey": "Add a TheGamesDB API key in the TheGamesDB plugin settings to look up games.",
+      "keyRefused": "TheGamesDB key refused, or monthly limit reached. Check the key in the TheGamesDB plugin settings.",
+      "unreachable": "Can’t reach TheGamesDB. Check your internet connection.",
+      "busy": "TheGamesDB is receiving too many requests. Try again in a moment.",
+      "status": "TheGamesDB responded with code {status}.",
+      "genres": {
+        "action": "Action",
+        "adventure": "Adventure",
+        "construction": "Construction and management",
+        "rolePlaying": "Role-playing",
+        "puzzle": "Puzzle",
+        "strategy": "Strategy",
+        "racing": "Racing",
+        "shooter": "Shooter",
+        "lifeSimulation": "Life simulation",
+        "fighting": "Fighting",
+        "sports": "Sports",
+        "sandbox": "Sandbox",
+        "flightSimulator": "Flight simulator",
+        "mmo": "MMO",
+        "platform": "Platform",
+        "stealth": "Stealth",
+        "music": "Music",
+        "horror": "Horror",
+        "vehicleSimulation": "Vehicle simulation",
+        "boardGame": "Board game",
+        "education": "Education",
+        "family": "Family",
+        "party": "Party",
+        "quiz": "Quiz"
+      }
+    }
+  }
+}

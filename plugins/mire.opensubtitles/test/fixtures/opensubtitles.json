@@ -1,0 +1,115 @@
+{
+  "_origine": "Réponses écrites à la main d'après le format documenté de l'API REST v1 d'OpenSubtitles (aucune n'a été enregistrée sur le vrai service : voir « À essayer sur une vraie machine » dans la PR). Clés : « MÉTHODE adresse », suivie de « #file_id » pour un téléchargement. Les jetons et clés sont fictifs.",
+
+  "POST https://api.opensubtitles.com/api/v1/login": {
+    "json": {
+      "user": { "allowed_downloads": 20, "level": "Sub leecher", "user_id": 1, "ext_installed": false, "vip": false },
+      "token": "jeton-fictif-aaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": 200,
+      "base_url": "api.opensubtitles.com"
+    }
+  },
+
+  "GET https://api.opensubtitles.com/api/v1/subtitles?ai_translated=exclude&foreign_parts_only=exclude&languages=fr&machine_translated=exclude&query=amelie&type=movie&year=2001": {
+    "json": {
+      "total_pages": 1,
+      "total_count": 5,
+      "per_page": 60,
+      "page": 1,
+      "data": [
+        {
+          "id": "9001",
+          "type": "subtitle",
+          "attributes": {
+            "subtitle_id": "9001",
+            "language": "fr",
+            "download_count": 5200,
+            "from_trusted": false,
+            "hearing_impaired": false,
+            "ai_translated": false,
+            "machine_translated": false,
+            "release": "Amelie.2001.1080p.BluRay.x264",
+            "files": [{ "file_id": 111, "cd_number": 1, "file_name": "Amelie.2001.1080p.BluRay.x264.srt" }]
+          }
+        },
+        {
+          "id": "9002",
+          "type": "subtitle",
+          "attributes": {
+            "subtitle_id": "9002",
+            "language": "fr",
+            "download_count": 800,
+            "from_trusted": true,
+            "hearing_impaired": false,
+            "release": "Amelie 2001 DVDRip",
+            "files": [{ "file_id": 112, "cd_number": 1, "file_name": "Amelie 2001 DVDRip.srt" }]
+          }
+        },
+        {
+          "id": "9003",
+          "type": "subtitle",
+          "attributes": {
+            "subtitle_id": "9003",
+            "language": "fr",
+            "download_count": 9999,
+            "from_trusted": true,
+            "release": "Amelie.2001.CD",
+            "files": [
+              { "file_id": 113, "cd_number": 1, "file_name": "Amelie.CD1.srt" },
+              { "file_id": 1130, "cd_number": 2, "file_name": "Amelie.CD2.srt" }
+            ]
+          }
+        },
+        {
+          "id": "9004",
+          "type": "subtitle",
+          "attributes": {
+            "subtitle_id": "9004",
+            "language": "fr",
+            "download_count": 300,
+            "from_trusted": false,
+            "hearing_impaired": true,
+            "release": "Amelie.2001.720p.WEB",
+            "files": [{ "file_id": 114, "cd_number": 1, "file_name": "Amelie.2001.720p.WEB.srt" }]
+          }
+        },
+        {
+          "id": "9005",
+          "type": "subtitle",
+          "attributes": {
+            "subtitle_id": "9005",
+            "language": "en",
+            "download_count": 70000,
+            "from_trusted": true,
+            "release": "Amelie.2001.English",
+            "files": [{ "file_id": 115, "cd_number": 1, "file_name": "Amelie.English.srt" }]
+          }
+        }
+      ]
+    }
+  },
+
+  "POST https://api.opensubtitles.com/api/v1/download#111": {
+    "json": { "link": "https://www.opensubtitles.com/download/AAA111/subfile/Amelie.2001.1080p.BluRay.x264.srt", "file_name": "Amelie.2001.1080p.BluRay.x264.srt", "requests": 1, "remaining": 19, "message": "Your quota will be renewed in 23 hours and 59 minutes (2026-12-15 10:00:00 UTC)", "reset_time": "23 hours and 59 minutes" }
+  },
+  "POST https://api.opensubtitles.com/api/v1/download#112": {
+    "json": { "link": "https://www.opensubtitles.com/download/BBB112/subfile/Amelie.2001.DVDRip.srt", "file_name": "Amelie 2001 DVDRip.srt", "requests": 2, "remaining": 18, "message": "Your quota will be renewed in 23 hours and 59 minutes (2026-12-15 10:00:00 UTC)" }
+  },
+  "POST https://api.opensubtitles.com/api/v1/download#114": {
+    "json": { "link": "https://www.opensubtitles.com/download/DDD114/subfile/Amelie.2001.720p.WEB.srt", "file_name": "Amelie.2001.720p.WEB.srt", "requests": 3, "remaining": 17, "message": "Your quota will be renewed in 23 hours and 59 minutes (2026-12-15 10:00:00 UTC)" }
+  },
+
+  "GET https://api.opensubtitles.com/api/v1/subtitles?ai_translated=exclude&episode_number=5&foreign_parts_only=exclude&languages=fr%2Cen&machine_translated=exclude&query=la+serie&season_number=2&type=episode": {
+    "json": {
+      "total_count": 3,
+      "data": [
+        { "id": "9101", "type": "subtitle", "attributes": { "language": "en", "download_count": 900, "from_trusted": false, "release": "La.Serie.S02E05.en", "files": [{ "file_id": 211 }] } },
+        { "id": "9102", "type": "subtitle", "attributes": { "language": "fr", "download_count": 100, "from_trusted": false, "release": "La.Serie.S02E05.fr", "files": [{ "file_id": 212 }] } },
+        { "id": "9103", "type": "subtitle", "attributes": { "language": "fr", "download_count": 50, "from_trusted": false, "release": "La.Serie.S02E05.fr.v2", "files": [{ "file_id": 213 }] } }
+      ]
+    }
+  },
+  "POST https://api.opensubtitles.com/api/v1/download#211": { "json": { "link": "https://www.opensubtitles.com/download/E211/subfile/s02e05.en.srt", "remaining": 16 } },
+  "POST https://api.opensubtitles.com/api/v1/download#212": { "json": { "link": "https://www.opensubtitles.com/download/E212/subfile/s02e05.fr.srt", "remaining": 15 } },
+  "POST https://api.opensubtitles.com/api/v1/download#213": { "json": { "link": "https://www.opensubtitles.com/download/E213/subfile/s02e05.fr2.srt", "remaining": 14 } }
+}

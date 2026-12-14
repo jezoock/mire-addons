@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "SteamGridDB",
+      "description": "Covers and backgrounds for your games (console and PC), picked from the SteamGridDB community. Needs a free API key, entered in the settings."
+    },
+    "settings": {
+      "apiKey": {
+        "label": "SteamGridDB API key",
+        "help": "Create an account on steamgriddb.com, then copy the API key from the Preferences page, API section."
+      }
+    },
+    "steamgriddb": {
+      "skipped": "games (SteamGridDB key missing)",
+      "noKey": "Add a SteamGridDB key in the SteamGridDB plugin settings to look up game images.",
+      "keyRefused": "SteamGridDB key refused. Check it in the SteamGridDB plugin settings.",
+      "unreachable": "Can’t reach SteamGridDB. Check your internet connection.",
+      "busy": "SteamGridDB is receiving too many requests. Try again in a moment.",
+      "status": "SteamGridDB responded with code {status}."
+    }
+  }
+}

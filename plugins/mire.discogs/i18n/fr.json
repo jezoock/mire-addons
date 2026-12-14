@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Discogs",
+      "description": "Infos et pochettes des albums de votre musique : année, genres et pochette, depuis la base Discogs. Demande un jeton Discogs gratuit (le vôtre)."
+    },
+    "settings": {
+      "token": {
+        "label": "Jeton Discogs",
+        "help": "Créez un compte sur discogs.com, puis, dans Réglages → Développeurs, générez un « jeton personnel » et collez-le ici. Gardez-le pour vous."
+      }
+    },
+    "discogs": {
+      "skipped": "albums (jeton Discogs absent)",
+      "noKey": "Ajoutez un jeton Discogs dans les réglages du plugin Discogs pour chercher les albums.",
+      "keyRefused": "Jeton Discogs refusé. Vérifiez-le dans les réglages du plugin Discogs.",
+      "unreachable": "Discogs est injoignable. Vérifiez la connexion Internet.",
+      "busy": "Discogs reçoit trop de demandes en ce moment. Réessayez dans un instant.",
+      "status": "Discogs a répondu avec le code {status}.",
+      "album": "Album"
+    }
+  }
+}
