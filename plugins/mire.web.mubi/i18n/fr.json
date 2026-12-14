@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "MUBI",
+      "description": "MUBI dans Streaming : ouvre le site de cinéma dans Mire et le propose dans « Où regarder ». Un abonnement est nécessaire pour regarder."
+    }
+  }
+}

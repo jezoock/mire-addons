@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Dailymotion",
+      "description": "Dailymotion dans Streaming : ouvre le site de vidéos dans Mire et le propose dans « Où regarder ». Aucun compte n’est nécessaire pour regarder."
+    }
+  }
+}

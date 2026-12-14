@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "ADN",
+      "description": "ADN dans Streaming : ouvre le site d’animés dans Mire et le propose dans « Où regarder ». Un compte gratuit ou un abonnement peut être nécessaire pour regarder."
+    }
+  }
+}
