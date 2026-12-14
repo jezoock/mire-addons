@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Mesen",
+      "description": "Mesen (the community MesenCE edition, as the original is no longer developed) in the Mire store: installed from its official GitHub page, with Nintendo, Sega and NEC consoles and a reminder for the optional BIOS files. Windows only for now. Mire never provides any BIOS, firmware or keys."
+    },
+    "apps": {
+      "mesen": {
+        "name": "Mesen",
+        "description": "NES, Super Nintendo, Game Boy, Game Boy Color, Game Boy Advance, PC Engine, Master System and Game Gear.",
+        "bios": "Optional: Game Boy, Game Boy Color, Super Game Boy and Game Boy Advance boot ROMs, and the PC Engine CD BIOS. Set them in Mesen (each console's settings); Mire provides none."
+      }
+    }
+  }
+}

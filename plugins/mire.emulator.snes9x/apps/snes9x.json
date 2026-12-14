@@ -1,0 +1,31 @@
+{
+  "kind": "emulator",
+  "site": "https://www.snes9x.com",
+  "source": {
+    "github": "snes9xgit/snes9x",
+    "files": {
+      "windows": "snes9x-*-win32-x64.zip"
+    }
+  },
+  "program": {
+    "windows": "snes9x-x64.exe"
+  },
+  "args": [
+    "-fullscreen",
+    "{rom}"
+  ],
+  "consoles": [
+    {
+      "id": "snes",
+      "libretro": "Nintendo - Super Nintendo Entertainment System",
+      "folder": "Super Nintendo",
+      "extensions": [
+        ".sfc",
+        ".smc",
+        ".swc",
+        ".fig",
+        ".zip"
+      ]
+    }
+  ]
+}

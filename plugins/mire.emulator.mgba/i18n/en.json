@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "mGBA",
+      "description": "mGBA in the Mire store: installed from its official GitHub page, with the Game Boy, Game Boy Color and Game Boy Advance consoles and a reminder for the optional BIOS files. Windows only for now. Mire never provides any BIOS, firmware or keys."
+    },
+    "apps": {
+      "mgba": {
+        "name": "mGBA",
+        "description": "Game Boy, Game Boy Color and Game Boy Advance.",
+        "bios": "Optional: gba_bios.bin (Game Boy Advance) and the Game Boy, Game Boy Color and Super Game Boy boot ROMs; mGBA has a free built-in BIOS. Set them in mGBA, Tools, Settings, BIOS; Mire provides none."
+      }
+    }
+  }
+}
