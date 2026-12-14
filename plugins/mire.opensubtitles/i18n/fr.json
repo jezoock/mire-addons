@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "OpenSubtitles",
+      "description": "Cherche sur OpenSubtitles les sous-titres de la vidéo que vous ouvrez et les ajoute au choix des sous-titres. Demande une clé d’API et un compte OpenSubtitles (gratuits) ; OpenSubtitles limite le nombre de téléchargements par jour."
+    },
+    "settings": {
+      "apiKey": {
+        "label": "Clé d’API OpenSubtitles",
+        "help": "Créez un compte sur opensubtitles.com, puis une clé dans la page « API consumers » de votre profil."
+      },
+      "username": {
+        "label": "Nom d’utilisateur OpenSubtitles",
+        "help": "Le compte sert à télécharger les sous-titres."
+      },
+      "password": {
+        "label": "Mot de passe OpenSubtitles"
+      },
+      "languages": {
+        "label": "Langues des sous-titres",
+        "help": "« auto » : la langue de Mire. Sinon des codes séparés par des virgules, par exemple fr,en."
+      },
+      "count": {
+        "label": "Sous-titres proposés par vidéo",
+        "help": "Chacun compte comme un téléchargement dans la limite quotidienne de votre compte.",
+        "options": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "5": "5"
+        }
+      }
+    }
+  }
+}

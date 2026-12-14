@@ -1,0 +1,46 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.opensubtitles",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "subtitles": [
+      {
+        "id": "opensubtitles",
+        "main": "src/subtitles.mjs"
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["api.opensubtitles.com", "vip-api.opensubtitles.com", "www.opensubtitles.com"]
+  },
+  "settings": [
+    {
+      "key": "apiKey",
+      "type": "secret"
+    },
+    {
+      "key": "username",
+      "type": "text"
+    },
+    {
+      "key": "password",
+      "type": "secret"
+    },
+    {
+      "key": "languages",
+      "type": "text",
+      "default": "auto"
+    },
+    {
+      "key": "count",
+      "type": "choice",
+      "default": "3",
+      "options": ["1", "2", "3", "5"]
+    }
+  ],
+  "i18n": "i18n/"
+}

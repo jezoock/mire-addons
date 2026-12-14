@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "OpenSubtitles",
+      "description": "Looks up subtitles for the video you open on OpenSubtitles and adds them to the subtitle choices. Needs a free OpenSubtitles API key and account; OpenSubtitles limits the number of downloads per day."
+    },
+    "settings": {
+      "apiKey": {
+        "label": "OpenSubtitles API key",
+        "help": "Create an account on opensubtitles.com, then a key on the “API consumers” page of your profile."
+      },
+      "username": {
+        "label": "OpenSubtitles username",
+        "help": "The account is used to download subtitles."
+      },
+      "password": {
+        "label": "OpenSubtitles password"
+      },
+      "languages": {
+        "label": "Subtitle languages",
+        "help": "“auto”: the language of Mire. Otherwise codes separated by commas, for example fr,en."
+      },
+      "count": {
+        "label": "Subtitles offered per video",
+        "help": "Each one counts as a download against your account’s daily limit.",
+        "options": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "5": "5"
+        }
+      }
+    }
+  }
+}
