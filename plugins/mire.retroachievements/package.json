@@ -1,0 +1,16 @@
+{
+  "name": "mire.retroachievements",
+  "private": true,
+  "description": "Succès et progression des jeux de console (RetroAchievements), avec le compte de l'utilisateur",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "src/"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}

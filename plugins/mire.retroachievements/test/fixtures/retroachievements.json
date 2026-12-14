@@ -1,0 +1,83 @@
+{
+  "_note": "Réponses de l'API web de RetroAchievements au format de sa documentation (retroachievements.org/API), écrites à la main : les tests ne joignent jamais le vrai service. Aucun compte ni clé réels.",
+  "gameList": [
+    { "ID": 228, "Title": "Legend of Zelda, The: A Link to the Past", "ConsoleID": 3, "ConsoleName": "SNES/Super Famicom", "ImageIcon": "/Images/000011.png", "NumAchievements": 4, "NumLeaderboards": 0, "Points": 50, "DateModified": "2024-01-01 10:00:00", "ForumTopicID": 1 },
+    { "ID": 229, "Title": "Legend of Zelda, The: A Link to the Past [Subset - Bonus]", "ConsoleID": 3, "ConsoleName": "SNES/Super Famicom", "ImageIcon": "/Images/000012.png", "NumAchievements": 10, "NumLeaderboards": 0, "Points": 100, "DateModified": "2024-01-01 10:00:00", "ForumTopicID": 2 },
+    { "ID": 300, "Title": "Super Mario World", "ConsoleID": 3, "ConsoleName": "SNES/Super Famicom", "ImageIcon": "/Images/000013.png", "NumAchievements": 2, "NumLeaderboards": 0, "Points": 20, "DateModified": "2024-01-01 10:00:00", "ForumTopicID": 3 },
+    { "ID": 301, "Title": "Super Mario World 2: Yoshi's Island", "ConsoleID": 3, "ConsoleName": "SNES/Super Famicom", "ImageIcon": "/Images/000014.png", "NumAchievements": 5, "NumLeaderboards": 0, "Points": 60, "DateModified": "2024-01-01 10:00:00", "ForumTopicID": 4 },
+    { "ID": 302, "Title": "Jeu d'ailleurs", "ConsoleID": 3, "ConsoleName": "SNES/Super Famicom", "ImageIcon": "https://exemple.org/Images/a.png", "NumAchievements": 1, "NumLeaderboards": 0, "Points": 5, "DateModified": "2024-01-01 10:00:00", "ForumTopicID": 5 }
+  ],
+  "zeldaProgress": {
+    "ID": 228,
+    "Title": "Legend of Zelda, The: A Link to the Past",
+    "ConsoleID": 3,
+    "ConsoleName": "SNES/Super Famicom",
+    "ImageIcon": "/Images/000011.png",
+    "ImageTitle": "/Images/000021.png",
+    "ImageIngame": "/Images/000031.png",
+    "ImageBoxArt": "/Images/000041.png",
+    "Publisher": "Nintendo",
+    "Developer": "Nintendo EAD",
+    "Genre": "Action RPG",
+    "Released": "1992-04-13",
+    "NumAchievements": 4,
+    "NumDistinctPlayers": 12345,
+    "NumAwardedToUser": 2,
+    "NumAwardedToUserHardcore": 1,
+    "UserCompletion": "50.00%",
+    "UserCompletionHardcore": "25.00%",
+    "Achievements": {
+      "1": { "ID": 1, "Title": "Master Sword", "Description": "Pull the Master Sword.", "Points": 10, "DisplayOrder": 1, "BadgeName": "00001", "DateEarned": "2024-02-01 12:00:00", "DateEarnedHardcore": "2024-02-01 12:00:00" },
+      "2": { "ID": 2, "Title": "Eastern Palace", "Description": "Beat the first boss.", "Points": 5, "DisplayOrder": 2, "BadgeName": "00002", "DateEarned": "2024-02-02 12:00:00" },
+      "3": { "ID": 3, "Title": "Tower of Hera", "Description": "Climb the tower.", "Points": 15, "DisplayOrder": 3, "BadgeName": "00003" },
+      "4": { "ID": 4, "Title": "Ganon", "Description": "Defeat Ganon.", "Points": 20, "DisplayOrder": 4, "BadgeName": "00004" }
+    }
+  },
+  "zeldaNoneEarned": {
+    "ID": 228,
+    "Title": "Legend of Zelda, The: A Link to the Past",
+    "ImageBoxArt": "/Images/000041.png",
+    "Genre": "Action RPG",
+    "Released": "April 1992",
+    "NumAchievements": 2,
+    "NumAwardedToUser": 0,
+    "NumAwardedToUserHardcore": 0,
+    "Achievements": {
+      "1": { "ID": 1, "Title": "Master Sword", "Points": 10, "DisplayOrder": 1 },
+      "2": { "ID": 2, "Title": "Ganon", "Points": 20, "DisplayOrder": 2 }
+    }
+  },
+  "zeldaComplete": {
+    "ID": 228,
+    "Title": "Legend of Zelda, The: A Link to the Past",
+    "ImageBoxArt": "/Images/000041.png",
+    "NumAchievements": 1,
+    "NumAwardedToUser": 1,
+    "NumAwardedToUserHardcore": 0,
+    "Achievements": { "1": { "ID": 1, "Title": "Master Sword", "Points": 10, "DisplayOrder": 1, "DateEarned": "2024-02-01 12:00:00" } }
+  },
+  "zeldaExtended": {
+    "ID": 228,
+    "Title": "Legend of Zelda, The: A Link to the Past",
+    "ImageBoxArt": "/Images/000041.png",
+    "ImageIngame": "/Images/000031.png",
+    "Genre": "Action RPG",
+    "Released": "1992-04-13",
+    "NumAchievements": 2,
+    "Achievements": {
+      "1": { "ID": 1, "Title": "Master Sword", "Points": 10, "DisplayOrder": 1 },
+      "2": { "ID": 2, "Title": "Ganon", "Points": 20, "DisplayOrder": 2 }
+    }
+  },
+  "foreignHost": {
+    "ID": 302,
+    "Title": "Jeu d'ailleurs",
+    "ImageBoxArt": "https://exemple.org/Images/a.png",
+    "ImageIngame": "https://media.retroachievements.org.exemple.org/Images/b.png",
+    "ImageIcon": "/Images/../secret",
+    "NumAchievements": 1,
+    "NumAwardedToUser": 0,
+    "Achievements": { "1": { "ID": 1, "Title": "Premier pas", "Points": 5, "DisplayOrder": 1 } }
+  },
+  "empty": []
+}
