@@ -1,0 +1,16 @@
+{
+  "name": "mire.deezer-covers",
+  "private": true,
+  "description": "Pochettes et infos des albums (API publique de Deezer)",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "src/"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}

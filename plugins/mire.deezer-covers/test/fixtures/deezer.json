@@ -1,0 +1,87 @@
+{
+  "https://api.deezer.com/search/album?q=artist%3A%22Daft+Punk%22+album%3A%22Discovery%22&limit=5": {
+    "json": {
+      "total": 3,
+      "data": [
+        {
+          "id": 900,
+          "title": "Discovery (Live)",
+          "cover_medium": "https://cdn-images.dzcdn.net/images/cover/aaaa/250x250-000000-80-0-0.jpg",
+          "cover_big": "https://cdn-images.dzcdn.net/images/cover/aaaa/500x500-000000-80-0-0.jpg",
+          "record_type": "album",
+          "artist": { "id": 27, "name": "Daft Punk" }
+        },
+        {
+          "id": 302127,
+          "title": "Discovery",
+          "cover_medium": "https://cdn-images.dzcdn.net/images/cover/2e018122cb56986277102d2041a592c8/250x250-000000-80-0-0.jpg",
+          "cover_big": "https://cdn-images.dzcdn.net/images/cover/2e018122cb56986277102d2041a592c8/500x500-000000-80-0-0.jpg",
+          "record_type": "album",
+          "artist": { "id": 27, "name": "Daft Punk" }
+        },
+        {
+          "id": 901,
+          "title": "Discovery",
+          "cover_big": "https://exemple.org/pas-deezer.jpg",
+          "record_type": "album",
+          "artist": { "id": 27, "name": "Daft Punk" }
+        }
+      ]
+    }
+  },
+  "https://api.deezer.com/album/302127": {
+    "json": {
+      "id": 302127,
+      "title": "Discovery",
+      "cover_big": "https://cdn-images.dzcdn.net/images/cover/2e018122cb56986277102d2041a592c8/500x500-000000-80-0-0.jpg",
+      "release_date": "2001-03-12",
+      "genres": { "data": [{ "id": 113, "name": "Dance" }, { "id": 106, "name": "Electro" }] },
+      "artist": { "id": 27, "name": "Daft Punk" },
+      "record_type": "album"
+    }
+  },
+  "https://api.deezer.com/album/900": {
+    "json": { "error": { "type": "DataException", "message": "no data", "code": 800 } }
+  },
+  "https://api.deezer.com/search/album?q=album%3A%22Inconnu%22&limit=5": {
+    "json": { "total": 0, "data": [] }
+  },
+  "https://api.deezer.com/search/album?q=album%3A%22Sans+rapport%22&limit=5": {
+    "json": {
+      "total": 1,
+      "data": [
+        {
+          "id": 777,
+          "title": "Tout autre chose",
+          "cover_big": "https://cdn-images.dzcdn.net/images/cover/bbbb/500x500-000000-80-0-0.jpg",
+          "record_type": "album",
+          "artist": { "id": 1, "name": "Quelqu’un" }
+        }
+      ]
+    }
+  },
+  "https://api.deezer.com/search/album?q=artist%3A%22Daft+Punk%22+album%3A%22Discovery%22&limit=12": {
+    "json": {
+      "total": 2,
+      "data": [
+        {
+          "id": 555,
+          "title": "Discovery: The Remixes",
+          "cover_big": "https://cdn-images.dzcdn.net/images/cover/cccc/500x500-000000-80-0-0.jpg",
+          "record_type": "ep",
+          "artist": { "id": 27, "name": "Daft Punk" }
+        },
+        {
+          "id": 302127,
+          "title": "Discovery",
+          "cover_big": "https://cdn-images.dzcdn.net/images/cover/2e018122cb56986277102d2041a592c8/500x500-000000-80-0-0.jpg",
+          "record_type": "album",
+          "artist": { "id": 27, "name": "Daft Punk" }
+        }
+      ]
+    }
+  },
+  "https://api.deezer.com/search/album?q=album%3A%22Quota%22&limit=5": {
+    "json": { "error": { "type": "Exception", "message": "Quota limit exceeded", "code": 4 } }
+  }
+}
