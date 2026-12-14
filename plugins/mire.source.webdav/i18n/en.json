@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "WebDAV storage",
+      "description": "Adds the videos, music and pictures of a WebDAV storage (Nextcloud, ownCloud, NAS…) to the library. Mire only reads it and never changes anything on the server. If the storage asks for a user name and password, enter them when you add the address: Mire keeps them and never shows them again."
+    },
+    "source": {
+      "name": "WebDAV storage",
+      "status": "the server responded with code {status}",
+      "unauthorized": "user name or password missing or refused",
+      "notWebdav": "this address does not look like a WebDAV storage",
+      "unreachable": "server unreachable",
+      "elsewhere": "the server sends you to another address"
+    }
+  }
+}

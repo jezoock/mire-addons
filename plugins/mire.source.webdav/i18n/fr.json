@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Stockage WebDAV",
+      "description": "Ajoute à la bibliothèque les vidéos, la musique et les images d’un stockage WebDAV (Nextcloud, ownCloud, NAS…). Mire ne fait que lire : il ne modifie rien sur le serveur. Si le stockage demande un identifiant et un mot de passe, saisissez-les en ajoutant l’adresse : Mire les garde et ne les montre plus."
+    },
+    "source": {
+      "name": "Stockage WebDAV",
+      "status": "le serveur a répondu avec le code {status}",
+      "unauthorized": "identifiant ou mot de passe absent ou refusé",
+      "notWebdav": "cette adresse ne ressemble pas à un stockage WebDAV",
+      "unreachable": "serveur injoignable",
+      "elsewhere": "le serveur renvoie vers une autre adresse"
+    }
+  }
+}

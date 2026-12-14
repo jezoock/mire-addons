@@ -27,8 +27,10 @@ function isPlaylist(url) {
   }
 }
 
+// Un emplacement que l'utilisateur a déclaré « Stockage WebDAV » (`protocol: 'webdav'`, P6-12a) appartient à
+// `mire.source.webdav` : une page d'index n'y répondrait pas.
 const isServer = (location) =>
-  !!location && typeof location.url === 'string' && /^https?:\/\//i.test(location.url) && !isPlaylist(location.url) && mediaKinds(location).length > 0;
+  !!location && location.protocol !== 'webdav' && typeof location.url === 'string' && /^https?:\/\//i.test(location.url) && !isPlaylist(location.url) && mediaKinds(location).length > 0;
 
 export default function createSource(ctx) {
   const t = translator(ctx.locale);
