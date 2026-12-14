@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "ARTE",
+      "description": "ARTE in Streaming: opens the site inside Mire (films, series, documentaries and shows) and offers it in “Where to watch”."
+    }
+  }
+}

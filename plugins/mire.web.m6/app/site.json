@@ -1,0 +1,11 @@
+{
+  "name": "M6+",
+  "url": "https://www.m6plus.fr",
+  "color": "#F58220",
+  "providers": [
+    "m6+",
+    "m6 plus",
+    "6play"
+  ],
+  "category": "video"
+}

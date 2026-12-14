@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Auvio",
+      "description": "Auvio in Streaming: opens the site inside Mire (programmes from Belgium’s RTBF (some content needs a free account; protected playback)) and offers it in “Where to watch”."
+    }
+  }
+}

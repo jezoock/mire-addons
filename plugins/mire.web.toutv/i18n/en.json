@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "ICI TOU.TV",
+      "description": "ICI TOU.TV in Streaming: opens the site inside Mire (Quebec series, films and shows (mostly available from Canada; some content needs an account; protected playback)) and offers it in “Where to watch”."
+    }
+  }
+}

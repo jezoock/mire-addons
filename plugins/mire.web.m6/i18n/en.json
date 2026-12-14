@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "M6+",
+      "description": "M6+ in Streaming: opens the site inside Mire (series, films and shows from M6 (some content needs a free account; protected playback)) and offers it in “Where to watch”."
+    }
+  }
+}

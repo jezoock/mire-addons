@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "TV5MONDEplus",
+      "description": "TV5MONDEplus dans Streaming : ouvre le site dans Mire (films, séries et documentaires francophones) et le propose dans « Où regarder »."
+    }
+  }
+}
