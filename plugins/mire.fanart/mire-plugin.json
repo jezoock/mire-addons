@@ -1,0 +1,33 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.fanart",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "fanart",
+        "main": "src/metadata.mjs",
+        "kinds": ["video"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["webservice.fanart.tv", "assets.fanart.tv", "www.wikidata.org"]
+  },
+  "settings": [
+    {
+      "key": "key",
+      "type": "secret"
+    },
+    {
+      "key": "language",
+      "type": "text",
+      "default": "auto"
+    }
+  ],
+  "i18n": "i18n/"
+}

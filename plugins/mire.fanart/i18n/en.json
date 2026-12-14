@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "fanart.tv",
+      "description": "Posters and background images for films and series, from fanart.tv, in your language when it exists. Needs a fanart.tv API key (your own); finds the film or series through Wikidata."
+    },
+    "settings": {
+      "key": {
+        "label": "fanart.tv API key",
+        "help": "Create a free account on fanart.tv, then copy the API key from your profile page and paste it here."
+      },
+      "language": {
+        "label": "Language of the posters",
+        "help": "“auto”: Mire's language. Otherwise a language code such as fr or en. Without a poster in that language, the English one or a textless one is chosen."
+      }
+    },
+    "fanart": {
+      "skipped": "films and series (no fanart.tv key)",
+      "noKey": "Add a fanart.tv key in the fanart.tv plugin settings to look up images of films and series.",
+      "keyRefused": "fanart.tv key refused. Check the key in the fanart.tv plugin settings.",
+      "unreachable": "Can't reach fanart.tv. Check your internet connection.",
+      "wikidata": "Can't reach Wikidata, which is used to find the film or series for fanart.tv. Check your internet connection.",
+      "busy": "fanart.tv or Wikidata is receiving too many requests right now. Try again in a moment.",
+      "status": "fanart.tv or Wikidata responded with code {status}.",
+      "series": "Series",
+      "movie": "Film"
+    }
+  }
+}

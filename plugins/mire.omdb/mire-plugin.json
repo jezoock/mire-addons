@@ -1,0 +1,28 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.omdb",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "omdb",
+        "main": "src/metadata.mjs",
+        "kinds": ["video"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["www.omdbapi.com", "m.media-amazon.com"]
+  },
+  "settings": [
+    {
+      "key": "key",
+      "type": "secret"
+    }
+  ],
+  "i18n": "i18n/"
+}

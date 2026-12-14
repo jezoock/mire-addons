@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "OMDb",
+      "description": "Infos et affiches des films et séries, depuis le catalogue OMDb (les fiches d’IMDb), en anglais. Demande une clé OMDb, gratuite, limitée à 1 000 demandes par jour."
+    },
+    "settings": {
+      "key": {
+        "label": "Clé OMDb",
+        "help": "Demandez une clé gratuite sur omdbapi.com (page « API Key »), activez-la avec le lien reçu par courriel, puis collez-la ici."
+      }
+    },
+    "omdb": {
+      "skipped": "films et séries (clé OMDb absente)",
+      "noKey": "Ajoutez une clé OMDb dans les réglages du plugin OMDb pour chercher les films et séries.",
+      "keyRefused": "Clé OMDb refusée. Vérifiez la clé (et que vous avez bien activé votre compte par le courriel d’OMDb) dans les réglages du plugin OMDb.",
+      "limit": "La limite de demandes du jour de votre clé OMDb est atteinte. Réessayez demain.",
+      "unreachable": "Le catalogue OMDb est injoignable. Vérifiez la connexion Internet.",
+      "status": "OMDb a répondu avec le code {status}.",
+      "series": "Série",
+      "movie": "Film"
+    }
+  }
+}

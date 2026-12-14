@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Wikipédia et Wikidata",
+      "description": "Résumé, image, année et genres des films et séries, depuis Wikipédia et Wikidata. Aucune clé ni aucun compte."
+    },
+    "settings": {
+      "language": {
+        "label": "Langue de Wikipédia",
+        "help": "La langue des résumés et des genres. Sans article dans cette langue, c’est l’article en anglais qui est utilisé.",
+        "options": {
+          "auto": "Selon la langue de Mire",
+          "fr": "Français",
+          "en": "English",
+          "de": "Deutsch",
+          "es": "Español",
+          "it": "Italiano"
+        }
+      }
+    },
+    "wikidata": {
+      "unreachable": "Wikipédia et Wikidata sont injoignables. Vérifiez la connexion Internet.",
+      "busy": "Wikipédia reçoit trop de demandes pour le moment. Réessayez dans quelques instants.",
+      "status": "Wikipédia ou Wikidata a répondu avec le code {status}.",
+      "series": "Série",
+      "movie": "Film"
+    }
+  }
+}
