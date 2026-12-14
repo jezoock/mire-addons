@@ -1,0 +1,47 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.trakt",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "trakt",
+        "main": "src/metadata.mjs",
+        "kinds": ["video"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["api.trakt.tv"]
+  },
+  "settings": [
+    {
+      "key": "sync",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "key": "clientId",
+      "type": "secret"
+    },
+    {
+      "key": "clientSecret",
+      "type": "secret"
+    },
+    {
+      "key": "connection",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "language",
+      "type": "text",
+      "default": "auto"
+    }
+  ],
+  "i18n": "i18n/"
+}

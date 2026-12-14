@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Trakt",
+      "description": "Info on movies and series from Trakt, and what you have already watched there. Needs your Trakt account and a Trakt app (ID and secret, created by you on trakt.tv). Nothing is sent to Trakt until you turn synchronisation on."
+    },
+    "settings": {
+      "sync": {
+        "label": "Turn on synchronisation with Trakt",
+        "help": "While this setting is off, Mire sends nothing to Trakt. When on, the plugin links your account: a code appears in “Connection status”, to enter on trakt.tv/activate. When off, the account is unlinked."
+      },
+      "clientId": {
+        "label": "Trakt app ID",
+        "help": "Create an app on trakt.tv/oauth/applications (redirect URI: urn:ietf:wg:oauth:2.0:oob), then paste its “Client ID” here."
+      },
+      "clientSecret": {
+        "label": "Trakt app secret",
+        "help": "The “Client Secret” of the same app. It stays on this computer."
+      },
+      "connection": {
+        "label": "Connection status",
+        "help": "Filled in by the plugin (code to enter on trakt.tv, account linked…). No need to change it."
+      },
+      "language": {
+        "label": "Language of the info",
+        "help": "“auto”: Mire's language. Otherwise a code such as fr, en or fr-FR. Without a translation, the info stays in its original language."
+      }
+    },
+    "trakt": {
+      "skipped": "movies and series (Trakt not set up)",
+      "needSync": "Turn on synchronisation in the Trakt plugin settings to look up movies and series.",
+      "noKey": "Enter the ID and secret of your Trakt app in the Trakt plugin settings.",
+      "keyRefused": "Trakt app refused. Check the ID and secret in the Trakt plugin settings.",
+      "unreachable": "Can't reach Trakt. Check your internet connection.",
+      "busy": "Trakt is receiving too many requests right now. Try again in a moment.",
+      "status": "Trakt responded with code {status}.",
+      "series": "Series",
+      "movie": "Movie",
+      "watched": "Watched on Trakt",
+      "connecting": "Connecting to Trakt…",
+      "enterCode": "Open {url} and enter the code {code} to link your Trakt account.",
+      "connected": "Trakt account linked.",
+      "codeExpired": "The code has expired. Turn synchronisation off and on again to get a new one.",
+      "codeDenied": "Authorisation refused on Trakt. Turn synchronisation off and on again to retry.",
+      "reconnect": "The connection to Trakt has expired. Turn synchronisation off and on again to reconnect."
+    }
+  }
+}
