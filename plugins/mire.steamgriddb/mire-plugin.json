@@ -1,0 +1,33 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.steamgriddb",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "rom",
+        "main": "src/metadata-rom.mjs",
+        "kinds": ["rom"]
+      },
+      {
+        "id": "pc",
+        "main": "src/metadata-pc.mjs",
+        "kinds": ["pc"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["www.steamgriddb.com", "cdn2.steamgriddb.com"]
+  },
+  "settings": [
+    {
+      "key": "apiKey",
+      "type": "secret"
+    }
+  ],
+  "i18n": "i18n/"
+}

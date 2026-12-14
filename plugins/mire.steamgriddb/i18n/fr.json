@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "SteamGridDB",
+      "description": "Jaquettes et images de fond de vos jeux (console et PC), choisies parmi celles de la communauté SteamGridDB. Demande une clé d’API gratuite, à saisir dans les réglages."
+    },
+    "settings": {
+      "apiKey": {
+        "label": "Clé d’API SteamGridDB",
+        "help": "Créez un compte sur steamgriddb.com, puis copiez la clé d’API de la page Préférences, rubrique API."
+      }
+    },
+    "steamgriddb": {
+      "skipped": "jeux (clé SteamGridDB absente)",
+      "noKey": "Ajoutez une clé SteamGridDB dans les réglages du plugin SteamGridDB pour chercher les images des jeux.",
+      "keyRefused": "Clé SteamGridDB refusée. Vérifiez-la dans les réglages du plugin SteamGridDB.",
+      "unreachable": "SteamGridDB est injoignable. Vérifiez la connexion Internet.",
+      "busy": "SteamGridDB reçoit trop de demandes. Réessayez dans un moment.",
+      "status": "SteamGridDB a répondu avec le code {status}."
+    }
+  }
+}

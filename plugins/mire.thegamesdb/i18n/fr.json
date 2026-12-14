@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "TheGamesDB",
+      "description": "Infos, jaquettes et images de fond de vos jeux (console et PC), depuis la base communautaire TheGamesDB. Demande une clé d’API gratuite, à saisir dans les réglages."
+    },
+    "settings": {
+      "apiKey": {
+        "label": "Clé d’API TheGamesDB",
+        "help": "Créez un compte sur forums.thegamesdb.net, puis demandez une clé d’API depuis votre profil (« Request API key »)."
+      }
+    },
+    "thegamesdb": {
+      "skipped": "jeux (clé TheGamesDB absente)",
+      "noKey": "Ajoutez une clé d’API TheGamesDB dans les réglages du plugin TheGamesDB pour chercher les jeux.",
+      "keyRefused": "Clé TheGamesDB refusée, ou limite mensuelle atteinte. Vérifiez la clé dans les réglages du plugin TheGamesDB.",
+      "unreachable": "TheGamesDB est injoignable. Vérifiez la connexion Internet.",
+      "busy": "TheGamesDB reçoit trop de demandes. Réessayez dans un moment.",
+      "status": "TheGamesDB a répondu avec le code {status}.",
+      "genres": {
+        "action": "Action",
+        "adventure": "Aventure",
+        "construction": "Construction et gestion",
+        "rolePlaying": "Jeu de rôle",
+        "puzzle": "Réflexion",
+        "strategy": "Stratégie",
+        "racing": "Course",
+        "shooter": "Tir",
+        "lifeSimulation": "Simulation de vie",
+        "fighting": "Combat",
+        "sports": "Sport",
+        "sandbox": "Bac à sable",
+        "flightSimulator": "Simulation de vol",
+        "mmo": "Jeu en ligne massif",
+        "platform": "Plateformes",
+        "stealth": "Infiltration",
+        "music": "Musique",
+        "horror": "Horreur",
+        "vehicleSimulation": "Simulation de véhicules",
+        "boardGame": "Jeu de plateau",
+        "education": "Éducatif",
+        "family": "Famille",
+        "party": "Jeu de société",
+        "quiz": "Quiz"
+      }
+    }
+  }
+}
