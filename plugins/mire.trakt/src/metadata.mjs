@@ -91,21 +91,29 @@ export default function createMetadata(ctx, options) {
   });
   if (api.enabled()) safely(() => account.start());
 
-  /** Fiche d'un film ou d'une série de Trakt, titre et résumé dans la langue choisie si Trakt la connaît. */
-  async function factsOf(type, media, extra = {}) {
+  /** Titre et résumé d'un film ou d'une série dans la langue choisie (`{}` si Trakt n'a pas de traduction, ou en anglais). */
+  async function translation(type, media) {
     const lang = api.language();
-    let title = text(media.title);
-    let overview = text(media.overview);
     const id = traktId(media);
-    if (lang !== 'en' && id) {
-      const translations = await get(`/${route(type)}/${id}/translations/${lang}`).catch(() => null);
-      const found = (Array.isArray(translations) ? translations : []).find((x) => text(x?.title) || text(x?.overview));
-      if (found) {
-        title = text(found.title) || title;
-        overview = text(found.overview) || overview;
-      }
-    }
-    return { title, year: yearOf(media), overview: plainText(overview), genre: genreText(media.genres), image: null, series: type === 'show', source: 'Trakt', ...extra };
+    if (lang === 'en' || !id) return {};
+    const list = await get(`/${route(type)}/${id}/translations/${lang}`).catch(() => null);
+    const found = (Array.isArray(list) ? list : []).find((x) => text(x?.title) || text(x?.overview));
+    return found ? { title: text(found.title), overview: text(found.overview) } : {};
+  }
+
+  /** Fiche d'un film ou d'une série de Trakt (`known` : sa traduction, si elle a déjà été lue). */
+  async function factsOf(type, media, extra = {}, known) {
+    const tr = known ?? (await translation(type, media));
+    return {
+      title: tr.title || text(media.title),
+      year: yearOf(media),
+      overview: plainText(tr.overview || text(media.overview)),
+      genre: genreText(media.genres),
+      image: null,
+      series: type === 'show',
+      source: 'Trakt',
+      ...extra,
+    };
   }
 
   /** Résultats d'une recherche (`GET /search/<types>`) : `[{ type, media }]`. */
@@ -117,14 +125,27 @@ export default function createMetadata(ctx, options) {
   }
   const titlesOf = (r) => [r.media.title];
 
+  /**
+   * Résultat qui correspond au titre cherché, avec sa traduction si elle a servi. Trakt rend les titres d'origine ou
+   * anglais : si aucun ne ressemble au titre cherché (un nom de fichier français), les traductions des trois premiers
+   * résultats sont lues et comparées à leur tour.
+   */
+  async function match(list, title, year) {
+    const yearOfResult = (r) => yearOf(r.media);
+    const direct = bestMatch(list, title, titlesOf, yearOfResult, year);
+    if (direct) return { ...direct, tr: undefined };
+    const top = await Promise.all(list.slice(0, 3).map(async (r) => ({ ...r, tr: await translation(r.type, r.media) })));
+    return bestMatch(top, title, (r) => [r.media.title, r.tr.title].filter(Boolean), yearOfResult, year);
+  }
+
   // Une seule recherche par série : les épisodes traités en parallèle partagent la même requête.
   function lookupSeries(title, lang) {
     const k = `${lang}\u0000${fold(title)}`;
     if (!lookups.has(k)) {
       if (lookups.size >= MEMORY) lookups.clear();
-      const found = search('show', { query: title }).then((list) => {
-        const best = bestMatch(list, title, titlesOf, (r) => yearOf(r.media), '');
-        return best ? factsOf('show', best.media) : null;
+      const found = search('show', { query: title }).then(async (list) => {
+        const best = await match(list, title, '');
+        return best ? factsOf('show', best.media, {}, best.tr) : null;
       });
       // Une recherche en échec n'est pas gardée : nouvel essai à l'épisode suivant.
       lookups.set(
@@ -139,10 +160,9 @@ export default function createMetadata(ctx, options) {
   }
 
   async function lookupMovie(title, year) {
-    const best = (list) => bestMatch(list, title, titlesOf, (r) => yearOf(r.media), year);
-    let found = best(await search('movie', { query: title, years: year }));
-    if (!found && year) found = best(await search('movie', { query: title }));
-    return found ? factsOf('movie', found.media) : null;
+    let found = await match(await search('movie', { query: title, years: year }), title, year);
+    if (!found && year) found = await match(await search('movie', { query: title }), title, year);
+    return found ? factsOf('movie', found.media, {}, found.tr) : null;
   }
 
   async function scrape(item, override) {

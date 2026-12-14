@@ -1,0 +1,115 @@
+{
+  "_comment": "Réponses écrites d'après le format documenté de l'API Trakt (réseau fermé à la rédaction : rien n'a été enregistré en direct). Clés : adresse exacte de la requête (GET) ou « METHODE adresse ». Identifiants, secrets et jetons : faux.",
+  "https://api.trakt.tv/search/show?extended=full&limit=10&query=Le+Bureau+des+l%C3%A9gendes": {
+    "json": [
+      {
+        "type": "show",
+        "score": 61.2,
+        "show": {
+          "title": "Bureau Noir",
+          "year": 2012,
+          "ids": { "trakt": 900, "slug": "bureau-noir", "tvdb": 1, "imdb": "tt0000001", "tmdb": 1 },
+          "overview": "Autre série.",
+          "genres": ["drama"]
+        }
+      },
+      {
+        "type": "show",
+        "score": 58.4,
+        "show": {
+          "title": "The Bureau",
+          "year": 2015,
+          "ids": { "trakt": 101, "slug": "the-bureau", "tvdb": 281622, "imdb": "tt3830162", "tmdb": 61818 },
+          "overview": "Spies of the DGSE.",
+          "genres": ["drama", "thriller", "espionage"]
+        }
+      }
+    ]
+  },
+  "https://api.trakt.tv/shows/101/translations/fr": {
+    "json": [{ "title": "Le Bureau des légendes", "overview": "<p>Les agents de la DGSE.</p>", "language": "fr", "country": "fr" }]
+  },
+  "https://api.trakt.tv/shows/101/translations/en": {
+    "json": [{ "title": "The Bureau", "overview": "Spies of the DGSE.", "language": "en", "country": "us" }]
+  },
+  "https://api.trakt.tv/search/movie?extended=full&limit=10&query=Dune&years=2021": {
+    "json": [
+      {
+        "type": "movie",
+        "score": 72.9,
+        "movie": {
+          "title": "Dune",
+          "year": 2021,
+          "ids": { "trakt": 1, "slug": "dune-2021", "imdb": "tt1160419", "tmdb": 438631 },
+          "overview": "Paul Atreides.",
+          "genres": ["science-fiction", "adventure", "drama"]
+        }
+      }
+    ]
+  },
+  "https://api.trakt.tv/movies/1/translations/fr": {
+    "json": [{ "title": "Dune", "overview": "Paul Atreides, jeune homme brillant.", "language": "fr", "country": "fr" }]
+  },
+  "https://api.trakt.tv/search/movie?extended=full&limit=10&query=Amelie&years=2002": { "json": [] },
+  "https://api.trakt.tv/search/movie?extended=full&limit=10&query=Amelie": {
+    "json": [
+      {
+        "type": "movie",
+        "score": 80,
+        "movie": {
+          "title": "Amélie",
+          "year": 2001,
+          "ids": { "trakt": 7, "slug": "amelie-2001", "imdb": "tt0211915", "tmdb": 194 },
+          "overview": "Amélie, serveuse à Montmartre.",
+          "genres": ["comedy", "romance"]
+        }
+      }
+    ]
+  },
+  "https://api.trakt.tv/movies/1?extended=full": {
+    "json": {
+      "title": "Dune",
+      "year": 2021,
+      "ids": { "trakt": 1, "slug": "dune-2021", "imdb": "tt1160419", "tmdb": 438631 },
+      "overview": "Paul Atreides.",
+      "genres": ["science-fiction", "adventure"]
+    }
+  },
+  "https://api.trakt.tv/shows/101?extended=full": {
+    "json": {
+      "title": "The Bureau",
+      "year": 2015,
+      "ids": { "trakt": 101, "slug": "the-bureau", "tvdb": 281622 },
+      "overview": "Spies of the DGSE.",
+      "genres": ["drama", "thriller"]
+    }
+  },
+  "https://api.trakt.tv/search/movie,show?extended=full&limit=20&query=Dune": {
+    "json": [
+      {
+        "type": "show",
+        "score": 40,
+        "show": { "title": "Dune: Prophecy", "year": 2024, "ids": { "trakt": 300 }, "overview": "Les Sœurs.", "genres": ["drama"] }
+      },
+      {
+        "type": "movie",
+        "score": 90,
+        "movie": { "title": "Dune", "year": 2021, "ids": { "trakt": 1 }, "overview": "Paul Atreides.", "genres": ["science-fiction"] }
+      },
+      {
+        "type": "movie",
+        "score": 80,
+        "movie": { "title": "Dune", "year": 1984, "ids": { "trakt": 2 }, "overview": "Arrakis.", "genres": ["science-fiction"] }
+      }
+    ]
+  },
+  "https://api.trakt.tv/sync/watched/movies": {
+    "json": [{ "plays": 2, "last_watched_at": "2026-03-12T20:41:00.000Z", "movie": { "title": "Dune", "year": 2021, "ids": { "trakt": 1 } } }]
+  },
+  "https://api.trakt.tv/sync/watched/shows?extended=noseasons": {
+    "json": [{ "plays": 12, "last_watched_at": "2026-04-02T21:00:00.000Z", "show": { "title": "The Bureau", "year": 2015, "ids": { "trakt": 101 } } }]
+  },
+  "POST https://api.trakt.tv/oauth/device/code": {
+    "json": { "device_code": "code-appareil-factice", "user_code": "ABCD1234", "verification_url": "https://trakt.tv/activate", "expires_in": 600, "interval": 5 }
+  }
+}
