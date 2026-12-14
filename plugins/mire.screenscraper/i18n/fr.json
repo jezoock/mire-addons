@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "ScreenScraper",
+      "description": "Infos, jaquettes et images de fond de vos jeux rétro, d’après la base communautaire ScreenScraper. Demande des identifiants de développeur ScreenScraper, saisis dans les réglages (à demander à l’équipe de ScreenScraper sur son forum : Mire ne peut pas les fournir) ; un compte ScreenScraper gratuit est recommandé : il donne plus de requêtes par jour."
+    },
+    "settings": {
+      "login": {
+        "label": "Identifiant ScreenScraper",
+        "help": "Facultatif mais recommandé : le nom de votre compte gratuit sur screenscraper.fr."
+      },
+      "password": {
+        "label": "Mot de passe ScreenScraper",
+        "help": "Le mot de passe de ce compte. Il n’est utilisé que pour interroger ScreenScraper."
+      },
+      "devId": {
+        "label": "Identifiant développeur ScreenScraper",
+        "help": "Obligatoire : ScreenScraper refuse toute demande sans identifiants de développeur. Demandez-les sur le forum de screenscraper.fr."
+      },
+      "devPassword": {
+        "label": "Mot de passe développeur ScreenScraper",
+        "help": "Fourni avec l’identifiant développeur."
+      }
+    },
+    "screenscraper": {
+      "skipped": "jeux (identifiants développeur ScreenScraper absents)",
+      "noDev": "Ajoutez les identifiants développeur ScreenScraper dans les réglages du plugin ScreenScraper pour chercher les jeux.",
+      "credentialsRefused": "ScreenScraper a refusé les identifiants. Vérifiez-les dans les réglages du plugin ScreenScraper.",
+      "quota": "ScreenScraper : limite de requêtes du jour atteinte. Réessayez demain.",
+      "unreachable": "ScreenScraper est injoignable. Vérifiez la connexion Internet.",
+      "busy": "ScreenScraper reçoit trop de demandes. Réessayez dans un moment.",
+      "closed": "Le service ScreenScraper est fermé pour le moment. Réessayez plus tard.",
+      "status": "ScreenScraper a répondu avec le code {status}."
+    }
+  }
+}
