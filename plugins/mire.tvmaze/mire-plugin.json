@@ -1,0 +1,22 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.tvmaze",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "tvmaze",
+        "main": "src/metadata.mjs",
+        "kinds": ["video"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["api.tvmaze.com", "static.tvmaze.com"]
+  },
+  "i18n": "i18n/"
+}

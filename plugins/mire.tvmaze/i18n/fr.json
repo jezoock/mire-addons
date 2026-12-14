@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "TVmaze",
+      "description": "Infos et affiches des séries depuis le catalogue TVmaze. Aucune clé ni aucun compte à créer. Les fiches sont en anglais."
+    },
+    "tvmaze": {
+      "unreachable": "Le catalogue TVmaze est injoignable. Vérifiez la connexion Internet.",
+      "busy": "TVmaze reçoit trop de demandes pour le moment. Réessayez dans quelques instants.",
+      "status": "TVmaze a répondu avec le code {status}.",
+      "series": "Série"
+    }
+  }
+}
