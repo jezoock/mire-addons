@@ -1,0 +1,96 @@
+{
+  "https://ws.audioscrobbler.com/2.0/?method=album.getinfo&artist=Daft+Punk&album=Discovery&autocorrect=1&lang=fr&api_key={KEY}&format=json": {
+    "json": {
+      "album": {
+        "name": "Discovery",
+        "artist": "Daft Punk",
+        "mbid": "aaaa",
+        "image": [
+          { "#text": "https://lastfm.freetls.fastly.net/i/u/34s/2e018122cb56986277102d2041a592c8.png", "size": "small" },
+          { "#text": "https://lastfm.freetls.fastly.net/i/u/174s/2e018122cb56986277102d2041a592c8.png", "size": "large" },
+          { "#text": "https://lastfm.freetls.fastly.net/i/u/300x300/2e018122cb56986277102d2041a592c8.png", "size": "extralarge" },
+          { "#text": "https://exemple.org/pas-lastfm.png", "size": "mega" }
+        ],
+        "tags": { "tag": [{ "name": "electronic", "url": "x" }, { "name": "house", "url": "x" }, { "name": "french", "url": "x" }] },
+        "wiki": {
+          "published": "12 Mar 2001, 00:00",
+          "summary": "<i>Discovery</i> est le deuxième album des Daft Punk &amp; sa &quot;french touch&quot;. <a href=\"https://www.last.fm/music/Daft+Punk/Discovery\">Read more on Last.fm</a>",
+          "content": "long texte"
+        }
+      }
+    }
+  },
+  "https://ws.audioscrobbler.com/2.0/?method=album.getinfo&artist=Daft+Punk&album=Discovery&autocorrect=1&lang=en&api_key={KEY}&format=json": {
+    "json": {
+      "album": {
+        "name": "Discovery",
+        "artist": "Daft Punk",
+        "image": [{ "#text": "https://lastfm.freetls.fastly.net/i/u/300x300/2e018122cb56986277102d2041a592c8.png", "size": "extralarge" }],
+        "tags": { "tag": { "name": "electronic" } }
+      }
+    }
+  },
+  "https://ws.audioscrobbler.com/2.0/?method=album.search&album=Discovery&limit=5&api_key={KEY}&format=json": {
+    "json": {
+      "results": {
+        "albummatches": {
+          "album": [
+            { "name": "Discovery (Live)", "artist": "Autre groupe", "image": [] },
+            {
+              "name": "Discovery",
+              "artist": "Daft Punk",
+              "image": [{ "#text": "https://lastfm.freetls.fastly.net/i/u/300x300/2e018122cb56986277102d2041a592c8.png", "size": "extralarge" }]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "https://ws.audioscrobbler.com/2.0/?method=album.getinfo&artist=Daft+Punk&album=Random+Access&autocorrect=1&lang=fr&api_key={KEY}&format=json": {
+    "status": 404,
+    "json": { "error": 6, "message": "Album not found" }
+  },
+  "https://ws.audioscrobbler.com/2.0/?method=album.search&album=Random+Access&limit=5&api_key={KEY}&format=json": {
+    "json": { "results": { "albummatches": { "album": { "name": "Random Access Memories", "artist": "Daft Punk", "image": [] } } } }
+  },
+  "https://ws.audioscrobbler.com/2.0/?method=album.getinfo&artist=Daft+Punk&album=Random+Access+Memories&autocorrect=1&lang=fr&api_key={KEY}&format=json": {
+    "json": {
+      "album": {
+        "name": "Random Access Memories",
+        "artist": "Daft Punk",
+        "image": [{ "#text": "https://lastfm.freetls.fastly.net/i/u/300x300/aaaabbbbccccddddeeeeffff00001111.png", "size": "extralarge" }],
+        "tags": { "tag": [{ "name": "disco" }] }
+      }
+    }
+  },
+  "https://ws.audioscrobbler.com/2.0/?method=album.getinfo&artist=Vide&album=Vide&autocorrect=1&lang=fr&api_key={KEY}&format=json": {
+    "json": {
+      "album": {
+        "name": "Vide",
+        "artist": "Vide",
+        "image": [{ "#text": "https://lastfm.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png", "size": "extralarge" }],
+        "tags": { "tag": [] }
+      }
+    }
+  },
+  "https://ws.audioscrobbler.com/2.0/?method=album.search&album=Inconnu&limit=5&api_key={KEY}&format=json": {
+    "json": { "results": { "albummatches": { "album": [] } } }
+  },
+  "https://ws.audioscrobbler.com/2.0/?method=album.search&album=Discovery&limit=12&api_key={KEY}&format=json": {
+    "json": {
+      "results": {
+        "albummatches": {
+          "album": [
+            { "name": "Discovery Remixed", "artist": "DJ Quelconque", "image": [] },
+            { "name": "Discovery", "artist": "Autre groupe", "image": [] },
+            {
+              "name": "Discovery",
+              "artist": "Daft Punk",
+              "image": [{ "#text": "https://lastfm.freetls.fastly.net/i/u/300x300/2e018122cb56986277102d2041a592c8.png", "size": "extralarge" }]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

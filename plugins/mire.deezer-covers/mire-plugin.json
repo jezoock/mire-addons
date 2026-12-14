@@ -1,0 +1,22 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.deezer-covers",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "deezer-covers",
+        "main": "src/metadata.mjs",
+        "kinds": ["album"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["api.deezer.com", "cdn-images.dzcdn.net", "e-cdns-images.dzcdn.net"]
+  },
+  "i18n": "i18n/"
+}

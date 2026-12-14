@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Deezer covers",
+      "description": "Covers and info for the albums in your music, from the public Deezer catalogue. No key or account needed."
+    },
+    "deezerCovers": {
+      "unreachable": "Can’t reach Deezer. Check your internet connection.",
+      "busy": "Deezer is receiving too many requests right now. Try again in a moment.",
+      "status": "Deezer responded with code {status}.",
+      "album": "Album"
+    }
+  }
+}

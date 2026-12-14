@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Pochettes Deezer",
+      "description": "Pochettes et infos des albums de votre musique, depuis le catalogue public de Deezer. Aucune clé ni aucun compte nécessaire."
+    },
+    "deezerCovers": {
+      "unreachable": "Deezer est injoignable. Vérifiez la connexion Internet.",
+      "busy": "Deezer reçoit trop de demandes en ce moment. Réessayez dans un instant.",
+      "status": "Deezer a répondu avec le code {status}.",
+      "album": "Album"
+    }
+  }
+}

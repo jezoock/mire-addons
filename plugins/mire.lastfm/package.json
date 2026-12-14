@@ -1,0 +1,16 @@
+{
+  "name": "mire.lastfm",
+  "private": true,
+  "description": "Infos et pochettes des albums (Last.fm), avec la clé de l'utilisateur",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "src/"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}

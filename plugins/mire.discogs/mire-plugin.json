@@ -1,0 +1,28 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.discogs",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "discogs",
+        "main": "src/metadata.mjs",
+        "kinds": ["album"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["api.discogs.com", "i.discogs.com"]
+  },
+  "settings": [
+    {
+      "key": "token",
+      "type": "secret"
+    }
+  ],
+  "i18n": "i18n/"
+}
