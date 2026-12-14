@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Radios du monde",
+      "description": "Des milliers de radios du monde entier, d’après l’annuaire libre Radio Browser. Ni compte ni clé nécessaires."
+    },
+    "source": {
+      "name": "Radios du monde"
+    },
+    "tags": {
+      "radio": "Radio"
+    },
+    "infos": {
+      "country": "Pays",
+      "language": "Langue",
+      "codec": "Format audio",
+      "bitrate": "Débit (kbit/s)"
+    },
+    "settings": {
+      "countries": {
+        "label": "Pays",
+        "help": "Codes de pays à deux lettres (FR, BE, CH, CA…), un par ligne, 5 au plus. Vide : le pays de la langue de Mire, sinon les radios les plus écoutées du monde."
+      },
+      "limit": {
+        "label": "Radios par pays",
+        "options": {
+          "100": "100",
+          "250": "250",
+          "500": "500",
+          "1000": "1000"
+        }
+      },
+      "tag": {
+        "label": "Un seul genre",
+        "help": "Par exemple jazz, rock ou news. Vide : tous les genres."
+      },
+      "secureOnly": {
+        "label": "Flux sécurisés seulement",
+        "help": "Ne garde que les radios diffusées par une connexion sécurisée (https). Désactivez pour lister aussi les autres."
+      }
+    }
+  }
+}

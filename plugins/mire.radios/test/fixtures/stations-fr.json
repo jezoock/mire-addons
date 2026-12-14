@@ -1,0 +1,129 @@
+[
+  {
+    "stationuuid": "9617a958-0601-11e8-ae97-52543be04c81",
+    "name": "  FIP  ",
+    "url": "http://icecast.radiofrance.fr/fip-midfi.mp3",
+    "url_resolved": "https://icecast.radiofrance.fr/fip-midfi.mp3",
+    "homepage": "https://www.radiofrance.fr/fip",
+    "favicon": "https://www.radiofrance.fr/fip/favicon.png",
+    "tags": "eclectic,jazz,world,Jazz,",
+    "country": "France",
+    "countrycode": "FR",
+    "language": "french",
+    "codec": "MP3",
+    "bitrate": 128,
+    "hls": 0,
+    "lastcheckok": 1,
+    "votes": 5100,
+    "clickcount": 900
+  },
+  {
+    "stationuuid": "960e57c5-0601-11e8-ae97-52543be04c81",
+    "name": "France Inter",
+    "url": "https://direct.franceinter.fr/live/franceinter-midfi.mp3",
+    "url_resolved": "https://direct.franceinter.fr/live/franceinter-midfi.mp3",
+    "favicon": "http://exemple.invalide/logo.png",
+    "tags": "news,talk",
+    "country": "France",
+    "countrycode": "FR",
+    "language": "french",
+    "codec": "MP3",
+    "bitrate": 128,
+    "hls": 0,
+    "lastcheckok": 1,
+    "votes": 8200
+  },
+  {
+    "stationuuid": "aaaa0001-0000-4000-8000-000000000001",
+    "name": "Radio en clair seulement",
+    "url": "http://flux.exemple.fr/clair.mp3",
+    "url_resolved": "http://flux.exemple.fr/clair.mp3",
+    "favicon": "",
+    "tags": "pop",
+    "country": "France",
+    "language": "french,english",
+    "codec": "AAC+",
+    "bitrate": 64,
+    "hls": 0,
+    "lastcheckok": 1,
+    "votes": 40
+  },
+  {
+    "stationuuid": "aaaa0002-0000-4000-8000-000000000002",
+    "name": "Radio HLS",
+    "url": "https://flux.exemple.fr/live/master.m3u8",
+    "url_resolved": "https://flux.exemple.fr/live/master.m3u8",
+    "tags": "",
+    "country": "France",
+    "codec": "AAC",
+    "bitrate": 0,
+    "hls": 1,
+    "lastcheckok": 1,
+    "votes": 300
+  },
+  {
+    "stationuuid": "aaaa0003-0000-4000-8000-000000000003",
+    "name": "Radio liste de lecture",
+    "url": "https://flux.exemple.fr/radio.pls",
+    "url_resolved": "https://flux.exemple.fr/radio.pls",
+    "country": "France",
+    "codec": "MP3",
+    "bitrate": 96,
+    "hls": 0,
+    "lastcheckok": 1,
+    "votes": 10
+  },
+  {
+    "stationuuid": "aaaa0004-0000-4000-8000-000000000004",
+    "name": "Radio en panne",
+    "url_resolved": "https://flux.exemple.fr/panne.mp3",
+    "country": "France",
+    "hls": 0,
+    "lastcheckok": 0,
+    "votes": 900
+  },
+  {
+    "stationuuid": "aaaa0005-0000-4000-8000-000000000005",
+    "name": "Radio avec identifiants",
+    "url_resolved": "https://moi:secret@flux.exemple.fr/prive.mp3",
+    "country": "France",
+    "hls": 0,
+    "lastcheckok": 1,
+    "votes": 5
+  },
+  {
+    "stationuuid": "aaaa0006-0000-4000-8000-000000000006",
+    "name": "Adresse seulement dans url",
+    "url": "https://flux.exemple.fr/brut.mp3",
+    "url_resolved": "",
+    "country": "France",
+    "codec": "mp3",
+    "bitrate": 192,
+    "hls": 0,
+    "lastcheckok": 1,
+    "votes": 70
+  },
+  {
+    "stationuuid": "",
+    "name": "Sans identifiant",
+    "url_resolved": "https://flux.exemple.fr/x.mp3",
+    "hls": 0,
+    "lastcheckok": 1
+  },
+  {
+    "stationuuid": "aaaa0007-0000-4000-8000-000000000007",
+    "name": "   ",
+    "url_resolved": "https://flux.exemple.fr/sans-nom.mp3",
+    "hls": 0,
+    "lastcheckok": 1
+  },
+  {
+    "stationuuid": "aaaa0008-0000-4000-8000-000000000008",
+    "name": "Adresse ftp",
+    "url_resolved": "ftp://flux.exemple.fr/x.mp3",
+    "hls": 0,
+    "lastcheckok": 1
+  },
+  null,
+  "n'est pas une station"
+]
