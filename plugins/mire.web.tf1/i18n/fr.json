@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "TF1+",
+      "description": "TF1+ dans Streaming : ouvre le site dans Mire (séries, films et émissions de TF1 (certains contenus demandent un compte gratuit ; lecture protégée)) et le propose dans « Où regarder »."
+    }
+  }
+}

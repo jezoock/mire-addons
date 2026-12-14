@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "TF1+",
+      "description": "TF1+ in Streaming: opens the site inside Mire (series, films and shows from TF1 (some content needs a free account; protected playback)) and offers it in “Where to watch”."
+    }
+  }
+}

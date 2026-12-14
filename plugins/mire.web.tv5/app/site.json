@@ -1,0 +1,11 @@
+{
+  "name": "TV5MONDEplus",
+  "url": "https://www.tv5mondeplus.com",
+  "color": "#00A3E0",
+  "providers": [
+    "tv5mondeplus",
+    "tv5monde plus",
+    "tv5monde+"
+  ],
+  "category": "video"
+}

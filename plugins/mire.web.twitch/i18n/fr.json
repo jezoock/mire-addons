@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Twitch",
+      "description": "Twitch dans Streaming : ouvre le site de vidéo en direct dans Mire et le propose dans « Où regarder ». Un compte n’est nécessaire que pour discuter ou suivre des chaînes."
+    }
+  }
+}

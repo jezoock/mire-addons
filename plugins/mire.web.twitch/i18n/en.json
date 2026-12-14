@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Twitch",
+      "description": "Twitch in Streaming: opens the live video site inside Mire and offers it in “Where to watch”. An account is only needed to chat or follow channels."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Rakuten TV",
+  "url": "https://rakuten.tv",
+  "color": "#BF0000",
+  "providers": ["rakuten tv","rakuten"],
+  "category": "video"
+}

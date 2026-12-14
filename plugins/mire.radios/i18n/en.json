@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "World radios",
+      "description": "Thousands of radio stations from around the world, from the free Radio Browser directory. No account or key needed."
+    },
+    "source": {
+      "name": "World radios"
+    },
+    "tags": {
+      "radio": "Radio"
+    },
+    "infos": {
+      "country": "Country",
+      "language": "Language",
+      "codec": "Audio format",
+      "bitrate": "Bitrate (kbit/s)"
+    },
+    "settings": {
+      "countries": {
+        "label": "Countries",
+        "help": "Two-letter country codes (FR, BE, CH, CA…), one per line, up to 5. Empty: the country of Mire's language, otherwise the most popular stations in the world."
+      },
+      "limit": {
+        "label": "Stations per country",
+        "options": {
+          "100": "100",
+          "250": "250",
+          "500": "500",
+          "1000": "1000"
+        }
+      },
+      "tag": {
+        "label": "Only this genre",
+        "help": "For example jazz, rock or news. Empty: all genres."
+      },
+      "secureOnly": {
+        "label": "Only secure streams",
+        "help": "Keeps the stations that broadcast over a secure connection (https). Turn off to also list the others."
+      }
+    }
+  }
+}

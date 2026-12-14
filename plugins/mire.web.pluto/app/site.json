@@ -1,0 +1,7 @@
+{
+  "name": "Pluto TV",
+  "url": "https://pluto.tv",
+  "color": "#E8C800",
+  "providers": ["pluto tv","pluto"],
+  "category": "video"
+}
