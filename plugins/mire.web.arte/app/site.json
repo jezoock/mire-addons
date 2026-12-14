@@ -1,0 +1,9 @@
+{
+  "name": "ARTE",
+  "url": "https://www.arte.tv/fr/",
+  "color": "#FA5000",
+  "providers": [
+    "arte"
+  ],
+  "category": "video"
+}

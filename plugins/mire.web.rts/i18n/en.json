@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Play RTS",
+      "description": "Play RTS in Streaming: opens the site inside Mire (programmes from French-speaking Swiss television) and offers it in “Where to watch”."
+    }
+  }
+}

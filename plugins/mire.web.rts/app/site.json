@@ -1,0 +1,11 @@
+{
+  "name": "Play RTS",
+  "url": "https://www.rts.ch/play/tv",
+  "color": "#AF001E",
+  "providers": [
+    "play rts",
+    "rts play",
+    "rts"
+  ],
+  "category": "video"
+}

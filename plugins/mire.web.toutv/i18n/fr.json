@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "ICI TOU.TV",
+      "description": "ICI TOU.TV dans Streaming : ouvre le site dans Mire (séries, films et émissions québécoises (surtout accessible depuis le Canada ; certains contenus demandent un compte ; lecture protégée)) et le propose dans « Où regarder »."
+    }
+  }
+}
