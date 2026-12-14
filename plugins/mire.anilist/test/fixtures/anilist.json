@@ -1,0 +1,72 @@
+{
+  "_comment": "Réponses écrites d'après le format documenté de l'API AniList (réseau fermé à la rédaction : rien n'a été enregistré en direct). Clés : search:<texte> ou id:<numéro>.",
+  "search:Shingeki no Kyojin": {
+    "json": {
+      "data": {
+        "Page": {
+          "media": [
+            {
+              "id": 2002,
+              "title": { "romaji": "Kyojin no Hoshi", "english": null, "native": "巨人の星" },
+              "synonyms": [],
+              "format": "TV",
+              "seasonYear": 1968,
+              "startDate": { "year": 1968 },
+              "description": "Autre série.",
+              "genres": ["Sports"],
+              "coverImage": { "extraLarge": null, "large": null },
+              "bannerImage": null
+            },
+            {
+              "id": 16498,
+              "title": { "romaji": "Shingeki no Kyojin", "english": "Attack on Titan", "native": "進撃の巨人" },
+              "synonyms": ["AoT", "L'Attaque des Titans"],
+              "format": "TV",
+              "seasonYear": 2013,
+              "startDate": { "year": 2013 },
+              "description": "Humanity lives <i>inside</i> walls.<br><br>Second paragraph &amp; more. ~!A spoiler.!~",
+              "genres": ["Action", "Drama", "Fantasy", "Mystery"],
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-xl.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16498-l.jpg"
+              },
+              "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/16498-banner.jpg"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "search:L'Attaque des Titans": {
+    "json": {
+      "data": {
+        "Page": {
+          "media": [
+            { "id": 16498, "title": { "romaji": "Shingeki no Kyojin", "english": "Attack on Titan", "native": "進撃の巨人" }, "synonyms": ["L'Attaque des Titans"], "format": "TV", "seasonYear": 2013, "description": null, "genres": [], "coverImage": { "large": "https://exemple.org/hors-liste.jpg" }, "bannerImage": "http://s4.anilist.co/file/b.jpg" }
+          ]
+        }
+      }
+    }
+  },
+  "search:Your Name": {
+    "json": {
+      "data": {
+        "Page": {
+          "media": [
+            { "id": 21519, "title": { "romaji": "Kimi no Na wa.", "english": "Your Name.", "native": "君の名は。" }, "synonyms": [], "format": "MOVIE", "seasonYear": 2016, "startDate": { "year": 2016 }, "description": "Two strangers.", "genres": ["Drama", "Romance", "Supernatural"], "coverImage": { "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21519-xl.jpg", "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21519-l.jpg" }, "bannerImage": null },
+            { "id": 99999, "title": { "romaji": "Your Name Special", "english": null, "native": null }, "synonyms": [], "format": "SPECIAL", "seasonYear": null, "startDate": { "year": 2017 }, "description": null, "genres": [], "coverImage": { "large": "https://s4.anilist.co/file/p.jpg" }, "bannerImage": null },
+            { "id": "pas un numéro", "title": { "romaji": "Cassé" } },
+            { "id": 5, "title": {} }
+          ]
+        }
+      }
+    }
+  },
+  "id:21519": {
+    "json": {
+      "data": {
+        "Media": { "id": 21519, "title": { "romaji": "Kimi no Na wa.", "english": "Your Name.", "native": "君の名は。" }, "synonyms": [], "format": "MOVIE", "seasonYear": 2016, "description": "Two strangers.", "genres": ["Drama", "Romance"], "coverImage": { "extraLarge": "https://s4.anilist.co/file/c.jpg" }, "bannerImage": "https://s4.anilist.co/file/b.jpg" }
+      }
+    }
+  }
+}

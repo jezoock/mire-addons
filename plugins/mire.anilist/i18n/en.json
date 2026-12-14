@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "AniList",
+      "description": "Info and posters for animated series and animated films from the AniList catalogue. No key or account needed. Summaries are in English."
+    },
+    "settings": {
+      "titles": {
+        "label": "Titles shown",
+        "options": {
+          "romaji": "Romaji (Shingeki no Kyojin)",
+          "english": "English (Attack on Titan)",
+          "native": "Japanese (進撃の巨人)"
+        }
+      }
+    },
+    "anilist": {
+      "unreachable": "Can't reach the AniList catalogue. Check your internet connection.",
+      "busy": "AniList is receiving too many requests right now. Try again in a moment.",
+      "status": "AniList responded with code {status}.",
+      "series": "Series",
+      "movie": "Movie",
+      "special": "Special"
+    }
+  }
+}

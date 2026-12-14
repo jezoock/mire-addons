@@ -1,0 +1,30 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.anilist",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "anilist",
+        "main": "src/metadata.mjs",
+        "kinds": ["video"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["graphql.anilist.co", "s4.anilist.co"]
+  },
+  "settings": [
+    {
+      "key": "titles",
+      "type": "choice",
+      "default": "romaji",
+      "options": ["romaji", "english", "native"]
+    }
+  ],
+  "i18n": "i18n/"
+}

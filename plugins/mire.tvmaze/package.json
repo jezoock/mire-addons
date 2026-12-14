@@ -1,0 +1,16 @@
+{
+  "name": "mire.tvmaze",
+  "private": true,
+  "description": "Infos en ligne des séries (TVmaze), sans clé",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "src/"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}

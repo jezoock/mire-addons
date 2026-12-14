@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "TVmaze",
+      "description": "Info and posters for series from the TVmaze catalogue. No key or account needed. The info is in English."
+    },
+    "tvmaze": {
+      "unreachable": "Can't reach the TVmaze catalogue. Check your internet connection.",
+      "busy": "TVmaze is receiving too many requests right now. Try again in a moment.",
+      "status": "TVmaze responded with code {status}.",
+      "series": "Series"
+    }
+  }
+}
