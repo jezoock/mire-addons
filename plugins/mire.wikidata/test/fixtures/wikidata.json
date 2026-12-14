@@ -1,0 +1,1129 @@
+{
+  "_comment": "Réponses écrites d'après le format documenté des API de Wikidata (action wbsearchentities, wbgetentities) et de Wikipédia (REST, résumé d'une page) : réseau fermé à la rédaction, rien n'a été enregistré en direct. Clés : adresse exacte de la requête. Les numéros Q90000000 et suivants sont inventés (éléments qui ne sont pas des films).",
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Blade+Runner&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "searchinfo": {
+        "search": "x"
+      },
+      "search": [
+        {
+          "id": "Q184843",
+          "label": "Blade Runner",
+          "description": "film américain de 1982",
+          "match": {
+            "type": "label",
+            "language": "fr",
+            "text": "Blade Runner"
+          }
+        },
+        {
+          "id": "Q90000001",
+          "label": "Blade Runner",
+          "description": "jeu vidéo",
+          "match": {
+            "type": "label",
+            "language": "fr",
+            "text": "Blade Runner"
+          }
+        },
+        {
+          "id": "Q90000002",
+          "label": "Blade Runner 2049",
+          "description": "film américain de 2017",
+          "match": {
+            "type": "label",
+            "language": "fr",
+            "text": "Blade Runner 2049"
+          }
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q184843%7CQ90000001%7CQ90000002&props=claims%7Clabels%7Cdescriptions%7Csitelinks&languages=fr%7Cen&sitefilter=frwiki%7Cenwiki&format=json": {
+    "json": {
+      "entities": {
+        "Q184843": {
+          "id": "Q184843",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Blade Runner"
+            },
+            "en": {
+              "language": "en",
+              "value": "Blade Runner"
+            }
+          },
+          "descriptions": {
+            "fr": {
+              "language": "fr",
+              "value": "film américain de 1982"
+            },
+            "en": {
+              "language": "en",
+              "value": "1982 film by Ridley Scott"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q11424"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P345": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "tt0083658"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P577": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1982-06-25T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              },
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1982-09-09T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P136": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q471839"
+                    }
+                  }
+                },
+                "rank": "normal"
+              },
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q319221"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          },
+          "sitelinks": {
+            "frwiki": {
+              "site": "frwiki",
+              "title": "Blade Runner"
+            },
+            "enwiki": {
+              "site": "enwiki",
+              "title": "Blade Runner"
+            }
+          }
+        },
+        "Q90000001": {
+          "id": "Q90000001",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Blade Runner"
+            },
+            "en": {
+              "language": "en",
+              "value": "Blade Runner"
+            }
+          },
+          "descriptions": {
+            "fr": {
+              "language": "fr",
+              "value": "jeu vidéo de 1997"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q7889"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P577": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1997-11-14T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          },
+          "sitelinks": {}
+        },
+        "Q90000002": {
+          "id": "Q90000002",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Blade Runner 2049"
+            },
+            "en": {
+              "language": "en",
+              "value": "Blade Runner 2049"
+            }
+          },
+          "descriptions": {
+            "fr": {
+              "language": "fr",
+              "value": "film américain de 2017"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q11424"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P4947": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "335984"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P577": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2017-10-04T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          },
+          "sitelinks": {
+            "frwiki": {
+              "site": "frwiki",
+              "title": "Blade Runner 2049"
+            }
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://fr.wikipedia.org/api/rest_v1/page/summary/Blade_Runner": {
+    "json": {
+      "type": "standard",
+      "title": "Blade Runner",
+      "description": "film américain de 1982",
+      "extract": "Blade Runner est un film de science-fiction américain réalisé par Ridley Scott, sorti en 1982.",
+      "thumbnail": {
+        "source": "https://upload.wikimedia.org/wikipedia/fr/thumb/2/2e/Blade_Runner.jpg/320px-Blade_Runner.jpg",
+        "width": 320,
+        "height": 475
+      },
+      "originalimage": {
+        "source": "https://upload.wikimedia.org/wikipedia/fr/2/2e/Blade_Runner.jpg"
+      }
+    }
+  },
+  "https://fr.wikipedia.org/api/rest_v1/page/summary/Blade_Runner_2049": {
+    "json": {
+      "type": "standard",
+      "title": "Blade Runner 2049",
+      "extract": "Suite de Blade Runner, sortie en 2017.",
+      "thumbnail": {
+        "source": "https://exemple.org/hors-liste.jpg"
+      }
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q471839%7CQ319221&props=labels&languages=fr%7Cen&format=json": {
+    "json": {
+      "entities": {
+        "Q471839": {
+          "id": "Q471839",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "film de science-fiction"
+            },
+            "en": {
+              "language": "en",
+              "value": "science fiction film"
+            }
+          }
+        },
+        "Q319221": {
+          "id": "Q319221",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "film noir"
+            }
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Blade+Runner+2049&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "searchinfo": {
+        "search": "x"
+      },
+      "search": [
+        {
+          "id": "Q90000002",
+          "label": "Blade Runner 2049",
+          "description": "film américain de 2017",
+          "match": {
+            "type": "label",
+            "language": "fr",
+            "text": "Blade Runner 2049"
+          }
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q90000002&props=claims%7Clabels%7Cdescriptions%7Csitelinks&languages=fr%7Cen&sitefilter=frwiki%7Cenwiki&format=json": {
+    "json": {
+      "entities": {
+        "Q90000002": {
+          "id": "Q90000002",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Blade Runner 2049"
+            },
+            "en": {
+              "language": "en",
+              "value": "Blade Runner 2049"
+            }
+          },
+          "descriptions": {
+            "fr": {
+              "language": "fr",
+              "value": "film américain de 2017"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q11424"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P4947": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "335984"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P577": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2017-10-04T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          },
+          "sitelinks": {
+            "frwiki": {
+              "site": "frwiki",
+              "title": "Blade Runner 2049"
+            }
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Breaking+Bad&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "searchinfo": {
+        "search": "x"
+      },
+      "search": [
+        {
+          "id": "Q1079",
+          "label": "Breaking Bad",
+          "description": "série télévisée américaine",
+          "match": {
+            "type": "label",
+            "language": "fr",
+            "text": "Breaking Bad"
+          }
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1079&props=claims%7Clabels%7Cdescriptions%7Csitelinks&languages=fr%7Cen&sitefilter=frwiki%7Cenwiki&format=json": {
+    "json": {
+      "entities": {
+        "Q1079": {
+          "id": "Q1079",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Breaking Bad"
+            },
+            "en": {
+              "language": "en",
+              "value": "Breaking Bad"
+            }
+          },
+          "descriptions": {
+            "fr": {
+              "language": "fr",
+              "value": "série télévisée américaine"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q5398426"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P4835": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "81189"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P580": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2008-01-20T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P136": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q319221"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          },
+          "sitelinks": {
+            "frwiki": {
+              "site": "frwiki",
+              "title": "Breaking Bad"
+            }
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://fr.wikipedia.org/api/rest_v1/page/summary/Breaking_Bad": {
+    "json": {
+      "type": "standard",
+      "title": "Breaking Bad",
+      "extract": "Breaking Bad est une série télévisée américaine créée par Vince Gilligan.",
+      "thumbnail": {
+        "source": "https://upload.wikimedia.org/wikipedia/fr/thumb/9/9d/Breaking_Bad.jpg/320px-Breaking_Bad.jpg"
+      }
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q319221&props=labels&languages=fr%7Cen&format=json": {
+    "json": {
+      "entities": {
+        "Q319221": {
+          "id": "Q319221",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "film noir"
+            }
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Seven+Samurai&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "searchinfo": {
+        "search": "x"
+      },
+      "search": [],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Seven+Samurai&language=en&uselang=en&type=item&limit=10&format=json": {
+    "json": {
+      "searchinfo": {
+        "search": "x"
+      },
+      "search": [
+        {
+          "id": "Q2058",
+          "label": "Seven Samurai",
+          "description": "1954 film directed by Akira Kurosawa",
+          "match": {
+            "type": "label",
+            "language": "fr",
+            "text": "Seven Samurai"
+          }
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q2058&props=claims%7Clabels%7Cdescriptions%7Csitelinks&languages=fr%7Cen&sitefilter=frwiki%7Cenwiki&format=json": {
+    "json": {
+      "entities": {
+        "Q2058": {
+          "id": "Q2058",
+          "labels": {
+            "en": {
+              "language": "en",
+              "value": "Seven Samurai"
+            }
+          },
+          "descriptions": {
+            "en": {
+              "language": "en",
+              "value": "1954 film directed by Akira Kurosawa"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q11424"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P345": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "tt0047478"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P577": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1954-04-26T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          },
+          "sitelinks": {
+            "enwiki": {
+              "site": "enwiki",
+              "title": "Seven Samurai"
+            }
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://en.wikipedia.org/api/rest_v1/page/summary/Seven_Samurai": {
+    "json": {
+      "type": "standard",
+      "title": "Seven Samurai",
+      "extract": "Seven Samurai is a 1954 Japanese epic samurai drama film.",
+      "thumbnail": {
+        "source": "https://upload.wikimedia.org/wikipedia/en/thumb/a/a3/Seven_Samurai.jpg/320px-Seven_Samurai.jpg"
+      }
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Court+Metrage&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "searchinfo": {
+        "search": "x"
+      },
+      "search": [
+        {
+          "id": "Q90000010",
+          "label": "Court Métrage",
+          "description": "court métrage de 2020",
+          "match": {
+            "type": "label",
+            "language": "fr",
+            "text": "Court Métrage"
+          }
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q90000010&props=claims%7Clabels%7Cdescriptions%7Csitelinks&languages=fr%7Cen&sitefilter=frwiki%7Cenwiki&format=json": {
+    "json": {
+      "entities": {
+        "Q90000010": {
+          "id": "Q90000010",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Court Métrage"
+            }
+          },
+          "descriptions": {
+            "fr": {
+              "language": "fr",
+              "value": "court métrage de 2020"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q24862"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P577": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2020-01-01T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          },
+          "sitelinks": {}
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Homonyme&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "searchinfo": {
+        "search": "x"
+      },
+      "search": [
+        {
+          "id": "Q90000020",
+          "label": "Homonyme",
+          "description": "film de 1999",
+          "match": {
+            "type": "label",
+            "language": "fr",
+            "text": "Homonyme"
+          }
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q90000020&props=claims%7Clabels%7Cdescriptions%7Csitelinks&languages=fr%7Cen&sitefilter=frwiki%7Cenwiki&format=json": {
+    "json": {
+      "entities": {
+        "Q90000020": {
+          "id": "Q90000020",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Homonyme"
+            }
+          },
+          "descriptions": {
+            "fr": {
+              "language": "fr",
+              "value": "film de 1999"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q11424"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P577": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1999-01-01T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          },
+          "sitelinks": {
+            "frwiki": {
+              "site": "frwiki",
+              "title": "Homonyme"
+            }
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://fr.wikipedia.org/api/rest_v1/page/summary/Homonyme": {
+    "json": {
+      "type": "disambiguation",
+      "title": "Homonyme",
+      "extract": "Homonyme peut désigner :",
+      "thumbnail": {
+        "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a/H.png/320px-H.png"
+      }
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Paris&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "searchinfo": {
+        "search": "x"
+      },
+      "search": [
+        {
+          "id": "Q90000030",
+          "label": "Paris",
+          "description": "capitale de la France",
+          "match": {
+            "type": "label",
+            "language": "fr",
+            "text": "Paris"
+          }
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Paris&language=en&uselang=en&type=item&limit=10&format=json": {
+    "json": {
+      "searchinfo": {
+        "search": "x"
+      },
+      "search": [],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q90000030&props=claims%7Clabels%7Cdescriptions%7Csitelinks&languages=fr%7Cen&sitefilter=frwiki%7Cenwiki&format=json": {
+    "json": {
+      "entities": {
+        "Q90000030": {
+          "id": "Q90000030",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Paris"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q484170"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P17": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q142"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          },
+          "sitelinks": {
+            "frwiki": {
+              "site": "frwiki",
+              "title": "Paris"
+            }
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q184843&props=claims%7Clabels%7Cdescriptions%7Csitelinks&languages=fr%7Cen&sitefilter=frwiki%7Cenwiki&format=json": {
+    "json": {
+      "entities": {
+        "Q184843": {
+          "id": "Q184843",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Blade Runner"
+            },
+            "en": {
+              "language": "en",
+              "value": "Blade Runner"
+            }
+          },
+          "descriptions": {
+            "fr": {
+              "language": "fr",
+              "value": "film américain de 1982"
+            },
+            "en": {
+              "language": "en",
+              "value": "1982 film by Ridley Scott"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q11424"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P345": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "tt0083658"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P577": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1982-06-25T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              },
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1982-09-09T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P136": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q471839"
+                    }
+                  }
+                },
+                "rank": "normal"
+              },
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q319221"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          },
+          "sitelinks": {
+            "frwiki": {
+              "site": "frwiki",
+              "title": "Blade Runner"
+            },
+            "enwiki": {
+              "site": "enwiki",
+              "title": "Blade Runner"
+            }
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q90000040&props=claims%7Clabels%7Cdescriptions%7Csitelinks&languages=fr%7Cen&sitefilter=frwiki%7Cenwiki&format=json": {
+    "json": {
+      "entities": {
+        "Q90000040": {
+          "id": "Q90000040",
+          "missing": ""
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Blade+Runner&language=de&uselang=de&type=item&limit=10&format=json": {
+    "json": {
+      "searchinfo": {
+        "search": "x"
+      },
+      "search": [
+        {
+          "id": "Q184843",
+          "label": "Blade Runner",
+          "description": "Film von Ridley Scott",
+          "match": {
+            "type": "label",
+            "language": "fr",
+            "text": "Blade Runner"
+          }
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q184843&props=claims%7Clabels%7Cdescriptions%7Csitelinks&languages=de%7Cen&sitefilter=dewiki%7Cenwiki&format=json": {
+    "json": {
+      "entities": {
+        "Q184843": {
+          "id": "Q184843",
+          "labels": {
+            "de": {
+              "language": "de",
+              "value": "Blade Runner"
+            },
+            "en": {
+              "language": "en",
+              "value": "Blade Runner"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q11424"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P577": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1982-06-25T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          },
+          "sitelinks": {
+            "dewiki": {
+              "site": "dewiki",
+              "title": "Blade Runner"
+            },
+            "enwiki": {
+              "site": "enwiki",
+              "title": "Blade Runner"
+            }
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://de.wikipedia.org/api/rest_v1/page/summary/Blade_Runner": {
+    "json": {
+      "type": "standard",
+      "title": "Blade Runner",
+      "extract": "Blade Runner ist ein US-amerikanischer Science-Fiction-Film von Ridley Scott.",
+      "thumbnail": {
+        "source": "https://upload.wikimedia.org/wikipedia/de/thumb/b/b/Blade_Runner.jpg/320px-Blade_Runner.jpg"
+      }
+    }
+  }
+}

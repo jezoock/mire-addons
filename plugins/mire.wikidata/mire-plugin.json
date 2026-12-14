@@ -1,0 +1,38 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.wikidata",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "wikidata",
+        "main": "src/metadata.mjs",
+        "kinds": ["video"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": [
+      "www.wikidata.org",
+      "fr.wikipedia.org",
+      "en.wikipedia.org",
+      "de.wikipedia.org",
+      "es.wikipedia.org",
+      "it.wikipedia.org",
+      "upload.wikimedia.org"
+    ]
+  },
+  "settings": [
+    {
+      "key": "language",
+      "type": "choice",
+      "default": "auto",
+      "options": ["auto", "fr", "en", "de", "es", "it"]
+    }
+  ],
+  "i18n": "i18n/"
+}
