@@ -1,0 +1,8 @@
+{
+  "name": "YouTube Music",
+  "url": "https://music.youtube.com",
+  "color": "#FF0000",
+  "search": "https://music.youtube.com/search?q={query}",
+  "background": true,
+  "category": "music"
+}
