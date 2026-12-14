@@ -1,0 +1,37 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.tvdb",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "tvdb",
+        "main": "src/metadata.mjs",
+        "kinds": ["video"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["api4.thetvdb.com", "artworks.thetvdb.com"]
+  },
+  "settings": [
+    {
+      "key": "key",
+      "type": "secret"
+    },
+    {
+      "key": "pin",
+      "type": "secret"
+    },
+    {
+      "key": "language",
+      "type": "text",
+      "default": "auto"
+    }
+  ],
+  "i18n": "i18n/"
+}

@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "TheTVDB",
+      "description": "Infos et affiches des séries depuis le catalogue TheTVDB, dans votre langue quand elle existe. Demande une clé d’API TheTVDB (la vôtre)."
+    },
+    "settings": {
+      "key": {
+        "label": "Clé d’API TheTVDB",
+        "help": "Demandez une clé d’API sur thetvdb.com (page « API »), puis collez-la ici."
+      },
+      "pin": {
+        "label": "Code PIN (facultatif)",
+        "help": "Seulement si votre clé en demande un (clé liée à un abonnement). Sinon, laissez vide."
+      },
+      "language": {
+        "label": "Langue des fiches",
+        "help": "« auto » : la langue de Mire. Sinon un code comme fra, eng ou fr-FR. Sans traduction, la fiche reste dans sa langue d’origine."
+      }
+    },
+    "tvdb": {
+      "skipped": "séries (clé TheTVDB absente)",
+      "noKey": "Ajoutez une clé TheTVDB dans les réglages du plugin TheTVDB pour chercher les séries.",
+      "keyRefused": "Clé TheTVDB refusée. Vérifiez la clé (et le code PIN, s’il est demandé) dans les réglages du plugin TheTVDB.",
+      "unreachable": "Le catalogue TheTVDB est injoignable. Vérifiez la connexion Internet.",
+      "busy": "TheTVDB reçoit trop de demandes pour le moment. Réessayez dans quelques instants.",
+      "status": "TheTVDB a répondu avec le code {status}.",
+      "series": "Série"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "https://api4.thetvdb.com/v4/search?query=Le+Bureau+des+l%C3%A9gendes&type=series&limit=10": {
+    "json": {
+      "status": "success",
+      "data": [
+        { "tvdb_id": "400001", "id": "series-400001", "name": "Bureau Noir", "year": "2012", "overview": "Autre série.", "image_url": "https://artworks.thetvdb.com/banners/v4/series/400001/posters/a.jpg", "genres": ["Drama"] },
+        {
+          "tvdb_id": "281622",
+          "id": "series-281622",
+          "name": "The Bureau",
+          "aliases": ["Le Bureau des légendes"],
+          "translations": { "eng": "The Bureau", "fra": "Le Bureau des légendes" },
+          "overviews": { "eng": "Spies of the DGSE.", "fra": "Les agents de la DGSE." },
+          "overview": "Spies of the DGSE.",
+          "year": "2015",
+          "first_air_time": "2015-04-27",
+          "genres": ["Drama", "Thriller", "Espionage"],
+          "image_url": "http://artworks.thetvdb.com/banners/v4/series/281622/posters/bdl.jpg"
+        }
+      ]
+    }
+  },
+  "https://api4.thetvdb.com/v4/search?query=Dune&type=series&limit=12": {
+    "json": {
+      "data": [
+        { "tvdb_id": "11", "name": "Dune: Prophecy", "year": "2024", "image_url": "https://artworks.thetvdb.com/banners/dune.jpg", "overview": "Prequel." },
+        { "id": "series-12", "name": "Dune", "translations": { "fra": "Dune (2000)" }, "year": "2000", "genres": [{ "id": 1, "name": "Science-Fiction" }] },
+        { "name": "Sans identifiant" },
+        { "tvdb_id": "abc", "name": "Identifiant faux" }
+      ]
+    }
+  },
+  "https://api4.thetvdb.com/v4/series/281622/extended?short=true": {
+    "json": {
+      "status": "success",
+      "data": {
+        "id": 281622,
+        "name": "The Bureau",
+        "image": "https://artworks.thetvdb.com/banners/v4/series/281622/posters/bdl.jpg",
+        "firstAired": "2015-04-27",
+        "year": "2015",
+        "overview": "Spies of the DGSE.",
+        "genres": [{ "id": 3, "name": "Drama" }, { "id": 4, "name": "Thriller" }, { "id": 5, "name": "Espionage" }]
+      }
+    }
+  },
+  "https://api4.thetvdb.com/v4/series/281622/translations/fra": {
+    "json": { "status": "success", "data": { "name": "Le Bureau des légendes", "overview": "<p>Les agents de la DGSE.</p>", "language": "fra" } }
+  },
+  "https://api4.thetvdb.com/v4/series/300/extended?short=true": {
+    "json": { "data": { "id": 300, "name": "Sans traduction", "year": "2020", "overview": "Original.", "genres": [] } }
+  }
+}

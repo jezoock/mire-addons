@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "TheTVDB",
+      "description": "Info and posters for series from the TheTVDB catalogue, in your language when it exists. Needs a TheTVDB API key (your own)."
+    },
+    "settings": {
+      "key": {
+        "label": "TheTVDB API key",
+        "help": "Ask for an API key on thetvdb.com (“API” page), then paste it here."
+      },
+      "pin": {
+        "label": "PIN (optional)",
+        "help": "Only if your key asks for one (a key tied to a subscription). Otherwise leave it empty."
+      },
+      "language": {
+        "label": "Language of the info",
+        "help": "“auto”: Mire's language. Otherwise a code such as fra, eng or fr-FR. Without a translation, the info stays in its original language."
+      }
+    },
+    "tvdb": {
+      "skipped": "series (no TheTVDB key)",
+      "noKey": "Add a TheTVDB key in the TheTVDB plugin settings to look up series.",
+      "keyRefused": "TheTVDB key refused. Check the key (and the PIN, if one is asked for) in the TheTVDB plugin settings.",
+      "unreachable": "Can't reach the TheTVDB catalogue. Check your internet connection.",
+      "busy": "TheTVDB is receiving too many requests right now. Try again in a moment.",
+      "status": "TheTVDB responded with code {status}.",
+      "series": "Series"
+    }
+  }
+}
