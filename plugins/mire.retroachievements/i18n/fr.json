@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "RetroAchievements",
+      "description": "Les succès de vos jeux de console et votre progression, avec l’image du jeu, depuis RetroAchievements. Demande votre compte RetroAchievements : nom d’utilisateur et clé d’API web, à saisir dans les réglages."
+    },
+    "settings": {
+      "username": {
+        "label": "Nom d’utilisateur RetroAchievements",
+        "help": "Le nom de votre compte sur retroachievements.org (gratuit)."
+      },
+      "apiKey": {
+        "label": "Clé d’API web RetroAchievements",
+        "help": "Sur retroachievements.org, ouvrez « Settings » (réglages du compte) : la clé se trouve dans la section « Keys »."
+      }
+    },
+    "retroachievements": {
+      "skipped": "jeux (compte RetroAchievements absent)",
+      "noKey": "Ajoutez votre nom d’utilisateur et votre clé d’API web RetroAchievements dans les réglages du plugin RetroAchievements pour chercher les succès.",
+      "keyRefused": "Compte RetroAchievements refusé. Vérifiez le nom d’utilisateur et la clé d’API web dans les réglages du plugin RetroAchievements.",
+      "unreachable": "RetroAchievements est injoignable. Vérifiez la connexion Internet.",
+      "busy": "RetroAchievements reçoit trop de demandes. Réessayez dans un moment.",
+      "status": "RetroAchievements a répondu avec le code {status}.",
+      "unknownSystemConfig": "Système de la console inconnu : ajoutez « system » dans sa configuration.",
+      "unknownSystem": "Système de la console inconnu : indiquez-le avec « Modifier la console ».",
+      "summary": "Succès : {count} ({points} points).",
+      "progress": "Votre progression : {earned} sur {count} ({percent} %), {earnedPoints} points sur {points}.",
+      "hardcore": "Débloqués en mode hardcore : {hardcore}.",
+      "none": "Aucun succès débloqué pour l’instant.",
+      "complete": "Tous les succès sont débloqués. Bravo !",
+      "todo": "À débloquer : {list}.",
+      "candidate": "{console}, {count} succès"
+    }
+  }
+}
