@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "fanart.tv",
+      "description": "Affiches et images de fond des films et séries, depuis fanart.tv, dans votre langue quand elle existe. Demande une clé d’API fanart.tv (la vôtre) ; retrouve le film ou la série par Wikidata."
+    },
+    "settings": {
+      "key": {
+        "label": "Clé d’API fanart.tv",
+        "help": "Créez un compte gratuit sur fanart.tv, puis copiez la clé d’API de la page de votre profil et collez-la ici."
+      },
+      "language": {
+        "label": "Langue des affiches",
+        "help": "« auto » : la langue de Mire. Sinon un code de langue comme fr ou en. Sans affiche dans cette langue, l’anglaise ou une affiche sans texte est choisie."
+      }
+    },
+    "fanart": {
+      "skipped": "films et séries (clé fanart.tv absente)",
+      "noKey": "Ajoutez une clé fanart.tv dans les réglages du plugin fanart.tv pour chercher les images des films et séries.",
+      "keyRefused": "Clé fanart.tv refusée. Vérifiez la clé dans les réglages du plugin fanart.tv.",
+      "unreachable": "fanart.tv est injoignable. Vérifiez la connexion Internet.",
+      "wikidata": "Wikidata, qui sert à retrouver le film ou la série pour fanart.tv, est injoignable. Vérifiez la connexion Internet.",
+      "busy": "fanart.tv ou Wikidata reçoit trop de demandes pour le moment. Réessayez dans quelques instants.",
+      "status": "fanart.tv ou Wikidata a répondu avec le code {status}.",
+      "series": "Série",
+      "movie": "Film"
+    }
+  }
+}

@@ -1,0 +1,879 @@
+{
+  "_comment": "Réponses écrites d'après le format documenté de l'API v3 de fanart.tv et de celle de Wikidata (wbsearchentities, wbgetentities) : réseau fermé à la rédaction, rien n'a été enregistré en direct. Clés : adresse exacte de la requête, la clé de l'utilisateur remplacée par CLE. Les numéros Q90000000 et suivants sont inventés.",
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=The+Matrix&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "search": [
+        {
+          "id": "Q83495",
+          "label": "Matrix",
+          "description": "film de 1999"
+        },
+        {
+          "id": "Q90000001",
+          "label": "The Matrix",
+          "description": "jeu vidéo"
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q83495%7CQ90000001&props=claims%7Clabels&languages=fr%7Cen&format=json": {
+    "json": {
+      "entities": {
+        "Q83495": {
+          "id": "Q83495",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Matrix"
+            },
+            "en": {
+              "language": "en",
+              "value": "The Matrix"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q11424"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P345": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "tt0133093"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P4947": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "603"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P577": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1999-03-31T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              },
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1999-06-23T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          }
+        },
+        "Q90000001": {
+          "id": "Q90000001",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "The Matrix"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q7889"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://webservice.fanart.tv/v3/movies/603?api_key=CLE": {
+    "json": {
+      "name": "The Matrix",
+      "tmdb_id": "603",
+      "imdb_id": "tt0133093",
+      "movieposter": [
+        {
+          "id": "1082008443",
+          "url": "http://assets.fanart.tv/fanart/movies/603/movieposter/matrix-en.jpg",
+          "lang": "en",
+          "likes": "3"
+        },
+        {
+          "id": "1386985266",
+          "url": "http://assets.fanart.tv/fanart/movies/603/movieposter/matrix-fr-a.jpg",
+          "lang": "fr",
+          "likes": "2"
+        },
+        {
+          "id": "1387908787",
+          "url": "http://assets.fanart.tv/fanart/movies/603/movieposter/matrix-fr-b.jpg",
+          "lang": "fr",
+          "likes": "7"
+        },
+        {
+          "id": "202719344",
+          "url": "http://assets.fanart.tv/fanart/movies/603/movieposter/matrix-sans-texte.jpg",
+          "lang": "00",
+          "likes": "12"
+        },
+        {
+          "id": "x",
+          "url": "https://exemple.org/pirate.jpg",
+          "lang": "fr",
+          "likes": "99"
+        }
+      ],
+      "moviebackground": [
+        {
+          "id": "1576449942",
+          "url": "http://assets.fanart.tv/fanart/movies/603/moviebackground/matrix-fond-en.jpg",
+          "lang": "en",
+          "likes": "9"
+        },
+        {
+          "id": "1238257586",
+          "url": "http://assets.fanart.tv/fanart/movies/603/moviebackground/matrix-fond.jpg",
+          "lang": "",
+          "likes": "5"
+        },
+        {
+          "id": "177293079",
+          "url": "http://assets.fanart.tv/fanart/movies/603/moviebackground/matrix-fond-2.jpg",
+          "lang": "",
+          "likes": "1"
+        }
+      ],
+      "hdmovielogo": [
+        {
+          "id": "1787288345",
+          "url": "http://assets.fanart.tv/fanart/movies/603/hdmovielogo/matrix-logo.png",
+          "lang": "en",
+          "likes": "1"
+        }
+      ]
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=The+Matrix&language=en&uselang=en&type=item&limit=10&format=json": {
+    "json": {
+      "search": [
+        {
+          "id": "Q83495",
+          "label": "The Matrix",
+          "description": "1999 film"
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q83495&props=claims%7Clabels&languages=en&format=json": {
+    "json": {
+      "entities": {
+        "Q83495": {
+          "id": "Q83495",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Matrix"
+            },
+            "en": {
+              "language": "en",
+              "value": "The Matrix"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q11424"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P345": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "tt0133093"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P4947": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "603"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P577": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1999-03-31T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              },
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1999-06-23T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Breaking+Bad&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "search": [
+        {
+          "id": "Q1079",
+          "label": "Breaking Bad",
+          "description": "série télévisée américaine"
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1079&props=claims%7Clabels&languages=fr%7Cen&format=json": {
+    "json": {
+      "entities": {
+        "Q1079": {
+          "id": "Q1079",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Breaking Bad"
+            },
+            "en": {
+              "language": "en",
+              "value": "Breaking Bad"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q5398426"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P4835": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "81189"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P4983": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "1396"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P580": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2008-01-20T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://webservice.fanart.tv/v3/tv/81189?api_key=CLE": {
+    "json": {
+      "name": "Breaking Bad",
+      "thetvdb_id": "81189",
+      "tvposter": [
+        {
+          "id": "36492667",
+          "url": "http://assets.fanart.tv/fanart/tv/81189/tvposter/bb-en.jpg",
+          "lang": "en",
+          "likes": "4"
+        },
+        {
+          "id": "1310694778",
+          "url": "http://assets.fanart.tv/fanart/tv/81189/tvposter/bb-sans-texte.jpg",
+          "lang": "00",
+          "likes": "1"
+        }
+      ],
+      "showbackground": [
+        {
+          "id": "1856960375",
+          "url": "http://assets.fanart.tv/fanart/tv/81189/showbackground/bb-fond.jpg",
+          "lang": "",
+          "likes": "2",
+          "season": "all"
+        }
+      ]
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Film+Imdb&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "search": [
+        {
+          "id": "Q90000050",
+          "label": "Film Imdb",
+          "description": "film"
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q90000050&props=claims%7Clabels&languages=fr%7Cen&format=json": {
+    "json": {
+      "entities": {
+        "Q90000050": {
+          "id": "Q90000050",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Film Imdb"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q11424"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P345": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "tt0000050"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P577": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2001-01-01T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://webservice.fanart.tv/v3/movies/tt0000050?api_key=CLE": {
+    "json": {
+      "name": "Film Imdb",
+      "movieposter": [
+        {
+          "id": "972775928",
+          "url": "http://assets.fanart.tv/fanart/movies/tt0000050/movieposter/p.jpg",
+          "lang": "en",
+          "likes": "1"
+        }
+      ]
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Film+Double&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "search": [
+        {
+          "id": "Q90000051",
+          "label": "Film Double",
+          "description": "film"
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q90000051&props=claims%7Clabels&languages=fr%7Cen&format=json": {
+    "json": {
+      "entities": {
+        "Q90000051": {
+          "id": "Q90000051",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Film Double"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q11424"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P4947": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "90001"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P345": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "tt0000051"
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://webservice.fanart.tv/v3/movies/tt0000051?api_key=CLE": {
+    "json": {
+      "name": "Film Double",
+      "moviebackground": [
+        {
+          "id": "1281962532",
+          "url": "http://assets.fanart.tv/fanart/movies/tt0000051/moviebackground/b.jpg",
+          "lang": "",
+          "likes": "1"
+        }
+      ]
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Serie+Sans+Tvdb&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "search": [
+        {
+          "id": "Q90000060",
+          "label": "Serie Sans Tvdb",
+          "description": "série"
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Serie+Sans+Tvdb&language=en&uselang=en&type=item&limit=10&format=json": {
+    "json": {
+      "search": [],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q90000060&props=claims%7Clabels&languages=fr%7Cen&format=json": {
+    "json": {
+      "entities": {
+        "Q90000060": {
+          "id": "Q90000060",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Serie Sans Tvdb"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q5398426"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P4983": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "555"
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Film+Vide&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "search": [
+        {
+          "id": "Q90000070",
+          "label": "Film Vide",
+          "description": "film"
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q90000070&props=claims%7Clabels&languages=fr%7Cen&format=json": {
+    "json": {
+      "entities": {
+        "Q90000070": {
+          "id": "Q90000070",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Film Vide"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q11424"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P4947": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "604"
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://webservice.fanart.tv/v3/movies/604?api_key=CLE": {
+    "json": {
+      "name": "Film Vide",
+      "hdmovielogo": [
+        {
+          "id": "1378165405",
+          "url": "http://assets.fanart.tv/fanart/movies/604/hdmovielogo/l.png",
+          "lang": "en",
+          "likes": "1"
+        }
+      ]
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Seven+Samurai&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "search": [],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Seven+Samurai&language=en&uselang=en&type=item&limit=10&format=json": {
+    "json": {
+      "search": [
+        {
+          "id": "Q2058",
+          "label": "Seven Samurai",
+          "description": "1954 film"
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q2058&props=claims%7Clabels&languages=fr%7Cen&format=json": {
+    "json": {
+      "entities": {
+        "Q2058": {
+          "id": "Q2058",
+          "labels": {
+            "en": {
+              "language": "en",
+              "value": "Seven Samurai"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q11424"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P4947": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "346"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P577": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1954-04-26T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          }
+        }
+      },
+      "success": 1
+    }
+  },
+  "https://webservice.fanart.tv/v3/movies/346?api_key=CLE": {
+    "json": {
+      "name": "Seven Samurai",
+      "movieposter": [
+        {
+          "id": "1257110820",
+          "url": "http://assets.fanart.tv/fanart/movies/346/movieposter/ss.jpg",
+          "lang": "en",
+          "likes": "2"
+        }
+      ]
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=matrix&language=fr&uselang=fr&type=item&limit=10&format=json": {
+    "json": {
+      "search": [
+        {
+          "id": "Q83495",
+          "label": "Matrix",
+          "description": "film de 1999"
+        }
+      ],
+      "success": 1
+    }
+  },
+  "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q83495&props=claims%7Clabels&languages=fr%7Cen&format=json": {
+    "json": {
+      "entities": {
+        "Q83495": {
+          "id": "Q83495",
+          "labels": {
+            "fr": {
+              "language": "fr",
+              "value": "Matrix"
+            },
+            "en": {
+              "language": "en",
+              "value": "The Matrix"
+            }
+          },
+          "claims": {
+            "P31": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q11424"
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P345": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "tt0133093"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P4947": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": "603"
+                  }
+                },
+                "rank": "normal"
+              }
+            ],
+            "P577": [
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1999-03-31T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              },
+              {
+                "mainsnak": {
+                  "snaktype": "value",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1999-06-23T00:00:00Z",
+                      "precision": 11
+                    }
+                  }
+                },
+                "rank": "normal"
+              }
+            ]
+          }
+        }
+      },
+      "success": 1
+    }
+  }
+}
