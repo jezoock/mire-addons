@@ -1,0 +1,11 @@
+{
+  "name": "TF1+",
+  "url": "https://www.tf1.fr",
+  "color": "#0D1B2A",
+  "providers": [
+    "tf1+",
+    "tf1 plus",
+    "tf1"
+  ],
+  "category": "video"
+}

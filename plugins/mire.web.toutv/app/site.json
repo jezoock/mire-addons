@@ -1,0 +1,11 @@
+{
+  "name": "ICI TOU.TV",
+  "url": "https://ici.tou.tv",
+  "color": "#FF5C00",
+  "providers": [
+    "ici tou.tv",
+    "tou.tv",
+    "ici tou tv"
+  ],
+  "category": "video"
+}

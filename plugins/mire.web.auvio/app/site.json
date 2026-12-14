@@ -1,0 +1,10 @@
+{
+  "name": "Auvio",
+  "url": "https://auvio.rtbf.be",
+  "color": "#00B2A9",
+  "providers": [
+    "auvio",
+    "rtbf auvio"
+  ],
+  "category": "video"
+}
