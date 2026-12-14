@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Thème Salon",
+      "description": "Un affichage pensé pour la télé et la manette : grands éléments, texte très lisible de loin, anneau de sélection épais."
+    },
+    "themes": {
+      "salon": {
+        "name": "Salon",
+        "description": "Grands éléments en rangées, très lisible de loin, pour la télé et la manette."
+      }
+    },
+    "palettes": {
+      "salon": {
+        "name": "Salon"
+      }
+    }
+  }
+}

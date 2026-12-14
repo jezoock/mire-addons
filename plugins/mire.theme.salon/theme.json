@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "salon",
+  "name": {
+    "key": "themes.salon.name"
+  },
+  "description": {
+    "key": "themes.salon.description"
+  },
+  "palette": "salon",
+  "fonts": {
+    "body": {
+      "family": "Verdana, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif"
+    },
+    "heading": {
+      "family": "Verdana, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif"
+    }
+  },
+  "menu": {
+    "position": "left"
+  },
+  "home": {
+    "layout": "rows"
+  },
+  "page": {
+    "layout": "rows",
+    "card": "auto",
+    "size": "l",
+    "background": "backdrop"
+  }
+}

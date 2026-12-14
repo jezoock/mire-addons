@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Compact list theme",
+      "description": "Tight lines on a plain background: as many items as possible on screen, to browse a large library quickly."
+    },
+    "themes": {
+      "compact": {
+        "name": "Compact list",
+        "description": "Tight lines, many items on screen."
+      }
+    },
+    "palettes": {
+      "compact": {
+        "name": "Compact list"
+      }
+    }
+  }
+}

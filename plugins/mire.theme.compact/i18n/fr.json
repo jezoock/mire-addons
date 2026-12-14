@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Thème Liste compacte",
+      "description": "Des lignes serrées sur un fond sobre : le plus d’éléments possible à l’écran, pour parcourir vite une grande bibliothèque."
+    },
+    "themes": {
+      "compact": {
+        "name": "Liste compacte",
+        "description": "Lignes serrées, beaucoup d’éléments à l’écran."
+      }
+    },
+    "palettes": {
+      "compact": {
+        "name": "Liste compacte"
+      }
+    }
+  }
+}

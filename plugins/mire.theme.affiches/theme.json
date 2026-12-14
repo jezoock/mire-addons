@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "affiches",
+  "name": {
+    "key": "themes.affiches.name"
+  },
+  "description": {
+    "key": "themes.affiches.description"
+  },
+  "palette": "affiches",
+  "fonts": {
+    "body": {
+      "family": "'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    },
+    "heading": {
+      "family": "Bahnschrift, 'DIN Alternate', 'Arial Narrow', 'Helvetica Neue', sans-serif"
+    }
+  },
+  "menu": {
+    "position": "top"
+  },
+  "home": {
+    "layout": "grid"
+  },
+  "page": {
+    "layout": "grid",
+    "card": "poster",
+    "size": "l",
+    "background": "none"
+  }
+}

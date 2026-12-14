@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Living room theme",
+      "description": "A look made for the TV and the gamepad: large items, text that is easy to read from a distance, thick selection ring."
+    },
+    "themes": {
+      "salon": {
+        "name": "Living room",
+        "description": "Large items in rows, easy to read from a distance, for the TV and the gamepad."
+      }
+    },
+    "palettes": {
+      "salon": {
+        "name": "Living room"
+      }
+    }
+  }
+}
