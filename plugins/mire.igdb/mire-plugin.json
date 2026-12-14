@@ -1,0 +1,37 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.igdb",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "rom",
+        "main": "src/metadata-rom.mjs",
+        "kinds": ["rom"]
+      },
+      {
+        "id": "pc",
+        "main": "src/metadata-pc.mjs",
+        "kinds": ["pc"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["id.twitch.tv", "api.igdb.com", "images.igdb.com"]
+  },
+  "settings": [
+    {
+      "key": "clientId",
+      "type": "text"
+    },
+    {
+      "key": "clientSecret",
+      "type": "secret"
+    }
+  ],
+  "i18n": "i18n/"
+}

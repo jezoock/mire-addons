@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "IGDB",
+      "description": "Infos, jaquettes et images de fond de vos jeux (console et PC), depuis la base IGDB. Demande une application Twitch gratuite : son identifiant et son secret se saisissent dans les réglages."
+    },
+    "settings": {
+      "clientId": {
+        "label": "Identifiant de l’application Twitch",
+        "help": "Créez une application sur dev.twitch.tv/console (catégorie « Application Integration »), puis copiez son « Identifiant client »."
+      },
+      "clientSecret": {
+        "label": "Secret de l’application Twitch",
+        "help": "Dans la même application, « Nouveau secret ». Il n’est gardé que dans ce réglage et n’est envoyé qu’à Twitch pour obtenir un jeton."
+      }
+    },
+    "igdb": {
+      "skipped": "jeux (identifiants IGDB absents)",
+      "noKey": "Ajoutez l’identifiant et le secret de votre application Twitch dans les réglages du plugin IGDB pour chercher les jeux.",
+      "keyRefused": "Identifiant ou secret Twitch refusé. Vérifiez-les dans les réglages du plugin IGDB.",
+      "unreachable": "IGDB est injoignable. Vérifiez la connexion Internet.",
+      "busy": "IGDB reçoit trop de demandes. Réessayez dans un moment.",
+      "status": "IGDB a répondu avec le code {status}.",
+      "genres": {
+        "pointAndClick": "Pointer et cliquer",
+        "fighting": "Combat",
+        "shooter": "Tir",
+        "music": "Musique",
+        "platform": "Plateformes",
+        "puzzle": "Réflexion",
+        "racing": "Course",
+        "rts": "Stratégie en temps réel",
+        "rpg": "Jeu de rôle",
+        "simulator": "Simulation",
+        "sport": "Sport",
+        "strategy": "Stratégie",
+        "tbs": "Stratégie au tour par tour",
+        "tactical": "Tactique",
+        "hackAndSlash": "Beat’em up",
+        "quiz": "Quiz",
+        "pinball": "Flipper",
+        "adventure": "Aventure",
+        "indie": "Indépendant",
+        "arcade": "Arcade",
+        "visualNovel": "Roman visuel",
+        "cardAndBoard": "Cartes et plateau",
+        "moba": "MOBA"
+      }
+    }
+  }
+}

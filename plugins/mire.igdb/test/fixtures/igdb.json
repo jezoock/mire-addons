@@ -1,0 +1,43 @@
+{
+  "_note": "Réponses de l'API IGDB v4 et de id.twitch.tv au format de leur documentation (api-docs.igdb.com), écrites à la main : les tests ne joignent jamais le vrai service. Aucun jeton ni secret réel : valeurs d'essai évidentes.",
+  "token": { "access_token": "jeton-d-essai-1", "expires_in": 5011271, "token_type": "bearer" },
+  "tokenRenewed": { "access_token": "jeton-d-essai-2", "expires_in": 5011271, "token_type": "bearer" },
+  "zelda": [
+    {
+      "id": 1025,
+      "name": "The Legend of Zelda: A Link to the Past",
+      "first_release_date": 690768000,
+      "summary": "Link must rescue the princess and save Hyrule.",
+      "genres": [{ "id": 31, "name": "Adventure" }, { "id": 12, "name": "Role-playing (RPG)" }, { "id": 4, "name": "Fighting" }],
+      "platforms": [{ "id": 19, "abbreviation": "SNES" }, { "id": 37, "abbreviation": "3DS" }],
+      "cover": { "id": 87, "image_id": "co1nsb" },
+      "artworks": [{ "id": 5, "image_id": "ar2abc" }],
+      "screenshots": [{ "id": 9, "image_id": "sc3def" }]
+    },
+    {
+      "id": 2000,
+      "name": "The Legend of Zelda: A Link to the Past & Four Swords",
+      "first_release_date": 1253232000,
+      "summary": "Compilation.",
+      "genres": [{ "id": 31, "name": "Adventure" }],
+      "platforms": [{ "id": 24, "abbreviation": "GBA" }],
+      "cover": { "id": 88, "image_id": "co1nsc" }
+    }
+  ],
+  "tetris": [
+    {
+      "id": 7,
+      "name": "Tetris",
+      "first_release_date": 614476800,
+      "genres": [{ "id": 9, "name": "Puzzle" }],
+      "platforms": [{ "id": 33, "abbreviation": "GB" }],
+      "screenshots": [{ "id": 11, "image_id": "sc9xyz" }]
+    }
+  ],
+  "autre": [
+    { "id": 99, "name": "Un tout autre jeu", "cover": { "id": 1, "image_id": "co9zzz" } }
+  ],
+  "sansImage": [
+    { "id": 100, "name": "Jeu vide" }
+  ]
+}
