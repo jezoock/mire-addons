@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Pluto TV",
+      "description": "Pluto TV dans Streaming : ouvre le site de télévision et de films gratuits dans Mire et le propose dans « Où regarder ». Aucun compte n’est nécessaire."
+    }
+  }
+}

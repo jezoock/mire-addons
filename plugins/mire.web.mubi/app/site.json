@@ -1,0 +1,7 @@
+{
+  "name": "MUBI",
+  "url": "https://mubi.com",
+  "color": "#2B2B2B",
+  "providers": ["mubi"],
+  "category": "video"
+}

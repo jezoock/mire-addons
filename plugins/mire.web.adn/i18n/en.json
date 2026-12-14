@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "ADN",
+      "description": "ADN in Streaming: opens the anime site inside Mire and offers it in “Where to watch”. A free account or a subscription may be needed to watch."
+    }
+  }
+}

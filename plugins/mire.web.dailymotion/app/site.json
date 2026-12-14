@@ -1,0 +1,7 @@
+{
+  "name": "Dailymotion",
+  "url": "https://www.dailymotion.com",
+  "color": "#0066DC",
+  "providers": ["dailymotion"],
+  "category": "video"
+}

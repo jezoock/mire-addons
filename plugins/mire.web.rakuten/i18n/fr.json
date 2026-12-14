@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Rakuten TV",
+      "description": "Rakuten TV dans Streaming : ouvre le site dans Mire (films et séries, certains gratuits avec publicités, d’autres à louer ou à acheter) et le propose dans « Où regarder ». Un compte est nécessaire pour louer ou acheter."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Pluto TV",
+      "description": "Pluto TV in Streaming: opens the free TV and film site inside Mire and offers it in “Where to watch”. No account needed."
+    }
+  }
+}
