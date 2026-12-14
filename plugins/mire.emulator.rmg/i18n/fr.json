@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Rosalie's Mupen GUI",
+      "description": "Rosalie's Mupen GUI dans la boutique de Mire : installation depuis sa page GitHub officielle et console Nintendo 64. Windows seulement pour l'instant. Mire ne fournit aucun BIOS, firmware ni clé."
+    },
+    "apps": {
+      "rmg": {
+        "name": "Rosalie's Mupen GUI",
+        "description": "Nintendo 64.",
+        "bios": "Aucun BIOS pour les jeux Nintendo 64. Le 64DD (facultatif) demande ses propres fichiers IPL, à indiquer dans RMG ; Mire n'en fournit aucun."
+      }
+    }
+  }
+}

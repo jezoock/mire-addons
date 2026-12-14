@@ -1,0 +1,49 @@
+{
+  "kind": "emulator",
+  "site": "https://mgba.io",
+  "source": {
+    "github": "mgba-emu/mgba",
+    "files": {
+      "windows": "mGBA-*-win64.7z"
+    }
+  },
+  "program": {
+    "windows": "mGBA.exe"
+  },
+  "args": [
+    "-f",
+    "{rom}"
+  ],
+  "consoles": [
+    {
+      "id": "gb",
+      "libretro": "Nintendo - Game Boy",
+      "folder": "Game Boy",
+      "extensions": [
+        ".gb",
+        ".zip",
+        ".7z"
+      ]
+    },
+    {
+      "id": "gbc",
+      "libretro": "Nintendo - Game Boy Color",
+      "folder": "Game Boy Color",
+      "extensions": [
+        ".gbc",
+        ".zip",
+        ".7z"
+      ]
+    },
+    {
+      "id": "gba",
+      "libretro": "Nintendo - Game Boy Advance",
+      "folder": "Game Boy Advance",
+      "extensions": [
+        ".gba",
+        ".zip",
+        ".7z"
+      ]
+    }
+  ]
+}

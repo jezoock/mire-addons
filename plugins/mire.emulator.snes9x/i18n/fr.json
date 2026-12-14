@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Snes9x",
+      "description": "Snes9x dans la boutique de Mire : installation depuis sa page GitHub officielle et console Super Nintendo. Windows seulement pour l'instant. Mire ne fournit aucun BIOS, firmware ni clé."
+    },
+    "apps": {
+      "snes9x": {
+        "name": "Snes9x",
+        "description": "Super Nintendo.",
+        "bios": "Aucun BIOS pour la plupart des jeux. Quelques jeux (puces DSP, ST010…) demandent des fichiers de puce à placer dans le dossier BIOS de Snes9x ; Mire n'en fournit aucun."
+      }
+    }
+  }
+}
