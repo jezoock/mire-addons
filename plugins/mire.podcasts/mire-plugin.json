@@ -1,0 +1,58 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.podcasts",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "sources": [
+      {
+        "id": "svc-podcasts",
+        "main": "src/feeds.mjs",
+        "tags": ["podcast"],
+        "infos": {
+          "published": { "type": "text", "searchable": false },
+          "duration": { "type": "number" }
+        }
+      },
+      {
+        "id": "svc-podcasts-annuaire",
+        "main": "src/directory.mjs",
+        "tags": ["podcast"],
+        "infos": {
+          "published": { "type": "text", "searchable": false },
+          "duration": { "type": "number" }
+        }
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["itunes.apple.com"]
+  },
+  "settings": [
+    {
+      "key": "shows",
+      "type": "list",
+      "default": []
+    },
+    {
+      "key": "country",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "episodes",
+      "type": "choice",
+      "default": "50",
+      "options": ["25", "50", "100", "200"]
+    },
+    {
+      "key": "secureOnly",
+      "type": "toggle",
+      "default": true
+    }
+  ],
+  "i18n": "i18n/"
+}

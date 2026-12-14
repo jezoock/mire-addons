@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Podcasts",
+      "description": "Abonnez-vous à vos podcasts et écoutez leurs épisodes. Ajoutez l’adresse du flux (RSS) d’un podcast à votre bibliothèque, ou suivez un podcast par son nom grâce à l’annuaire gratuit d’Apple Podcasts. Aucun compte ni clé nécessaire. Les épisodes s’écoutent en ligne ; les télécharger pour les écouter hors connexion n’est pas encore possible."
+    },
+    "source": {
+      "name": "Podcasts",
+      "status": "le serveur du flux a répondu avec le code {status}",
+      "unreachable": "flux injoignable",
+      "elsewhere": "le flux renvoie vers une autre adresse : ajoutez la nouvelle adresse du flux",
+      "notFeed": "cette adresse n’est pas un flux de podcast",
+      "tooBig": "le flux est trop gros pour être lu"
+    },
+    "tags": {
+      "podcast": "Podcast"
+    },
+    "infos": {
+      "published": "Date de parution",
+      "duration": "Durée (secondes)"
+    },
+    "settings": {
+      "shows": {
+        "label": "Podcasts à suivre",
+        "help": "Un par ligne : le nom du podcast (« Radiolab »), son lien Apple Podcasts ou son numéro, jusqu’à 10. Avec un nom, Mire prend le premier podcast trouvé : si ce n’est pas le bon, collez son lien Apple Podcasts. Pour un flux RSS, ajoutez plutôt son adresse à la bibliothèque (Ajouter une adresse)."
+      },
+      "country": {
+        "label": "Pays de l’annuaire",
+        "help": "Deux lettres (FR, BE, CA, US…). Vide : le pays de la langue de Mire."
+      },
+      "episodes": {
+        "label": "Épisodes par podcast",
+        "options": {
+          "25": "25",
+          "50": "50",
+          "100": "100",
+          "200": "200"
+        }
+      },
+      "secureOnly": {
+        "label": "Seulement les épisodes sécurisés",
+        "help": "Garde les épisodes dont l’adresse est en https. Désactivez pour lister aussi les autres."
+      }
+    }
+  }
+}

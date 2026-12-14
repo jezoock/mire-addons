@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Journal sonore</title>
+  <author><name>Collectif Écoute</name></author>
+  <logo>https://exemple.fr/journal/logo.png</logo>
+  <entry>
+    <title>Numéro 2</title>
+    <id>tag:exemple.fr,2026:n2</id>
+    <published>2026-12-05T08:00:00Z</published>
+    <summary>Le second numéro.</summary>
+    <link rel="alternate" href="https://exemple.fr/journal/n2"/>
+    <link rel="enclosure" type="audio/ogg" href="https://exemple.fr/journal/n2.ogg"/>
+  </entry>
+  <entry>
+    <title>Numéro 1</title>
+    <id>tag:exemple.fr,2026:n1</id>
+    <updated>2026-11-05T08:00:00Z</updated>
+    <link rel="enclosure" type="audio/ogg" href="https://exemple.fr/journal/n1.ogg"/>
+  </entry>
+</feed>
