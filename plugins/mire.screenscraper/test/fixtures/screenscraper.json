@@ -1,0 +1,613 @@
+{
+  "_note": "Réponses de l'API ScreenScraper v2 au format de sa documentation (api.screenscraper.fr), écrites à la main : les tests ne joignent jamais le vrai service. Aucun identifiant réel ; les « fuite » sont des valeurs d'essai pour vérifier qu'elles ne ressortent jamais.",
+  "zeldaSearch": {
+    "header": {
+      "APIversion": "2.0"
+    },
+    "response": {
+      "jeux": [
+        {
+          "id": "1002",
+          "noms": [
+            {
+              "region": "ss",
+              "text": "The Legend of Zelda: A Link to the Past & Four Swords"
+            }
+          ],
+          "systeme": {
+            "id": "12",
+            "text": "Game Boy Advance"
+          },
+          "synopsis": [
+            {
+              "langue": "en",
+              "text": "Compilation."
+            }
+          ],
+          "dates": [
+            {
+              "region": "wor",
+              "text": "2002"
+            }
+          ],
+          "medias": [
+            {
+              "type": "box-2D",
+              "parent": "jeu",
+              "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1002&media=box-2D(us)",
+              "format": "png",
+              "region": "us"
+            }
+          ]
+        },
+        {
+          "id": "1001",
+          "romid": "5",
+          "notgame": "false",
+          "noms": [
+            {
+              "region": "ss",
+              "text": "The Legend of Zelda: A Link to the Past"
+            },
+            {
+              "region": "jp",
+              "text": "Zelda no Densetsu: Kamigami no Triforce"
+            },
+            {
+              "region": "fr",
+              "text": "The Legend of Zelda : A Link to the Past (FR)"
+            }
+          ],
+          "systeme": {
+            "id": "4",
+            "text": "Super Nintendo"
+          },
+          "editeur": {
+            "id": "1",
+            "text": "Nintendo"
+          },
+          "developpeur": {
+            "id": "1",
+            "text": "Nintendo EAD"
+          },
+          "synopsis": [
+            {
+              "langue": "en",
+              "text": "Link must rescue the princess and save Hyrule."
+            },
+            {
+              "langue": "fr",
+              "text": "Link doit sauver la princesse et Hyrule."
+            }
+          ],
+          "dates": [
+            {
+              "region": "jp",
+              "text": "1991-11-21"
+            },
+            {
+              "region": "eu",
+              "text": "1992-09-24"
+            },
+            {
+              "region": "us",
+              "text": "1992-04-13"
+            }
+          ],
+          "genres": [
+            {
+              "id": "1",
+              "nomgenre_fr": "Aventure",
+              "nomgenre_en": "Adventure",
+              "noms": [
+                {
+                  "langue": "fr",
+                  "text": "Aventure"
+                },
+                {
+                  "langue": "en",
+                  "text": "Adventure"
+                }
+              ]
+            },
+            {
+              "id": "2",
+              "nomgenre_fr": "Action",
+              "nomgenre_en": "Action",
+              "noms": [
+                {
+                  "langue": "fr",
+                  "text": "Action"
+                },
+                {
+                  "langue": "en",
+                  "text": "Action"
+                }
+              ]
+            },
+            {
+              "id": "3",
+              "nomgenre_fr": "Jeu de rôle",
+              "nomgenre_en": "Role-Playing",
+              "noms": [
+                {
+                  "langue": "fr",
+                  "text": "Jeu de rôle"
+                },
+                {
+                  "langue": "en",
+                  "text": "Role-Playing"
+                }
+              ]
+            }
+          ],
+          "medias": [
+            {
+              "type": "box-2D",
+              "parent": "jeu",
+              "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=box-2D(jp)",
+              "format": "png",
+              "region": "jp"
+            },
+            {
+              "type": "box-2D",
+              "parent": "jeu",
+              "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=box-2D(us)",
+              "format": "png",
+              "region": "us"
+            },
+            {
+              "type": "box-2D",
+              "parent": "jeu",
+              "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=box-2D(eu)",
+              "format": "png",
+              "region": "eu"
+            },
+            {
+              "type": "box-3D",
+              "parent": "jeu",
+              "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=box-3D(us)",
+              "format": "png",
+              "region": "us"
+            },
+            {
+              "type": "ss",
+              "parent": "jeu",
+              "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=ss(wor)",
+              "format": "png",
+              "region": "wor"
+            },
+            {
+              "type": "fanart",
+              "parent": "jeu",
+              "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=fanart",
+              "format": "png"
+            },
+            {
+              "type": "video",
+              "parent": "jeu",
+              "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=video(wor)",
+              "format": "mp4",
+              "region": "wor"
+            },
+            {
+              "type": "manuel",
+              "parent": "jeu",
+              "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=manuel(fr)",
+              "format": "pdf",
+              "region": "fr"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zeldaInfos": {
+    "header": {
+      "APIversion": "2.0"
+    },
+    "response": {
+      "jeu": {
+        "id": "1001",
+        "romid": "5",
+        "notgame": "false",
+        "noms": [
+          {
+            "region": "ss",
+            "text": "The Legend of Zelda: A Link to the Past"
+          },
+          {
+            "region": "jp",
+            "text": "Zelda no Densetsu: Kamigami no Triforce"
+          },
+          {
+            "region": "fr",
+            "text": "The Legend of Zelda : A Link to the Past (FR)"
+          }
+        ],
+        "systeme": {
+          "id": "4",
+          "text": "Super Nintendo"
+        },
+        "editeur": {
+          "id": "1",
+          "text": "Nintendo"
+        },
+        "developpeur": {
+          "id": "1",
+          "text": "Nintendo EAD"
+        },
+        "synopsis": [
+          {
+            "langue": "en",
+            "text": "Link must rescue the princess and save Hyrule."
+          },
+          {
+            "langue": "fr",
+            "text": "Link doit sauver la princesse et Hyrule."
+          }
+        ],
+        "dates": [
+          {
+            "region": "jp",
+            "text": "1991-11-21"
+          },
+          {
+            "region": "eu",
+            "text": "1992-09-24"
+          },
+          {
+            "region": "us",
+            "text": "1992-04-13"
+          }
+        ],
+        "genres": [
+          {
+            "id": "1",
+            "nomgenre_fr": "Aventure",
+            "nomgenre_en": "Adventure",
+            "noms": [
+              {
+                "langue": "fr",
+                "text": "Aventure"
+              },
+              {
+                "langue": "en",
+                "text": "Adventure"
+              }
+            ]
+          },
+          {
+            "id": "2",
+            "nomgenre_fr": "Action",
+            "nomgenre_en": "Action",
+            "noms": [
+              {
+                "langue": "fr",
+                "text": "Action"
+              },
+              {
+                "langue": "en",
+                "text": "Action"
+              }
+            ]
+          },
+          {
+            "id": "3",
+            "nomgenre_fr": "Jeu de rôle",
+            "nomgenre_en": "Role-Playing",
+            "noms": [
+              {
+                "langue": "fr",
+                "text": "Jeu de rôle"
+              },
+              {
+                "langue": "en",
+                "text": "Role-Playing"
+              }
+            ]
+          }
+        ],
+        "medias": [
+          {
+            "type": "box-2D",
+            "parent": "jeu",
+            "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=box-2D(jp)",
+            "format": "png",
+            "region": "jp"
+          },
+          {
+            "type": "box-2D",
+            "parent": "jeu",
+            "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=box-2D(us)",
+            "format": "png",
+            "region": "us"
+          },
+          {
+            "type": "box-2D",
+            "parent": "jeu",
+            "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=box-2D(eu)",
+            "format": "png",
+            "region": "eu"
+          },
+          {
+            "type": "box-3D",
+            "parent": "jeu",
+            "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=box-3D(us)",
+            "format": "png",
+            "region": "us"
+          },
+          {
+            "type": "ss",
+            "parent": "jeu",
+            "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=ss(wor)",
+            "format": "png",
+            "region": "wor"
+          },
+          {
+            "type": "fanart",
+            "parent": "jeu",
+            "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=fanart",
+            "format": "png"
+          },
+          {
+            "type": "video",
+            "parent": "jeu",
+            "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=video(wor)",
+            "format": "mp4",
+            "region": "wor"
+          },
+          {
+            "type": "manuel",
+            "parent": "jeu",
+            "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1001&media=manuel(fr)",
+            "format": "pdf",
+            "region": "fr"
+          }
+        ]
+      }
+    }
+  },
+  "fourInfos": {
+    "header": {
+      "APIversion": "2.0"
+    },
+    "response": {
+      "jeu": {
+        "id": "1002",
+        "noms": [
+          {
+            "region": "ss",
+            "text": "The Legend of Zelda: A Link to the Past & Four Swords"
+          }
+        ],
+        "systeme": {
+          "id": "12",
+          "text": "Game Boy Advance"
+        },
+        "synopsis": [
+          {
+            "langue": "en",
+            "text": "Compilation."
+          }
+        ],
+        "dates": [
+          {
+            "region": "wor",
+            "text": "2002"
+          }
+        ],
+        "medias": [
+          {
+            "type": "box-2D",
+            "parent": "jeu",
+            "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=1002&media=box-2D(us)",
+            "format": "png",
+            "region": "us"
+          }
+        ]
+      }
+    }
+  },
+  "tetrisSearch": {
+    "header": {
+      "APIversion": "2.0"
+    },
+    "response": {
+      "jeux": [
+        {
+          "id": "2001",
+          "noms": [
+            {
+              "region": "wor",
+              "text": "Tetris"
+            }
+          ],
+          "systeme": {
+            "id": "9",
+            "text": "Game Boy"
+          },
+          "synopsis": [
+            {
+              "langue": "de",
+              "text": "Ein Blockspiel."
+            },
+            {
+              "langue": "en",
+              "text": "A block game."
+            }
+          ],
+          "dates": [
+            {
+              "region": "wor",
+              "text": "1989"
+            }
+          ],
+          "genres": [
+            {
+              "id": "9",
+              "nomgenre_en": "Puzzle"
+            }
+          ],
+          "medias": [
+            {
+              "type": "ss",
+              "parent": "jeu",
+              "url": "https://api.screenscraper.fr/api2/mediaJeu.php?devid=xxx&devpassword=yyy&softname=zzz&ssid=compte-fuite&sspassword=mdp-fuite&crc=&md5=&sha1=&systemeid=4&jeuid=2001&media=ss(wor)",
+              "format": "png",
+              "region": "wor"
+            },
+            {
+              "type": "box-2D",
+              "parent": "jeu",
+              "url": "https://exemple.org/tetris.png",
+              "format": "png",
+              "region": "wor"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "foreignSearch": {
+    "header": {
+      "APIversion": "2.0"
+    },
+    "response": {
+      "jeux": [
+        {
+          "id": "3001",
+          "noms": [
+            {
+              "region": "wor",
+              "text": "Jeu d'ailleurs"
+            }
+          ],
+          "systeme": {
+            "id": "3",
+            "text": "NES"
+          },
+          "medias": [
+            {
+              "type": "box-2D",
+              "parent": "jeu",
+              "url": "https://exemple.org/a.png",
+              "format": "png",
+              "region": "wor"
+            },
+            {
+              "type": "ss",
+              "parent": "jeu",
+              "url": "https://api.screenscraper.fr.exemple.org/a.png",
+              "format": "png",
+              "region": "wor"
+            },
+            {
+              "type": "fanart",
+              "parent": "jeu",
+              "url": "ftp://api.screenscraper.fr/a.png",
+              "format": "png"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "directSearch": {
+    "header": {
+      "APIversion": "2.0"
+    },
+    "response": {
+      "jeux": [
+        {
+          "id": "4001",
+          "noms": [
+            {
+              "region": "wor",
+              "text": "Image directe"
+            }
+          ],
+          "systeme": {
+            "id": "3",
+            "text": "NES"
+          },
+          "synopsis": [
+            {
+              "langue": "en",
+              "text": "Texte."
+            }
+          ],
+          "medias": [
+            {
+              "type": "box-2D",
+              "parent": "jeu",
+              "url": "http://www.screenscraper.fr/image.php?gameid=4001&media=box-2D&hd=0&region=wor&ssid=compte-fuite&sspassword=mdp-fuite&devid=d&devpassword=p",
+              "format": "png",
+              "region": "wor"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "videSearch": {
+    "header": {
+      "APIversion": "2.0"
+    },
+    "response": {
+      "jeux": [
+        {
+          "id": "5001",
+          "noms": [
+            {
+              "region": "wor",
+              "text": "Jeu vide"
+            }
+          ],
+          "systeme": {
+            "id": "3",
+            "text": "NES"
+          }
+        }
+      ]
+    }
+  },
+  "autreSearch": {
+    "header": {
+      "APIversion": "2.0"
+    },
+    "response": {
+      "jeux": [
+        {
+          "id": "6001",
+          "noms": [
+            {
+              "region": "wor",
+              "text": "Pac-Man"
+            }
+          ],
+          "systeme": {
+            "id": "3",
+            "text": "NES"
+          },
+          "synopsis": [
+            {
+              "langue": "en",
+              "text": "Gobble."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "empty": {
+    "header": {
+      "APIversion": "2.0"
+    },
+    "response": {
+      "jeux": [
+        {}
+      ]
+    }
+  }
+}

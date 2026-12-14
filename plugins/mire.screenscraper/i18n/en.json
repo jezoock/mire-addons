@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "ScreenScraper",
+      "description": "Info, covers and backgrounds for your retro games, from the ScreenScraper community database. Needs ScreenScraper developer credentials, entered in the settings (request them from the ScreenScraper team on their forum: Mire can’t provide them); a free ScreenScraper account is recommended: it allows more requests per day."
+    },
+    "settings": {
+      "login": {
+        "label": "ScreenScraper username",
+        "help": "Optional but recommended: the name of your free account on screenscraper.fr."
+      },
+      "password": {
+        "label": "ScreenScraper password",
+        "help": "The password of that account. It is only used to query ScreenScraper."
+      },
+      "devId": {
+        "label": "ScreenScraper developer ID",
+        "help": "Required: ScreenScraper refuses any request without developer credentials. Request them on the screenscraper.fr forum."
+      },
+      "devPassword": {
+        "label": "ScreenScraper developer password",
+        "help": "Provided with the developer ID."
+      }
+    },
+    "screenscraper": {
+      "skipped": "games (ScreenScraper developer credentials missing)",
+      "noDev": "Add the ScreenScraper developer credentials in the ScreenScraper plugin settings to look up games.",
+      "credentialsRefused": "ScreenScraper refused the credentials. Check them in the ScreenScraper plugin settings.",
+      "quota": "ScreenScraper: daily request limit reached. Try again tomorrow.",
+      "unreachable": "Can’t reach ScreenScraper. Check your internet connection.",
+      "busy": "ScreenScraper is receiving too many requests. Try again in a moment.",
+      "closed": "The ScreenScraper service is closed for now. Try again later.",
+      "status": "ScreenScraper responded with code {status}."
+    }
+  }
+}
