@@ -1,0 +1,16 @@
+{
+  "name": "mire.podcasts",
+  "private": true,
+  "description": "Podcasts : abonnement par flux RSS, recherche par nom (annuaire iTunes), écoute des épisodes en ligne",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "src/"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}

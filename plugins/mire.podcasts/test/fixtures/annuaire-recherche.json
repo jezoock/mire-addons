@@ -1,0 +1,7 @@
+{
+  "resultCount": 2,
+  "results": [
+    { "wrapperType": "track", "kind": "podcast", "collectionId": 1234567890, "collectionName": "Les Voix du Soir", "artistName": "Atelier Radio", "feedUrl": "https://exemple.fr/voix/flux.rss", "artworkUrl600": "https://is1-ssl.mzstatic.com/image/thumb/voix/600x600bb.jpg", "primaryGenreName": "Société et culture", "genres": ["Société et culture", "Podcasts"] },
+    { "wrapperType": "track", "kind": "podcast", "collectionId": 987654321, "collectionName": "Les Voix du Matin", "artistName": "Autre Atelier" }
+  ]
+}

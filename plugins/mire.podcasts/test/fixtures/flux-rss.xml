@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rss [<!ENTITY bomb "boum boum boum boum">]>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Les Voix du Soir</title>
+    <link>https://exemple.fr/voix</link>
+    <description>Un podcast d'essai (flux enregistré pour les tests).</description>
+    <language>fr</language>
+    <itunes:author>Atelier Radio</itunes:author>
+    <itunes:image href="https://exemple.fr/voix/couverture.jpg"/>
+    <itunes:category text="Société et culture"/>
+    <itunes:category text="Arts"/>
+    <image><url>https://exemple.fr/voix/ancienne.png</url></image>
+    <item>
+      <title>Épisode 3 : la nuit &amp; le jour</title>
+      <description><![CDATA[<p>Résumé avec <b>du HTML</b> &amp; une entité&nbsp;: &laquo;&nbsp;test&nbsp;&raquo;.</p><p>Deuxième paragraphe.</p><script>alert(1)</script>]]></description>
+      <enclosure url="https://cdn.exemple.fr/voix/ep3.mp3?token=a&amp;b=2" length="12345678" type="audio/mpeg"/>
+      <guid isPermaLink="false">voix-ep-3</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 +0000</pubDate>
+      <itunes:duration>1:02:03</itunes:duration>
+      <itunes:season>2</itunes:season>
+      <itunes:episode>3</itunes:episode>
+      <itunes:image href="https://exemple.fr/voix/ep3.jpg"/>
+    </item>
+    <item>
+      <title>Épisode 2</title>
+      <itunes:summary>Résumé simple.</itunes:summary>
+      <enclosure url="https://cdn.exemple.fr/voix/ep2.m4a" length="1" type="audio/x-m4a"/>
+      <guid>voix-ep-2</guid>
+      <pubDate>Tue, 01 Dec 2026 05:00:00 +0000</pubDate>
+      <itunes:duration>2400</itunes:duration>
+      <itunes:author>Invitée</itunes:author>
+    </item>
+    <item>
+      <title>Bande-annonce</title>
+      <enclosure url="https://cdn.exemple.fr/voix/trailer.mp3" type="audio/mpeg"/>
+      <guid>voix-trailer</guid>
+      <itunes:episodeType>trailer</itunes:episodeType>
+      <pubDate>Mon, 01 Jan 2024 05:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Article de blog sans fichier</title>
+      <guid>voix-blog</guid>
+      <pubDate>Mon, 30 Nov 2026 05:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Image jointe, pas un épisode</title>
+      <enclosure url="https://cdn.exemple.fr/voix/photo.jpg" type="image/jpeg"/>
+      <guid>voix-photo</guid>
+    </item>
+    <item>
+      <title>Épisode 1 (fichier non sécurisé)</title>
+      <enclosure url="http://cdn.exemple.fr/voix/ep1.mp3" type="audio/mpeg"/>
+      <guid>voix-ep-1</guid>
+      <pubDate>Tue, 24 Nov 2026 05:00:00 +0000</pubDate>
+      <itunes:duration>12:30</itunes:duration>
+    </item>
+    <item>
+      <title>Version vidéo</title>
+      <enclosure url="https://cdn.exemple.fr/voix/video.mp4" type="video/mp4"/>
+      <guid>voix-video</guid>
+      <pubDate>Tue, 17 Nov 2026 05:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Même identifiant que l'épisode 2</title>
+      <enclosure url="https://cdn.exemple.fr/voix/copie.mp3" type="audio/mpeg"/>
+      <guid>voix-ep-2</guid>
+      <pubDate>Tue, 10 Nov 2026 05:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Avec identifiants dans l'adresse</title>
+      <enclosure url="https://utilisateur:secret@cdn.exemple.fr/voix/prive.mp3" type="audio/mpeg"/>
+      <guid>voix-prive</guid>
+    </item>
+    <item>
+      <title>&bomb;</title>
+      <enclosure url="javascript:alert(1)" type="audio/mpeg"/>
+      <guid>voix-js</guid>
+    </item>
+  </channel>
+</rss>
