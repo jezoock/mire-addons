@@ -1,0 +1,16 @@
+{
+  "name": "mire.omdb",
+  "private": true,
+  "description": "Infos en ligne des films et séries (OMDb), avec la clé de l'utilisateur",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "src/"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}

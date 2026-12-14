@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "OMDb",
+      "description": "Info and posters for films and series from the OMDb catalogue (IMDb's records), in English. Needs an OMDb key (your own), free and limited to 1,000 requests a day."
+    },
+    "settings": {
+      "key": {
+        "label": "OMDb key",
+        "help": "Ask for a free key on omdbapi.com (“API Key” page), activate it with the link sent by email, then paste it here."
+      }
+    },
+    "omdb": {
+      "skipped": "films and series (no OMDb key)",
+      "noKey": "Add an OMDb key in the OMDb plugin settings to look up films and series.",
+      "keyRefused": "OMDb key refused. Check the key (and that you activated your account from the OMDb email) in the OMDb plugin settings.",
+      "limit": "The daily request limit of your OMDb key has been reached. Try again tomorrow.",
+      "unreachable": "Can't reach the OMDb catalogue. Check your internet connection.",
+      "status": "OMDb responded with code {status}.",
+      "series": "Series",
+      "movie": "Film"
+    }
+  }
+}

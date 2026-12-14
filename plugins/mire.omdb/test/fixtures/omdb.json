@@ -1,0 +1,96 @@
+{
+  "_comment": "Réponses écrites d'après le format documenté de l'API OMDb (réseau fermé à la rédaction : rien n'a été enregistré en direct). Clés : adresse exacte de la requête, la clé de l'utilisateur remplacée par CLE.",
+  "https://www.omdbapi.com/?apikey=CLE&r=json&t=The+Matrix&type=movie&y=1999&plot=full": {
+    "json": {
+      "Title": "The Matrix",
+      "Year": "1999",
+      "Genre": "Action, Sci-Fi",
+      "Plot": "A computer hacker learns the truth about his reality.",
+      "Poster": "https://m.media-amazon.com/images/M/MV5BMatrix.jpg",
+      "imdbID": "tt0133093",
+      "Type": "movie",
+      "Response": "True"
+    }
+  },
+  "https://www.omdbapi.com/?apikey=CLE&r=json&t=Matrix+Reloaded&type=movie&y=2003&plot=full": { "json": { "Response": "False", "Error": "Movie not found!" } },
+  "https://www.omdbapi.com/?apikey=CLE&r=json&t=Matrix+Reloaded&type=movie&plot=full": { "json": { "Response": "False", "Error": "Movie not found!" } },
+  "https://www.omdbapi.com/?apikey=CLE&r=json&s=Matrix+Reloaded&type=movie&y=2003": {
+    "json": {
+      "Search": [
+        { "Title": "Matrix Reloaded Making Of", "Year": "2004", "imdbID": "tt0999999", "Type": "movie", "Poster": "N/A" },
+        { "Title": "The Matrix Reloaded", "Year": "2003", "imdbID": "tt0234215", "Type": "movie", "Poster": "http://m.media-amazon.com/images/M/MV5BReloaded.jpg" }
+      ],
+      "totalResults": "2",
+      "Response": "True"
+    }
+  },
+  "https://www.omdbapi.com/?apikey=CLE&r=json&i=tt0234215&plot=full": {
+    "json": {
+      "Title": "The Matrix Reloaded",
+      "Year": "2003",
+      "Genre": "Action, Sci-Fi",
+      "Plot": "Neo and the rebels fight the machines.",
+      "Poster": "http://m.media-amazon.com/images/M/MV5BReloaded.jpg",
+      "imdbID": "tt0234215",
+      "Type": "movie",
+      "Response": "True"
+    }
+  },
+  "https://www.omdbapi.com/?apikey=CLE&r=json&t=Breaking+Bad&type=series&plot=full": {
+    "json": {
+      "Title": "Breaking Bad",
+      "Year": "2008–2013",
+      "Genre": "Crime, Drama, Thriller",
+      "Plot": "A chemistry teacher turns to crime.",
+      "Poster": "https://m.media-amazon.com/images/M/MV5BBad.jpg",
+      "imdbID": "tt0903747",
+      "Type": "series",
+      "totalSeasons": "5",
+      "Response": "True"
+    }
+  },
+  "https://www.omdbapi.com/?apikey=CLE&r=json&i=tt0000001&plot=full": {
+    "json": {
+      "Title": "Sans affiche",
+      "Year": "1894",
+      "Genre": "N/A",
+      "Plot": "N/A",
+      "Poster": "N/A",
+      "imdbID": "tt0000001",
+      "Type": "movie",
+      "Response": "True"
+    }
+  },
+  "https://www.omdbapi.com/?apikey=CLE&r=json&i=tt0000002&plot=full": {
+    "json": {
+      "Title": "Affiche ailleurs",
+      "Year": "1895",
+      "Genre": "Short",
+      "Plot": "Une affiche sur un hôte non déclaré.",
+      "Poster": "https://exemple.org/affiche.jpg",
+      "imdbID": "tt0000002",
+      "Type": "movie",
+      "Response": "True"
+    }
+  },
+  "https://www.omdbapi.com/?apikey=CLE&r=json&i=tt0000003&plot=full": { "json": { "Response": "False", "Error": "Incorrect IMDb ID." } },
+  "https://www.omdbapi.com/?apikey=CLE&r=json&s=matrix&y=1999": {
+    "json": {
+      "Search": [
+        { "Title": "The Matrix", "Year": "1999", "imdbID": "tt0133093", "Type": "movie", "Poster": "https://m.media-amazon.com/images/M/MV5BMatrix.jpg" },
+        { "Title": "Matrix", "Year": "1993–1993", "imdbID": "tt0106062", "Type": "series", "Poster": "N/A" },
+        { "Title": "Matrix: Le jeu", "Year": "2003", "imdbID": "tt0300001", "Type": "game", "Poster": "N/A" }
+      ],
+      "totalResults": "3",
+      "Response": "True"
+    }
+  },
+  "https://www.omdbapi.com/?apikey=CLE&r=json&s=matrix&type=series": {
+    "json": {
+      "Search": [{ "Title": "Matrix", "Year": "1993–1993", "imdbID": "tt0106062", "Type": "series", "Poster": "N/A" }],
+      "totalResults": "1",
+      "Response": "True"
+    }
+  },
+  "https://www.omdbapi.com/?apikey=CLE&r=json&s=zzzz": { "json": { "Response": "False", "Error": "Too many results." } }
+}
