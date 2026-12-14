@@ -9,13 +9,13 @@ const dir = new URL('../', import.meta.url);
 const brut = (rel) => readFileSync(new URL(rel, dir));
 const lire = (rel) => JSON.parse(brut(rel).toString('utf8'));
 
-// Copie octet pour octet de plugins/mire.lang.fr/ de jezoock/mire@c11fa26 (P6-12a, version 1.0.8) : une correction
+// Copie octet pour octet de plugins/mire.lang.fr/ de jezoock/mire@94e8f1e (P6-25a, version 1.0.9) : une correction
 // se fait dans Mire, puis on recopie et on met ces empreintes à jour (avec une nouvelle version).
 const COPIE = {
-  'mire-plugin.json': '26848c3d940bddaf83dc21f0b7314a69cc47bcde431433491ecff91baa2112d2',
+  'mire-plugin.json': '146f7e71b2dfbf76171ba4d3c1e4a793f28d40204556b0c0c948de3baac134d4',
   'i18n/en.json': 'ab56bf5a12979fb8d1da4ecc1d3de097e4d46038dcdd3bced7024dbcf3b9cd44',
   'i18n/fr.json': '475382ab22fde55dc0b6327b074028e2e0239e63d94f6d23bcfa5b93975a7f75',
-  'languages/fr.json': '3176191110d1286ae2aad1e462f81ed6ef00959dd34756eae5af07fe43175c83',
+  'languages/fr.json': 'ed28744871cad2cc1dbe04181ecfb7fc816706ccdba6090364e2142017ccf028',
 };
 
 describe(ID, () => {
