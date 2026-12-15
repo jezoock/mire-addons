@@ -1,0 +1,13 @@
+{
+  "libretro": "Microsoft - Xbox 360",
+  "name": "Xbox 360",
+  "extensions": [
+    ".xex",
+    ".zar"
+  ],
+  "aliases": [
+    "xbox 360",
+    "xbox360",
+    "xenia"
+  ]
+}

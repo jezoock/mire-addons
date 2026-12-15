@@ -1,0 +1,7 @@
+{
+  "libretro": "Microsoft - Xbox",
+  "name": "Xbox",
+  "extensions": [".xiso"],
+  "aliases": ["xbox", "xemu"],
+  "bios": ["mcpx_1.0.bin", "Complex_4627v1.03.bin", "xbox_hdd.qcow2"]
+}

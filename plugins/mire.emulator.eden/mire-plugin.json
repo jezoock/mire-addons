@@ -1,0 +1,24 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.emulator.eden",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "data",
+  "contributes": {
+    "apps": [
+      {
+        "id": "eden",
+        "file": "apps/eden.json"
+      }
+    ],
+    "systems": [
+      {
+        "id": "switch",
+        "file": "systems/switch.json"
+      }
+    ]
+  },
+  "i18n": "i18n/"
+}

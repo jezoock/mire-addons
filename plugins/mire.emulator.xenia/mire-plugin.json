@@ -1,0 +1,24 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.emulator.xenia",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "data",
+  "contributes": {
+    "apps": [
+      {
+        "id": "xenia",
+        "file": "apps/xenia.json"
+      }
+    ],
+    "systems": [
+      {
+        "id": "xbox360",
+        "file": "systems/xbox360.json"
+      }
+    ]
+  },
+  "i18n": "i18n/"
+}
