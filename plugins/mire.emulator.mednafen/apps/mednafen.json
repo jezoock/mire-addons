@@ -1,0 +1,52 @@
+{
+  "kind": "emulator",
+  "site": "https://mednafen.github.io",
+  "source": {
+    "page": "https://mednafen.github.io/releases/",
+    "links": {
+      "windows": "https://mednafen.github.io/releases/files/mednafen-*-win64.zip"
+    }
+  },
+  "program": {
+    "windows": "mednafen.exe"
+  },
+  "args": [
+    "-video.fs",
+    "1",
+    "{rom}"
+  ],
+  "consoles": [
+    {
+      "id": "lynx",
+      "libretro": "Atari - Lynx",
+      "folder": "Lynx",
+      "extensions": [
+        ".lnx",
+        ".lyx"
+      ],
+      "args": [
+        "-force_module",
+        "lynx",
+        "-video.fs",
+        "1",
+        "{rom}"
+      ]
+    },
+    {
+      "id": "vb",
+      "libretro": "Nintendo - Virtual Boy",
+      "folder": "Virtual Boy",
+      "extensions": [
+        ".vb",
+        ".vboy"
+      ],
+      "args": [
+        "-force_module",
+        "vb",
+        "-video.fs",
+        "1",
+        "{rom}"
+      ]
+    }
+  ]
+}

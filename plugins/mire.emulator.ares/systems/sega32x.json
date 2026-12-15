@@ -1,0 +1,16 @@
+{
+  "libretro": "Sega - 32X",
+  "name": "32X",
+  "extensions": [
+    ".32x"
+  ],
+  "aliases": [
+    "32x",
+    "mega 32x"
+  ],
+  "bios": [
+    "32X_G_BIOS.BIN",
+    "32X_M_BIOS.BIN",
+    "32X_S_BIOS.BIN"
+  ]
+}

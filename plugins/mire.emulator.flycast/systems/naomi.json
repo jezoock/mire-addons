@@ -1,0 +1,10 @@
+{
+  "libretro": "Sega - Naomi",
+  "name": "NAOMI",
+  "aliases": [
+    "naomi"
+  ],
+  "bios": [
+    "naomi.zip"
+  ]
+}

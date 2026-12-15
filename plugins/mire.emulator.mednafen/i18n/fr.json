@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Mednafen",
+      "description": "Mednafen dans la boutique de Mire : installation depuis son site officiel, consoles Atari Lynx et Nintendo Virtual Boy, rappel du BIOS du Lynx. Windows seulement pour l'instant. Mire ne fournit aucun BIOS, firmware ni clé."
+    },
+    "apps": {
+      "mednafen": {
+        "name": "Mednafen",
+        "description": "Lynx et Virtual Boy.",
+        "bios": "Lynx : lynxboot.img, à mettre dans le dossier « firmware » de Mednafen. Virtual Boy : aucun BIOS. Mire n'en fournit aucun."
+      }
+    },
+    "systems": {
+      "lynx": {
+        "bios": "Le fichier lynxboot.img, tiré de votre propre console. À mettre dans le dossier « firmware » de Mednafen ; Mire n'en fournit aucun."
+      }
+    }
+  }
+}

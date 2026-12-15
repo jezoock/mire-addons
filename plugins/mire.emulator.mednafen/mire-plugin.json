@@ -1,0 +1,28 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.emulator.mednafen",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "data",
+  "contributes": {
+    "apps": [
+      {
+        "id": "mednafen",
+        "file": "apps/mednafen.json"
+      }
+    ],
+    "systems": [
+      {
+        "id": "lynx",
+        "file": "systems/lynx.json"
+      },
+      {
+        "id": "virtualboy",
+        "file": "systems/virtualboy.json"
+      }
+    ]
+  },
+  "i18n": "i18n/"
+}
