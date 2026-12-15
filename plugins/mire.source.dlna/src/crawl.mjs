@@ -141,9 +141,15 @@ export async function advance(http, server, crawl, { deadline, now = Date.now, l
         const e = elementOf(item, server, c.title);
         if (!e) continue;
         const prev = crawl.found.get(e.key);
-        if (!prev || prev.depth < c.depth) {
-          if (!prev && crawl.found.size >= maxItems) continue;
-          crawl.found.set(e.key, { element: e, depth: c.depth });
+        if (!prev) {
+          if (crawl.found.size < maxItems) crawl.found.set(e.key, { element: e, depth: c.depth });
+        } else if (prev.depth < c.depth) {
+          // Même fichier dans une vue plus profonde : son dossier, et ce que la première vue ne disait pas.
+          const p = prev.element;
+          crawl.found.set(e.key, {
+            element: { ...p, infos: { ...e.infos, ...p.infos, folder: e.infos.folder }, images: { ...e.images, ...p.images } },
+            depth: c.depth,
+          });
         }
       }
       const got = r.containers.length + r.items.length;
