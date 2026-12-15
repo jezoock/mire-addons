@@ -81,6 +81,22 @@
       "extensions": [
         ".gg"
       ]
+    },
+    {
+      "id": "ws",
+      "libretro": "Bandai - WonderSwan",
+      "folder": "WonderSwan",
+      "extensions": [
+        ".ws"
+      ]
+    },
+    {
+      "id": "wsc",
+      "libretro": "Bandai - WonderSwan Color",
+      "folder": "WonderSwan Color",
+      "extensions": [
+        ".wsc"
+      ]
     }
   ]
 }
