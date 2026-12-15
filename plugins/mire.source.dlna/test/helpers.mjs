@@ -21,7 +21,7 @@ export const ssdpReply = ({ location, st = 'urn:schemas-upnp-org:device:MediaSer
   );
 
 /**
- * `dgram` simulé : chaque socket note ce qu'on lui fait ; à chaque envoi, les réponses prévues (`replies` :
+ * `dgram` simulé : chaque socket note ce qu'on lui fait ; au premier envoi, les réponses prévues (`replies` :
  * `{ data, from }`) arrivent sur la socket.
  */
 export function fakeDgram(replies = []) {
@@ -38,9 +38,10 @@ export function fakeDgram(replies = []) {
         sent: [],
         closed: false,
         memberships: [],
+        // Rappels et réponses sans attendre un tour de boucle : rien ne dépend de la charge de la machine qui teste.
         bind(port, cb) {
           s.bound = port;
-          setImmediate(cb);
+          cb();
         },
         setMulticastTTL(n) {
           s.ttl = n;
@@ -53,9 +54,9 @@ export function fakeDgram(replies = []) {
         },
         send(msg, port, address, cb) {
           s.sent.push({ text: Buffer.from(msg).toString('latin1'), port, address, iface: s.interfaces.at(-1) ?? null });
-          if (cb) setImmediate(() => cb(s.failOn?.(s.interfaces.at(-1)) ?? null));
           if (s.sent.length === 1)
-            for (const r of replies) setImmediate(() => !s.closed && s.emit('message', Buffer.from(r.data, 'latin1'), { address: r.from, port: 1900, family: 'IPv4' }));
+            for (const r of replies) if (!s.closed) s.emit('message', Buffer.from(r.data, 'latin1'), { address: r.from, port: 1900, family: 'IPv4' });
+          if (cb) cb(s.failOn?.(s.interfaces.at(-1)) ?? null);
         },
         close() {
           s.closed = true;
