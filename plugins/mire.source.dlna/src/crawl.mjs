@@ -26,7 +26,7 @@ export const REQUEST_TIMEOUT = 10000;
 export const KEY_PREFIX = 'plugin:mire.source.dlna|';
 
 /** Nouveau parcours d'un serveur, depuis sa racine. */
-export const newCrawl = (server) => ({ queue: [{ id: '0', title: server.name, depth: 0, start: 0 }], seen: new Set(['0']), found: new Map(), browsed: 0, rootOk: false });
+export const newCrawl = (server) => ({ queue: [{ id: '0', title: server.name, depth: 0, start: 0 }], seen: new Set(['0']), found: new Map(), browsed: 0, failed: 0, rootOk: false });
 
 /**
  * Élément de la bibliothèque d'un objet du serveur, ou `null` : sa ressource doit être une adresse du serveur lui-même
@@ -129,6 +129,7 @@ export async function advance(http, server, crawl, { deadline, now = Date.now, l
         r = await limit(() => browsePage(http, server, c.id, start, Math.min(REQUEST_TIMEOUT, timeLeft())));
       } catch (err) {
         log?.warn(`DLNA : ${server.name} : dossier « ${c.title} » illisible (${err?.message ?? err}).`);
+        crawl.failed++;
         return;
       }
       if (c.depth === 0) crawl.rootOk = true;

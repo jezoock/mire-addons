@@ -413,6 +413,20 @@ describe('analyse', () => {
     assert.equal((await s.scan(null)).length, 0);
   });
 
+  it('dossiers illisibles à l’analyse suivante : leurs fichiers restent', async () => {
+    let broken = false;
+    const control = (id, start, _b, count) => {
+      if (broken && (id === '2' || id === '64$0')) return soapFault;
+      const children = NAS_TREE[id];
+      return children ? browseResponse(children.slice(start, start + count)) : soapFault;
+    };
+    const f = fakeContext({ servers: { [NAS_DESC]: description(), [NAS_CONTROL]: control } });
+    const s = createSource(f.ctx, { dgram: nasNetwork().dgram, os: fakeOs(), searchWindow: WINDOW, now: () => f.clock.t });
+    assert.equal((await s.scan(null)).length, 4);
+    broken = true;
+    assert.deepEqual((await s.scan(null)).map((e) => e.name).sort(), ['Amélie & co', 'Début', 'Plage', 'Sans extension']);
+  });
+
   it('parcours coupé par le temps : rend ce qu’il a, puis reprend à l’analyse suivante', async () => {
     const many = Array.from({ length: 30 }, (_, i) => container(`c${i}`, `Dossier ${i}`));
     const control = (id) =>

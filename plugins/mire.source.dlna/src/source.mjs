@@ -112,7 +112,8 @@ export default function createSource(ctx, deps = {}) {
           const { done } = await advance(ctx.http, server, state.crawl, { deadline, now, limit, maxItems: MAX_ITEMS, log });
           if (!state.crawl.rootOk) state.crawl = null;
           else if (done) {
-            state.complete = state.crawl.found;
+            // Des dossiers illisibles en chemin : ce qu'on savait d'eux reste, plutôt que de disparaître.
+            state.complete = state.crawl.failed ? new Map([...state.complete, ...state.crawl.found]) : state.crawl.found;
             state.crawl = null;
           }
         }),
