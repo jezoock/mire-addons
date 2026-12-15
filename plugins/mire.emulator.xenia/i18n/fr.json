@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Xenia",
+      "description": "Xenia (version Canary) dans la boutique de Mire : installation depuis sa page GitHub officielle et console Xbox 360. Xenia n’a besoin d’aucun BIOS ni firmware ; Mire n’en fournit jamais."
+    },
+    "apps": {
+      "xenia": {
+        "name": "Xenia",
+        "description": "Xbox 360. Aucun BIOS : vos jeux viennent de disques que vous avez copiés vous-même.",
+        "bios": "Aucun fichier système à fournir : seuls vos jeux (disques copiés depuis votre propre console)."
+      }
+    },
+    "systems": {
+      "xbox360": {
+        "bios": "Aucun fichier système à fournir : seuls vos jeux (disques copiés depuis votre propre console)."
+      }
+    }
+  }
+}

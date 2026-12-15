@@ -1,0 +1,20 @@
+{
+  "libretro": "Nintendo - Nintendo Switch",
+  "name": "Switch",
+  "extensions": [
+    ".nsp",
+    ".xci",
+    ".nro",
+    ".nso",
+    ".nca"
+  ],
+  "aliases": [
+    "switch",
+    "nintendo switch",
+    "eden"
+  ],
+  "bios": [
+    "prod.keys",
+    "title.keys"
+  ]
+}

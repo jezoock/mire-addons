@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Eden",
+      "description": "Eden dans la boutique de Mire : installation depuis la page officielle de ses versions et console Switch. Mire ne fournit aucune clé, aucun firmware ni BIOS."
+    },
+    "apps": {
+      "eden": {
+        "name": "Eden",
+        "description": "Nintendo Switch. Demande les clés et le firmware tirés de votre propre console.",
+        "bios": "prod.keys (et title.keys si besoin), ainsi que le firmware de votre console : fichiers tirés de votre propre Switch."
+      }
+    },
+    "systems": {
+      "switch": {
+        "bios": "prod.keys (et title.keys si besoin), ainsi que le firmware de votre console : fichiers tirés de votre propre Switch."
+      }
+    }
+  }
+}
