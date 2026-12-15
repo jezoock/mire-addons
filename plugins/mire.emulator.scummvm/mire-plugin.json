@@ -1,0 +1,24 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.emulator.scummvm",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "data",
+  "contributes": {
+    "apps": [
+      {
+        "id": "scummvm",
+        "file": "apps/scummvm.json"
+      }
+    ],
+    "systems": [
+      {
+        "id": "scummvm",
+        "file": "systems/scummvm.json"
+      }
+    ]
+  },
+  "i18n": "i18n/"
+}

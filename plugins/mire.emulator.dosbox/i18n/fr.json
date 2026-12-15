@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "DOSBox Staging",
+      "description": "DOSBox Staging dans la boutique de Mire : installation depuis sa page GitHub officielle et console DOS (jeux reconnus par leur dossier « DOS » ou par le nom de la console). Windows seulement pour l'instant. Mire ne fournit aucun BIOS, firmware ni clé."
+    },
+    "apps": {
+      "dosbox": {
+        "name": "DOSBox Staging",
+        "description": "Jeux pour DOS (programmes .exe, .com ou .bat).",
+        "bios": "Aucun BIOS nécessaire."
+      }
+    }
+  }
+}

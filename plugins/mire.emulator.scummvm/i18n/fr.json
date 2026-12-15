@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "ScummVM",
+      "description": "ScummVM dans la boutique de Mire : installation depuis sa page de téléchargement officielle et console ScummVM (jeux d'aventure classiques). Windows seulement pour l'instant. Mire ne fournit aucun BIOS, firmware ni clé."
+    },
+    "apps": {
+      "scummvm": {
+        "name": "ScummVM",
+        "description": "Jeux d'aventure classiques (LucasArts, Sierra…).",
+        "bios": "Aucun BIOS nécessaire."
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "emulator",
+  "site": "https://www.scummvm.org",
+  "source": {
+    "page": "https://scummvm.org/downloads/",
+    "links": {
+      "windows": "https://downloads.scummvm.org/frs/scummvm/*/scummvm-*-win32-x86_64.zip"
+    }
+  },
+  "program": {
+    "windows": "scummvm.exe"
+  },
+  "args": [
+    "--fullscreen",
+    "{rom}"
+  ],
+  "consoles": [
+    {
+      "id": "scummvm",
+      "libretro": "ScummVM",
+      "folder": "ScummVM",
+      "extensions": [
+        ".scummvm"
+      ]
+    }
+  ]
+}

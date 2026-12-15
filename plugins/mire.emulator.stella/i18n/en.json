@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Stella",
+      "description": "Stella in the Mire store: installed from its official GitHub page, with the Atari 2600 console. Windows only for now. Mire never provides any BIOS, firmware or keys."
+    },
+    "apps": {
+      "stella": {
+        "name": "Stella",
+        "description": "Atari 2600.",
+        "bios": "No BIOS needed."
+      }
+    }
+  }
+}

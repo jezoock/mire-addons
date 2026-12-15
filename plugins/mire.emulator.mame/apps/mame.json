@@ -1,0 +1,28 @@
+{
+  "kind": "emulator",
+  "site": "https://www.mamedev.org",
+  "source": {
+    "github": "mamedev/mame",
+    "files": {
+      "windows": "mame*_x64.exe"
+    }
+  },
+  "program": {
+    "windows": "mame.exe"
+  },
+  "args": [
+    "-skip_gameinfo",
+    "{rom}"
+  ],
+  "consoles": [
+    {
+      "id": "arcade",
+      "libretro": "MAME",
+      "folder": "Arcade",
+      "extensions": [
+        ".zip",
+        ".7z"
+      ]
+    }
+  ]
+}
