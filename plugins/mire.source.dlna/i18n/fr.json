@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Partages DLNA de la maison",
+      "description": "Ajoute à la bibliothèque les vidéos, la musique et les images partagées sur le réseau de la maison par une box, un NAS ou un logiciel de partage (MiniDLNA, Plex ou Jellyfin en mode DLNA…). Mire trouve ces appareils tout seul et ne fait que lire : il ne modifie rien sur eux, et ne va jamais sur Internet pour cela."
+    },
+    "source": {
+      "name": "Partages DLNA de la maison"
+    },
+    "settings": {
+      "discover": {
+        "label": "Chercher les partages sur le réseau de la maison",
+        "help": "Mire cherche les appareils qui partagent des médias à chaque analyse de la bibliothèque."
+      },
+      "addresses": {
+        "label": "Adresses de partages à ajouter",
+        "help": "Seulement si un appareil n’est pas trouvé tout seul. Une par ligne : l’adresse de sa description, avec son adresse IP (par exemple http://192.168.1.20:8200/rootDesc.xml). Les adresses d’Internet sont refusées."
+      },
+      "ignore": {
+        "label": "Partages à ne pas ajouter",
+        "help": "Un nom par ligne, tel qu’il s’affiche dans l’info « Serveur » des éléments."
+      }
+    }
+  }
+}
