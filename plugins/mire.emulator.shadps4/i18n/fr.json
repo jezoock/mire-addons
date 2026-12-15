@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "shadPS4",
+      "description": "shadPS4 dans la boutique de Mire : installation depuis sa page GitHub officielle, console PlayStation 4 et rappel des modules système à fournir. Mire ne fournit aucun BIOS, firmware ni clé."
+    },
+    "apps": {
+      "shadps4": {
+        "name": "shadPS4",
+        "description": "PlayStation 4. Demande des modules système tirés de votre console.",
+        "bios": "Des modules système (fichiers .sprx, par exemple libSceCesCs.sprx) tirés de votre propre PlayStation 4, à placer dans le dossier sys_modules de shadPS4 ; la liste complète est sur sa page GitHub. Mire n'en fournit aucun."
+      }
+    },
+    "systems": {
+      "ps4": {
+        "bios": "Ces modules système sont tirés de votre propre PlayStation 4 ; ils se placent dans le dossier sys_modules de shadPS4 (la liste complète est sur sa page GitHub)."
+      }
+    }
+  }
+}
