@@ -1,0 +1,65 @@
+{
+  "kind": "emulator",
+  "site": "https://flyinghead.github.io/flycast-web/",
+  "source": {
+    "github": "flyinghead/flycast",
+    "files": {
+      "windows": "flycast-win64-*.zip",
+      "linux": "flycast*x86_64.AppImage"
+    }
+  },
+  "program": {
+    "windows": "flycast.exe",
+    "linux": "*.AppImage"
+  },
+  "args": [
+    "{rom}"
+  ],
+  "consoles": [
+    {
+      "id": "dc",
+      "libretro": "Sega - Dreamcast",
+      "folder": "Dreamcast",
+      "extensions": [
+        ".gdi",
+        ".cdi",
+        ".chd",
+        ".cue"
+      ]
+    },
+    {
+      "id": "naomi",
+      "libretro": "Sega - Naomi",
+      "folder": "NAOMI",
+      "extensions": [
+        ".zip",
+        ".7z",
+        ".lst",
+        ".dat",
+        ".bin"
+      ]
+    },
+    {
+      "id": "atomiswave",
+      "libretro": "Atomiswave",
+      "folder": "Atomiswave",
+      "extensions": [
+        ".zip",
+        ".7z",
+        ".lst",
+        ".dat",
+        ".bin"
+      ]
+    }
+  ],
+  "bios": {
+    "windows": [
+      "install",
+      "data"
+    ],
+    "linux": [
+      "xdgData",
+      "flycast"
+    ]
+  }
+}

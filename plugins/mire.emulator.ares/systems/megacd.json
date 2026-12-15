@@ -1,0 +1,15 @@
+{
+  "libretro": "Sega - Mega-CD - Sega CD",
+  "name": "Mega-CD",
+  "aliases": [
+    "mega cd",
+    "megacd",
+    "sega cd",
+    "segacd"
+  ],
+  "bios": [
+    "bios_CD_U.bin",
+    "bios_CD_E.bin",
+    "bios_CD_J.bin"
+  ]
+}

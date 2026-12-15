@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Flycast",
+      "description": "Flycast in the Mire store: installed from its official GitHub page, with the Sega Dreamcast, NAOMI and Atomiswave consoles and BIOS reminders. Mire never provides any BIOS, firmware or keys."
+    },
+    "apps": {
+      "flycast": {
+        "name": "Flycast",
+        "description": "Dreamcast, NAOMI and Atomiswave.",
+        "bios": "Dreamcast: dc_boot.bin and dc_flash.bin (optional, Flycast has a built-in BIOS). NAOMI: naomi.zip. Atomiswave: awbios.zip. Take them from your own machines and put them in the Flycast BIOS folder; Mire provides none."
+      }
+    },
+    "systems": {
+      "naomi": {
+        "bios": "The naomi.zip file (NAOMI board BIOS), to put in the Flycast BIOS folder; Mire provides none."
+      },
+      "atomiswave": {
+        "bios": "The awbios.zip file (Atomiswave board BIOS), to put in the Flycast BIOS folder; Mire provides none."
+      }
+    }
+  }
+}
