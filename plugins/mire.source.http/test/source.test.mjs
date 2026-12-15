@@ -49,15 +49,17 @@ describe('manifeste et contrat', () => {
     assert.equal(s.instance(location(films)), films);
   });
 
-  it('laisse à mire.source.webdav un emplacement déclaré WebDAV', async () => {
-    const webdav = { ...location('https://cloud.example.org/remote.php/dav/files/moi/'), protocol: 'webdav' };
-    const { ctx, asked } = fakeContext({ granted: [webdav.url] });
-    const s = createSource(ctx);
-    assert.ok(!s.handles(webdav));
-    assert.deepEqual(await s.scan(webdav), []);
-    assert.equal(asked.length, 0);
-    // Sans le genre WebDAV, l'adresse reste un serveur web.
-    assert.ok(s.handles({ ...webdav, protocol: undefined }));
+  it('laisse à mire.source.webdav, jellyfin, plex et podcast un emplacement déclaré de leur genre', async () => {
+    for (const protocol of ['webdav', 'jellyfin', 'plex', 'podcast']) {
+      const declared = { ...location('https://cloud.example.org/remote.php/dav/files/moi/'), protocol };
+      const { ctx, asked } = fakeContext({ granted: [declared.url] });
+      const s = createSource(ctx);
+      assert.ok(!s.handles(declared), protocol);
+      assert.deepEqual(await s.scan(declared), [], protocol);
+      assert.equal(asked.length, 0, protocol);
+      // Sans genre, l'adresse reste un serveur web.
+      assert.ok(s.handles({ ...declared, protocol: undefined }), protocol);
+    }
   });
 
   it('textes du code identiques à ceux des catalogues', () => {
