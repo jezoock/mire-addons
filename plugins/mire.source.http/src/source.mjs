@@ -27,10 +27,10 @@ function isPlaylist(url) {
   }
 }
 
-// Un emplacement que l'utilisateur a déclaré « Stockage WebDAV » (`protocol: 'webdav'`, P6-12a) appartient à
-// `mire.source.webdav` : une page d'index n'y répondrait pas.
+// Un emplacement que l'utilisateur a déclaré d'un genre (`protocol` : `webdav`, `jellyfin`, `plex` ou `podcast`)
+// appartient à un autre plugin : une page d'index n'y répondrait pas. Seul un emplacement sans genre est un serveur web.
 const isServer = (location) =>
-  !!location && location.protocol !== 'webdav' && typeof location.url === 'string' && /^https?:\/\//i.test(location.url) && !isPlaylist(location.url) && mediaKinds(location).length > 0;
+  !!location && location.protocol === undefined && typeof location.url === 'string' && /^https?:\/\//i.test(location.url) && !isPlaylist(location.url) && mediaKinds(location).length > 0;
 
 export default function createSource(ctx) {
   const t = translator(ctx.locale);
