@@ -1,0 +1,21 @@
+{
+  "meta": { "code": "fr", "name": "Français", "app": "1.0.0" },
+  "messages": {
+    "plugin": {
+      "name": "xemu",
+      "description": "xemu dans la boutique de Mire : installation depuis sa page GitHub officielle, console Xbox et rappel des fichiers à fournir. Mire ne fournit aucun BIOS, firmware ni clé."
+    },
+    "apps": {
+      "xemu": {
+        "name": "xemu",
+        "description": "Xbox. Demande des fichiers tirés de votre propre console.",
+        "bios": "mcpx_1.0.bin et Complex_4627v1.03.bin (fichiers tirés de votre console), plus un disque dur virtuel xbox_hdd.qcow2."
+      }
+    },
+    "systems": {
+      "xbox": {
+        "bios": "mcpx_1.0.bin et Complex_4627v1.03.bin (tirés de votre console), plus un disque dur virtuel xbox_hdd.qcow2."
+      }
+    }
+  }
+}

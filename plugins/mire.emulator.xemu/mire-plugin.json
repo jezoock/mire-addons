@@ -1,0 +1,24 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.emulator.xemu",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "data",
+  "contributes": {
+    "apps": [
+      {
+        "id": "xemu",
+        "file": "apps/xemu.json"
+      }
+    ],
+    "systems": [
+      {
+        "id": "xbox",
+        "file": "systems/xbox.json"
+      }
+    ]
+  },
+  "i18n": "i18n/"
+}
