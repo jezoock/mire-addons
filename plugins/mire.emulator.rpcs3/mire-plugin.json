@@ -1,0 +1,24 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.emulator.rpcs3",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "data",
+  "contributes": {
+    "apps": [
+      {
+        "id": "rpcs3",
+        "file": "apps/rpcs3.json"
+      }
+    ],
+    "systems": [
+      {
+        "id": "ps3",
+        "file": "systems/ps3.json"
+      }
+    ]
+  },
+  "i18n": "i18n/"
+}

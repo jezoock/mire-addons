@@ -1,0 +1,24 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.emulator.shadps4",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "data",
+  "contributes": {
+    "apps": [
+      {
+        "id": "shadps4",
+        "file": "apps/shadps4.json"
+      }
+    ],
+    "systems": [
+      {
+        "id": "ps4",
+        "file": "systems/ps4.json"
+      }
+    ]
+  },
+  "i18n": "i18n/"
+}
