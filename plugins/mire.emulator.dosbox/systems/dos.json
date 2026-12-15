@@ -1,0 +1,10 @@
+{
+  "libretro": "DOS",
+  "name": "DOS",
+  "aliases": [
+    "dos",
+    "ms-dos",
+    "msdos",
+    "dosbox"
+  ]
+}

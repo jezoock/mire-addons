@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "BlastEm",
+      "description": "BlastEm in the Mire store: installed from its official site, with the Sega Mega Drive, Master System and Game Gear consoles. Windows only for now. No BIOS needed."
+    },
+    "apps": {
+      "blastem": {
+        "name": "BlastEm",
+        "description": "Mega Drive, Master System and Game Gear.",
+        "bios": "No BIOS or firmware needed."
+      }
+    }
+  }
+}

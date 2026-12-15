@@ -1,0 +1,32 @@
+{
+  "kind": "emulator",
+  "site": "https://shadps4.net",
+  "source": {
+    "github": "shadps4-emu/shadPS4",
+    "files": {
+      "windows": "shadps4-win64-sdl-*.zip",
+      "linux": "shadps4-linux-sdl-*.zip"
+    }
+  },
+  "program": {
+    "windows": "shadPS4.exe",
+    "linux": "*.AppImage"
+  },
+  "args": ["-f", "true", "-g", "{rom}"],
+  "consoles": [
+    {
+      "id": "ps4",
+      "libretro": "Sony - PlayStation 4",
+      "folder": "PlayStation 4",
+      "extensions": [".bin", ".elf"]
+    }
+  ],
+  "bios": {
+    "portable": {
+      "markers": ["user"],
+      "dir": ["user", "sys_modules"]
+    },
+    "windows": ["install", "user", "sys_modules"],
+    "linux": ["xdgData", "shadPS4", "sys_modules"]
+  }
+}

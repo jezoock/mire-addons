@@ -1,0 +1,13 @@
+{
+  "libretro": "Bandai - WonderSwan",
+  "name": "WonderSwan",
+  "extensions": [
+    ".ws"
+  ],
+  "aliases": [
+    "wonderswan"
+  ],
+  "bios": [
+    "bootrom.ws"
+  ]
+}

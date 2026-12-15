@@ -1,0 +1,17 @@
+{
+  "name": "mire.emulator.flycast",
+  "private": true,
+  "description": "Flycast pour la boutique de Mire (données seules)",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "apps/",
+    "systems/"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}

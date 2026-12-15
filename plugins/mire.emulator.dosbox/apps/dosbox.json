@@ -1,0 +1,29 @@
+{
+  "kind": "emulator",
+  "site": "https://www.dosbox-staging.org",
+  "source": {
+    "github": "dosbox-staging/dosbox-staging",
+    "files": {
+      "windows": "dosbox-staging-windows-x64-*.zip"
+    }
+  },
+  "program": {
+    "windows": "dosbox.exe"
+  },
+  "args": [
+    "--fullscreen",
+    "{rom}"
+  ],
+  "consoles": [
+    {
+      "id": "dos",
+      "libretro": "DOS",
+      "folder": "DOS",
+      "extensions": [
+        ".exe",
+        ".com",
+        ".bat"
+      ]
+    }
+  ]
+}

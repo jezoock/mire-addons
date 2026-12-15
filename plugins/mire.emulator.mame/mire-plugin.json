@@ -1,0 +1,24 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.emulator.mame",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "data",
+  "contributes": {
+    "apps": [
+      {
+        "id": "mame",
+        "file": "apps/mame.json"
+      }
+    ],
+    "systems": [
+      {
+        "id": "arcade",
+        "file": "systems/arcade.json"
+      }
+    ]
+  },
+  "i18n": "i18n/"
+}

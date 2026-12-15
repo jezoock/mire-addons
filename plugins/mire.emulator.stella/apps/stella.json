@@ -1,0 +1,29 @@
+{
+  "kind": "emulator",
+  "site": "https://stella-emu.github.io",
+  "source": {
+    "github": "stella-emu/stella",
+    "files": {
+      "windows": "Stella-*-windows-x64.zip"
+    }
+  },
+  "program": {
+    "windows": "Stella.exe"
+  },
+  "args": [
+    "-fullscreen",
+    "1",
+    "{rom}"
+  ],
+  "consoles": [
+    {
+      "id": "atari2600",
+      "libretro": "Atari - 2600",
+      "folder": "Atari 2600",
+      "extensions": [
+        ".a26",
+        ".bin"
+      ]
+    }
+  ]
+}

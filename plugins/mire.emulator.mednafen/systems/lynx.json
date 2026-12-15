@@ -1,0 +1,13 @@
+{
+  "libretro": "Atari - Lynx",
+  "name": "Lynx",
+  "extensions": [
+    ".lnx"
+  ],
+  "aliases": [
+    "lynx"
+  ],
+  "bios": [
+    "lynxboot.img"
+  ]
+}
