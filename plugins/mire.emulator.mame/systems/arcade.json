@@ -1,0 +1,14 @@
+{
+  "libretro": "MAME",
+  "name": "Arcade",
+  "aliases": [
+    "arcade",
+    "mame",
+    "bornes"
+  ],
+  "bios": [
+    "neogeo.zip",
+    "pgm.zip",
+    "playch10.zip"
+  ]
+}

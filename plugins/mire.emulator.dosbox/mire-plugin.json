@@ -1,0 +1,24 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.emulator.dosbox",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "data",
+  "contributes": {
+    "apps": [
+      {
+        "id": "dosbox",
+        "file": "apps/dosbox.json"
+      }
+    ],
+    "systems": [
+      {
+        "id": "dos",
+        "file": "systems/dos.json"
+      }
+    ]
+  },
+  "i18n": "i18n/"
+}

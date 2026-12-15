@@ -1,0 +1,11 @@
+{
+  "libretro": "ScummVM",
+  "name": "ScummVM",
+  "extensions": [
+    ".scummvm"
+  ],
+  "aliases": [
+    "scummvm",
+    "scumm"
+  ]
+}

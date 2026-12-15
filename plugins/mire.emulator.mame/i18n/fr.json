@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "MAME",
+      "description": "MAME dans la boutique de Mire : installation depuis sa page GitHub officielle et console Arcade (jeux en .zip, reconnus par leur dossier « Arcade » ou par le nom de la console). Windows seulement pour l'instant. Mire ne fournit aucun BIOS, firmware ni clé."
+    },
+    "apps": {
+      "mame": {
+        "name": "MAME",
+        "description": "Jeux d'arcade (.zip ou .7z).",
+        "bios": "Certains jeux demandent un jeu de BIOS (par exemple neogeo.zip), à placer avec les jeux, dans le même dossier. Mire n'en fournit aucun."
+      }
+    },
+    "systems": {
+      "arcade": {
+        "bios": "Fichiers de BIOS d'arcade attendus, à placer dans le dossier des jeux : neogeo.zip (Neo Geo), pgm.zip, playch10.zip. Mire n'en fournit aucun."
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.emulator.stella",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "data",
+  "contributes": {
+    "apps": [
+      {
+        "id": "stella",
+        "file": "apps/stella.json"
+      }
+    ]
+  },
+  "i18n": "i18n/"
+}
