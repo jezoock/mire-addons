@@ -7,13 +7,21 @@
   "messages": {
     "plugin": {
       "name": "Mesen",
-      "description": "Mesen (the community MesenCE edition, as the original is no longer developed) in the Mire store: installed from its official GitHub page, with Nintendo, Sega and NEC consoles and a reminder for the optional BIOS files. Windows only for now. Mire never provides any BIOS, firmware or keys."
+      "description": "Mesen (the community MesenCE edition, as the original is no longer developed) in the Mire store: installed from its official GitHub page, with Nintendo, Sega, NEC and Bandai consoles and a reminder for the optional BIOS files. Windows only for now. Mire never provides any BIOS, firmware or keys."
     },
     "apps": {
       "mesen": {
         "name": "Mesen",
-        "description": "NES, Super Nintendo, Game Boy, Game Boy Color, Game Boy Advance, PC Engine, Master System and Game Gear.",
-        "bios": "Optional: Game Boy, Game Boy Color, Super Game Boy and Game Boy Advance boot ROMs, and the PC Engine CD BIOS. Set them in Mesen (each console's settings); Mire provides none."
+        "description": "NES, Super Nintendo, Game Boy, Game Boy Color, Game Boy Advance, PC Engine, Master System, Game Gear, WonderSwan and WonderSwan Color.",
+        "bios": "Optional: Game Boy, Game Boy Color, Super Game Boy and Game Boy Advance boot ROMs, the PC Engine CD BIOS, and the WonderSwan boot ROMs. Set them in Mesen (each console's settings); Mire provides none."
+      }
+    },
+    "systems": {
+      "wonderswan": {
+        "bios": "Optional boot ROM (bootrom.ws), dumped from your own console. Without it, Mesen skips the start-up screen. Mire provides none."
+      },
+      "wonderswan-color": {
+        "bios": "Optional boot ROMs (bootrom.wsc, and bootrom_sc.wsc for the SwanCrystal), dumped from your own console. Without them, Mesen skips the start-up screen. Mire provides none."
       }
     }
   }
