@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Mednafen",
+      "description": "Mednafen in the Mire store: installed from its official site, with the Atari Lynx and Nintendo Virtual Boy consoles and a Lynx BIOS reminder. Windows only for now. Mire never provides any BIOS, firmware or keys."
+    },
+    "apps": {
+      "mednafen": {
+        "name": "Mednafen",
+        "description": "Lynx and Virtual Boy.",
+        "bios": "Lynx: lynxboot.img, to put in the \"firmware\" folder of Mednafen. Virtual Boy: no BIOS. Mire provides none."
+      }
+    },
+    "systems": {
+      "lynx": {
+        "bios": "The lynxboot.img file, taken from your own console. Put it in the \"firmware\" folder of Mednafen; Mire provides none."
+      }
+    }
+  }
+}

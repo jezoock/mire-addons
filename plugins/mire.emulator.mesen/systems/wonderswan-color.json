@@ -1,0 +1,15 @@
+{
+  "libretro": "Bandai - WonderSwan Color",
+  "name": "WonderSwan Color",
+  "extensions": [
+    ".wsc"
+  ],
+  "aliases": [
+    "wonderswan color",
+    "wonderswan colour"
+  ],
+  "bios": [
+    "bootrom.wsc",
+    "bootrom_sc.wsc"
+  ]
+}

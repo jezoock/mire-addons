@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "RPCS3",
+      "description": "RPCS3 in the Mire store: installed from its official GitHub page (Windows), with the PlayStation 3 console and a reminder of the system software you need to provide. Mire never provides any BIOS, firmware or keys."
+    },
+    "apps": {
+      "rpcs3": {
+        "name": "RPCS3",
+        "description": "PlayStation 3. Needs the console's system software.",
+        "bios": "The PlayStation 3 system software (PS3UPDAT.PUP file), which you can download from Sony's website. Install it in RPCS3 (File menu, Install Firmware); Mire provides none."
+      }
+    },
+    "systems": {
+      "ps3": {
+        "bios": "The PlayStation 3 system software (PS3UPDAT.PUP) is downloaded from Sony. Games and their licences come from your own console or discs."
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "libretro": "Nintendo - Virtual Boy",
+  "name": "Virtual Boy",
+  "extensions": [
+    ".vb",
+    ".vboy"
+  ],
+  "aliases": [
+    "virtual boy",
+    "virtualboy"
+  ]
+}

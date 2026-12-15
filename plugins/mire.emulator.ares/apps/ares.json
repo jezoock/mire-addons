@@ -1,0 +1,37 @@
+{
+  "kind": "emulator",
+  "site": "https://ares-emu.net",
+  "source": {
+    "github": "ares-emulator/ares",
+    "files": {
+      "windows": "ares-*windows*.zip"
+    }
+  },
+  "program": {
+    "windows": "ares.exe"
+  },
+  "args": [
+    "--fullscreen",
+    "{rom}"
+  ],
+  "consoles": [
+    {
+      "id": "megacd",
+      "libretro": "Sega - Mega-CD - Sega CD",
+      "folder": "Mega-CD",
+      "extensions": [
+        ".cue",
+        ".chd",
+        ".iso"
+      ]
+    },
+    {
+      "id": "32x",
+      "libretro": "Sega - 32X",
+      "folder": "32X",
+      "extensions": [
+        ".32x"
+      ]
+    }
+  ]
+}

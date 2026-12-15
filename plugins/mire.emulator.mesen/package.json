@@ -5,7 +5,8 @@
   "files": [
     "mire-plugin.json",
     "i18n/",
-    "apps/"
+    "apps/",
+    "systems/"
   ],
   "scripts": {
     "validate": "mire-plugin validate . --official"

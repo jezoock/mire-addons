@@ -1,0 +1,23 @@
+{
+  "libretro": "Sony - PlayStation 4",
+  "name": "PlayStation 4",
+  "aliases": ["shadps4", "playstation 4", "ps4"],
+  "bios": [
+    "libSceAt9Enc.sprx",
+    "libSceAudiodec.sprx",
+    "libSceAvPlayer.sprx",
+    "libSceCesCs.sprx",
+    "libSceFont.sprx",
+    "libSceFontFt.sprx",
+    "libSceFreeTypeOl.sprx",
+    "libSceJpegDec.sprx",
+    "libSceJpegEnc.sprx",
+    "libSceJson.sprx",
+    "libSceJson2.sprx",
+    "libSceLibcInternal.sprx",
+    "libSceNgs2.sprx",
+    "libScePngEnc.sprx",
+    "libSceRtc.sprx",
+    "libSceXml.sprx"
+  ]
+}
