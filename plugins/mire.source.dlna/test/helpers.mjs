@@ -51,8 +51,9 @@ export function fakeDgram(replies = []) {
         addMembership(g) {
           s.memberships.push(g);
         },
-        send(msg, port, address) {
-          s.sent.push({ text: Buffer.from(msg).toString('latin1'), port, address });
+        send(msg, port, address, cb) {
+          s.sent.push({ text: Buffer.from(msg).toString('latin1'), port, address, iface: s.interfaces.at(-1) ?? null });
+          if (cb) setImmediate(() => cb(s.failOn?.(s.interfaces.at(-1)) ?? null));
           if (s.sent.length === 1)
             for (const r of replies) setImmediate(() => !s.closed && s.emit('message', Buffer.from(r.data, 'latin1'), { address: r.from, port: 1900, family: 'IPv4' }));
         },

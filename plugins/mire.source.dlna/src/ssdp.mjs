@@ -67,7 +67,10 @@ export function discover({ dgram, os, window = SEARCH_WINDOW, log } = {}) {
     let received = 0;
     let socket;
     let timer;
+    let closed = false;
     const finish = () => {
+      if (closed) return;
+      closed = true;
       clearTimeout(timer);
       try {
         socket?.close();
@@ -96,18 +99,37 @@ export function discover({ dgram, os, window = SEARCH_WINDOW, log } = {}) {
     socket.bind(0, () => {
       try {
         socket.setMulticastTTL(2);
+      } catch (err) {
+        log?.warn(`SSDP : ${err?.message ?? err}.`);
+        finish();
+        return;
+      }
+      // Envois l'un après l'autre : Node n'envoie qu'au tour suivant, et l'interface choisie doit être encore celle-là.
+      // Une interface en panne (sans route, débranchée) n'empêche pas la recherche par les autres.
+      const send = (msg) =>
+        new Promise((resolve) => {
+          try {
+            socket.send(msg, SSDP_PORT, SSDP_ADDRESS, (err) => resolve(err));
+          } catch (err) {
+            resolve(err);
+          }
+        });
+      (async () => {
         const ifaces = localInterfaces(os);
         for (const iface of ifaces.length ? ifaces : [null]) {
-          if (iface) socket.setMulticastInterface(iface);
+          if (closed) return;
+          try {
+            if (iface) socket.setMulticastInterface(iface);
+          } catch (err) {
+            log?.warn(`SSDP : interface ${iface} : ${err?.message ?? err}.`);
+            continue;
+          }
           for (const st of SEARCH_TARGETS) {
-            const msg = Buffer.from(searchMessage(st), 'latin1');
-            socket.send(msg, SSDP_PORT, SSDP_ADDRESS);
+            const err = await send(Buffer.from(searchMessage(st), 'latin1'));
+            if (err) log?.warn(`SSDP : envoi par ${iface ?? 'défaut'} impossible (${err.message ?? err}).`);
           }
         }
-      } catch (err) {
-        log?.warn(`SSDP : envoi impossible (${err?.message ?? err}).`);
-        finish();
-      }
+      })();
     });
   });
 }

@@ -168,7 +168,21 @@ describe('SSDP', () => {
     assert.deepEqual(s.memberships, []);
     assert.equal(s.sent.length, 4);
     assert.ok(s.sent.every((m) => m.address === SSDP_ADDRESS && m.port === SSDP_PORT && m.text.startsWith('M-SEARCH')));
+    // Chaque recherche part par son interface : la suivante n'est choisie qu'une fois l'envoi fait.
+    assert.deepEqual(s.sent.map((m) => m.iface), ['192.168.1.5', '192.168.1.5', '10.0.0.7', '10.0.0.7']);
     assert.ok(s.closed);
+  });
+
+  it('une interface en panne n’empêche pas la recherche par les autres', async () => {
+    const dgram = fakeDgram([{ data: ssdpReply({ location: NAS_DESC }), from: NAS }]);
+    const create = dgram.createSocket;
+    dgram.createSocket = (o) => Object.assign(create(o), { failOn: (iface) => (iface === '192.168.1.5' ? new Error('EHOSTUNREACH') : null) });
+    const logs = [];
+    const os = fakeOs({ eth0: [{ family: 'IPv4', address: '192.168.1.5', internal: false }], wlan0: [{ family: 'IPv4', address: '10.0.0.7', internal: false }] });
+    const found = await discover({ dgram, os, window: WINDOW, log: { warn: (m) => logs.push(m) } });
+    assert.deepEqual(found.map((f) => f.location), [NAS_DESC]);
+    assert.equal(dgram.sockets[0].sent.length, 4);
+    assert.equal(logs.length, 2);
   });
 
   it('une erreur de la socket termine la recherche sans lever', async () => {
