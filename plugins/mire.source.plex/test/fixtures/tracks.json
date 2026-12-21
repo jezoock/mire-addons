@@ -1,0 +1,29 @@
+{
+  "MediaContainer": {
+    "librarySectionID": 3,
+    "Metadata": [
+      {
+        "ratingKey": "301",
+        "type": "track",
+        "title": "99 Luftballons",
+        "grandparentTitle": "Nena",
+        "parentTitle": "Nena - Best of",
+        "parentIndex": 1,
+        "index": 1,
+        "parentYear": 1984,
+        "parentThumb": "/library/metadata/300/thumb/1700000007",
+        "grandparentArt": "/library/metadata/299/art/1700000007",
+        "Media": [{ "id": 8, "Part": [{ "id": 31, "key": "/library/parts/31/1700000007/file.flac" }] }]
+      },
+      {
+        "ratingKey": "302",
+        "type": "track",
+        "title": "Intro",
+        "grandparentTitle": "Artistes - Variés",
+        "originalTitle": "Invité",
+        "parentTitle": "Compilation",
+        "Media": [{ "id": 9, "Part": [{ "id": 32, "key": "/library/parts/32/1700000008/file.mp3" }] }]
+      }
+    ]
+  }
+}

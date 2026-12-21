@@ -1,0 +1,31 @@
+{
+  "MediaContainer": {
+    "librarySectionID": 2,
+    "Metadata": [
+      {
+        "ratingKey": "201",
+        "type": "episode",
+        "title": "Pilote",
+        "grandparentTitle": "Le Bureau",
+        "parentTitle": "Season 1",
+        "parentIndex": 1,
+        "index": 3,
+        "year": 2015,
+        "thumb": "/library/metadata/201/thumb/1700000005",
+        "grandparentThumb": "/library/metadata/200/thumb/1700000005",
+        "grandparentArt": "/library/metadata/200/art/1700000005",
+        "Media": [{ "id": 6, "Part": [{ "id": 21, "key": "/library/parts/21/1700000005/file.mkv" }] }]
+      },
+      {
+        "ratingKey": "202",
+        "type": "episode",
+        "title": "Le 1er mai",
+        "grandparentTitle": "Le Journal",
+        "parentIndex": 2024,
+        "index": 1,
+        "thumb": "/library/metadata/202/thumb/1700000006",
+        "Media": [{ "id": 7, "Part": [{ "id": 22, "key": "/library/parts/22/1700000006/file.mp4" }] }]
+      }
+    ]
+  }
+}

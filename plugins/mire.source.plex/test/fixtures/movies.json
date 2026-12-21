@@ -1,0 +1,70 @@
+{
+  "MediaContainer": {
+    "librarySectionID": 1,
+    "Metadata": [
+      {
+        "ratingKey": "101",
+        "key": "/library/metadata/101",
+        "type": "movie",
+        "title": "Amélie",
+        "year": 2001,
+        "summary": "Une serveuse de Montmartre change la vie des gens qui l’entourent.",
+        "thumb": "/library/metadata/101/thumb/1700000001",
+        "art": "/library/metadata/101/art/1700000001",
+        "Genre": [{ "tag": "Comédie" }, { "tag": "Romance" }],
+        "Media": [
+          {
+            "id": 1,
+            "videoResolution": "1080",
+            "container": "mkv",
+            "Part": [{ "id": 11, "key": "/library/parts/11/1700000001/file.mkv", "file": "/media/films/Amelie (2001).mkv" }]
+          },
+          {
+            "id": 2,
+            "videoResolution": "sd",
+            "container": "mp4",
+            "Part": [{ "id": 12, "key": "/library/parts/12/1700000002/file.mp4", "file": "/media/films/Amelie (2001) SD.mp4" }]
+          }
+        ]
+      },
+      {
+        "ratingKey": "102",
+        "type": "movie",
+        "title": "Le Grand Voyage",
+        "year": 1963,
+        "Media": [
+          {
+            "id": 3,
+            "Part": [
+              { "id": 13, "key": "/library/parts/13/1700000003/file.avi" },
+              { "id": 14, "key": "/library/parts/14/1700000003/file.avi" }
+            ]
+          }
+        ]
+      },
+      {
+        "ratingKey": "103",
+        "type": "movie",
+        "title": "Disparu",
+        "deletedAt": 1700000004,
+        "Media": [{ "id": 4, "Part": [{ "id": 15, "key": "/library/parts/15/1700000004/file.mkv" }] }]
+      },
+      { "ratingKey": "104", "type": "movie", "title": "Sans fichier" },
+      {
+        "ratingKey": "105",
+        "type": "movie",
+        "title": "Adresses douteuses",
+        "thumb": "https://ailleurs.example.net/poster.jpg",
+        "Media": [
+          {
+            "id": 5,
+            "Part": [
+              { "id": 16, "key": "https://ailleurs.example.net/library/parts/16/file.mkv" },
+              { "id": 17, "key": "/library/parts/17%2F..%2Ffile.mkv" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
