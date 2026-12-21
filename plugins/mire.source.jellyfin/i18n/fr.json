@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Serveur Jellyfin ou Emby",
+      "description": "Ajoute à la bibliothèque les films, épisodes et musiques d’un serveur Jellyfin ou Emby de la maison. Mire ne fait que lire la bibliothèque : il ne modifie rien sur le serveur. En ajoutant l’adresse, choisissez « Serveur Jellyfin ou Emby » et saisissez une clé d’API créée dans le tableau de bord du serveur : Mire la garde, ne l’envoie qu’à ce serveur et ne la montre plus."
+    },
+    "source": {
+      "name": "Serveur Jellyfin ou Emby",
+      "status": "le serveur a répondu avec le code {status}",
+      "unauthorized": "clé d’accès absente ou refusée",
+      "notJellyfin": "cette adresse ne ressemble pas à un serveur Jellyfin ou Emby",
+      "unreachable": "serveur injoignable",
+      "elsewhere": "le serveur renvoie vers une autre adresse"
+    }
+  }
+}

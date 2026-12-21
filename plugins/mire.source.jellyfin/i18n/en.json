@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Jellyfin or Emby server",
+      "description": "Adds the movies, episodes and music of a Jellyfin or Emby server of your home to the library. Mire only reads the library and never changes anything on the server. When you add the address, choose “Jellyfin or Emby server” and enter an API key created in the server’s dashboard: Mire keeps it, sends it only to that server and never shows it again."
+    },
+    "source": {
+      "name": "Jellyfin or Emby server",
+      "status": "the server responded with code {status}",
+      "unauthorized": "access key missing or refused",
+      "notJellyfin": "this address does not look like a Jellyfin or Emby server",
+      "unreachable": "server unreachable",
+      "elsewhere": "the server sends you to another address"
+    }
+  }
+}

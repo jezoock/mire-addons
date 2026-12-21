@@ -1,0 +1,13 @@
+{
+  "Items": [
+    {
+      "Name": "Le Film d’Emby",
+      "Id": "48213",
+      "Type": "Movie",
+      "ProductionYear": 1999,
+      "ImageTags": { "Primary": "abcd1234" },
+      "MediaSources": [{ "Id": "mediasource_48213", "Container": "mp4", "MediaStreams": [{ "Type": "Subtitle", "Index": 1, "IsTextSubtitleStream": true }] }]
+    }
+  ],
+  "TotalRecordCount": 1
+}

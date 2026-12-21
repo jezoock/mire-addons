@@ -1,0 +1,26 @@
+{
+  "Items": [
+    {
+      "Name": "Début",
+      "Id": "81930a4b5c6d7e8f9012a3b4c5d6e7f8",
+      "Type": "Audio",
+      "Album": "Premier album",
+      "AlbumId": "92a4b5c6d7e8f9012a3b4c5d6e7f8091",
+      "AlbumPrimaryImageTag": "ffff6666",
+      "AlbumArtist": "Les Exemples",
+      "Artists": ["Les Exemples", "Invitée"],
+      "IndexNumber": 3,
+      "ProductionYear": 2019,
+      "MediaSources": [{ "Id": "81930a4b5c6d7e8f9012a3b4c5d6e7f8", "Container": "flac" }]
+    },
+    {
+      "Name": "Sans pochette",
+      "Id": "a4b5c6d7e8f9012a3b4c5d6e7f809192",
+      "Type": "Audio",
+      "AlbumArtist": "Les Exemples",
+      "MediaSources": [{ "Id": "a4b5c6d7e8f9012a3b4c5d6e7f809192", "Container": "mp3" }]
+    }
+  ],
+  "TotalRecordCount": 2,
+  "StartIndex": 0
+}
