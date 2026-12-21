@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Boosteroid",
+      "description": "Boosteroid dans Streaming : ouvre le site de jeu en ligne dans Mire, la manette va au jeu (F9 rend la main à Mire). Un compte Boosteroid est nécessaire ; le service est payant."
+    }
+  }
+}
