@@ -34,6 +34,8 @@ export function groupChannels(entries) {
       const n = num ? Number.parseInt(num, 10) : NaN;
       map.set(key, { number: Number.isFinite(n) ? n : null, name, logo: e.logo, group: e.group, variants: [] });
     }
+    // Toutes les variantes ne portent pas forcément le `tvg-id` : le premier de la liste vaut pour la chaîne.
+    if (e.tvgId) map.get(key).tvgId ||= e.tvgId;
     map.get(key).variants.push({ label, url: e.url, q: qualityOf(label, e.url) });
   }
   return [...map.values()].sort((a, b) => {

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.epg.xmltv",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "xmltv",
+        "main": "dist/guide.mjs",
+        "kinds": ["tv"]
+      }
+    ]
+  },
+  "settings": [
+    {
+      "key": "guide",
+      "type": "url"
+    }
+  ],
+  "i18n": "i18n/"
+}

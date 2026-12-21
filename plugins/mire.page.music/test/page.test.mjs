@@ -13,9 +13,9 @@ describe(ID, () => {
   const manifeste = lire('mire-plugin.json');
   const page = lire(`pages/${PAGE}.json`);
 
-  it('est un plugin de données sans permission, en 1.0.0', () => {
+  it('est un plugin de données sans permission, en 1.1.0', () => {
     assert.equal(manifeste.id, ID);
-    assert.equal(manifeste.version, '1.0.0');
+    assert.equal(manifeste.version, '1.1.0');
     assert.equal(manifeste.level, 'data');
     assert.equal(manifeste.permissions, undefined);
     assert.equal(manifeste.main, undefined);

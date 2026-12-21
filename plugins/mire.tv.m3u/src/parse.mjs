@@ -1,7 +1,7 @@
 /**
  * Lecture d'une liste de chaînes M3U (reprise de `parseM3U` du cœur de Mire, `src/main/tv/channels.ts`, avant P5-06) :
- * une entrée par ligne qui n'est pas un commentaire, avec le titre, le logo, le groupe et le numéro de chaîne de la
- * ligne `#EXTINF` qui la précède.
+ * une entrée par ligne qui n'est pas un commentaire, avec le titre, le logo, le groupe, le numéro de chaîne et
+ * l'identifiant dans les guides de programmes (`tvg-id`) de la ligne `#EXTINF` qui la précède.
  */
 export function parseM3U(text) {
   const out = [];
@@ -32,6 +32,8 @@ export function parseM3U(text) {
         group: attrs['group-title'] || '',
         chno: attrs['tvg-chno'] || '',
       };
+      const tvgId = attrs['tvg-id']?.trim();
+      if (tvgId) cur.tvgId = tvgId;
     } else if (!line.startsWith('#')) {
       if (cur) {
         out.push({ ...cur, url: line });
