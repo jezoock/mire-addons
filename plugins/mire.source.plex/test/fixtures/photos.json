@@ -1,0 +1,16 @@
+{
+  "MediaContainer": {
+    "librarySectionID": 4,
+    "Metadata": [
+      {
+        "ratingKey": "401",
+        "type": "photo",
+        "title": "IMG_0042",
+        "parentTitle": "Vacances",
+        "year": 2023,
+        "thumb": "/library/metadata/401/thumb/1700000009",
+        "Media": [{ "id": 10, "Part": [{ "id": 41, "key": "/library/parts/41/1700000009/file.jpg" }] }]
+      }
+    ]
+  }
+}

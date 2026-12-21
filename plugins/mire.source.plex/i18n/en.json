@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Plex server",
+      "description": "Adds the movies, shows, music and photos of a Plex server (at home or remote) to the library, with their posters. Add its address (for example http://192.168.1.10:32400) and choose “Plex server”. The server asks for your Plex token: Mire keeps it and never shows it again. Mire only reads and plays the files as they are on the server."
+    },
+    "source": {
+      "name": "Plex server",
+      "status": "the server responded with code {status}",
+      "unauthorized": "Plex token missing or refused",
+      "notPlex": "this address does not look like a Plex server",
+      "unreachable": "server unreachable",
+      "elsewhere": "the server sends you to another address",
+      "part": "part {n}"
+    }
+  }
+}

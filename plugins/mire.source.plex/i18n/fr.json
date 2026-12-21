@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Serveur Plex",
+      "description": "Ajoute à la bibliothèque les films, les séries, la musique et les photos d’un serveur Plex (chez vous ou à distance), avec leurs affiches. Ajoutez son adresse (par exemple http://192.168.1.10:32400) en choisissant « Serveur Plex ». Le serveur demande votre jeton Plex : Mire le garde et ne le montre plus. Mire ne fait que lire et joue les fichiers tels qu’ils sont sur le serveur."
+    },
+    "source": {
+      "name": "Serveur Plex",
+      "status": "le serveur a répondu avec le code {status}",
+      "unauthorized": "jeton Plex absent ou refusé",
+      "notPlex": "cette adresse ne ressemble pas à un serveur Plex",
+      "unreachable": "serveur injoignable",
+      "elsewhere": "le serveur renvoie vers une autre adresse",
+      "part": "partie {n}"
+    }
+  }
+}

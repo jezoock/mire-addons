@@ -1,0 +1,12 @@
+{
+  "MediaContainer": {
+    "size": 4,
+    "title1": "Plex Library",
+    "Directory": [
+      { "key": "1", "type": "movie", "title": "Films", "agent": "tv.plex.agents.movie" },
+      { "key": "2", "type": "show", "title": "Séries", "agent": "tv.plex.agents.series" },
+      { "key": "3", "type": "artist", "title": "Musique", "agent": "tv.plex.agents.music" },
+      { "key": "4", "type": "photo", "title": "Photos", "agent": "com.plexapp.agents.none" }
+    ]
+  }
+}
