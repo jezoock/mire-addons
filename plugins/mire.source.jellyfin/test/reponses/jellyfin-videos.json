@@ -1,0 +1,75 @@
+{
+  "Items": [
+    {
+      "Name": "Amélie",
+      "Id": "0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+      "Type": "Movie",
+      "ProductionYear": 2001,
+      "ImageTags": { "Primary": "aaaa1111" },
+      "BackdropImageTags": ["bbbb2222"],
+      "MediaSources": [
+        {
+          "Id": "0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+          "Container": "mkv",
+          "MediaStreams": [
+            { "Type": "Video", "Index": 0, "Codec": "h264" },
+            { "Type": "Audio", "Index": 1, "Codec": "aac" },
+            { "Type": "Subtitle", "Index": 2, "Codec": "subrip", "IsExternal": true, "IsTextSubtitleStream": true },
+            { "Type": "Subtitle", "Index": 3, "Codec": "pgssub", "IsTextSubtitleStream": false }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Le titre & l’épisode",
+      "Id": "1b2c3d4e5f60718293a4b5c6d7e8f901",
+      "Type": "Episode",
+      "SeriesName": "Friends",
+      "SeriesId": "2c3d4e5f60718293a4b5c6d7e8f9012a",
+      "SeriesPrimaryImageTag": "cccc3333",
+      "ParentIndexNumber": 1,
+      "IndexNumber": 4,
+      "ImageTags": { "Primary": "dddd4444" },
+      "ParentBackdropItemId": "2c3d4e5f60718293a4b5c6d7e8f9012a",
+      "ParentBackdropImageTags": ["eeee5555"],
+      "MediaSources": [{ "Id": "1b2c3d4e5f60718293a4b5c6d7e8f901", "Container": "mov,mp4,m4a,3gp,3g2,mj2", "MediaStreams": [] }]
+    },
+    {
+      "Name": "Épisode sans numéro",
+      "Id": "3d4e5f60718293a4b5c6d7e8f9012a3b",
+      "Type": "Episode",
+      "SeriesName": "Friends",
+      "MediaSources": [{ "Id": "3d4e5f60718293a4b5c6d7e8f9012a3b", "Container": "avi" }]
+    },
+    {
+      "Name": "Vidéo de vacances",
+      "Id": "4e5f60718293a4b5c6d7e8f9012a3b4c",
+      "Type": "Video",
+      "MediaSources": [{ "Id": "4e5f60718293a4b5c6d7e8f9012a3b4c", "Container": "mp4" }]
+    },
+    {
+      "Name": "Image disque",
+      "Id": "5f60718293a4b5c6d7e8f9012a3b4c5d",
+      "Type": "Movie",
+      "MediaSources": [{ "Id": "5f60718293a4b5c6d7e8f9012a3b4c5d", "Container": "iso" }]
+    },
+    {
+      "Name": "Identifiant inattendu",
+      "Id": "../../Users",
+      "Type": "Movie",
+      "MediaSources": [{ "Id": "x", "Container": "mkv" }]
+    },
+    {
+      "Name": "Une série entière",
+      "Id": "6071829",
+      "Type": "Series"
+    },
+    {
+      "Id": "7182930",
+      "Type": "Movie",
+      "MediaSources": [{ "Id": "7182930", "Container": "mkv" }]
+    }
+  ],
+  "TotalRecordCount": 8,
+  "StartIndex": 0
+}
