@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Home DLNA shares",
+      "description": "Adds the videos, music and pictures shared on your home network by a box, a NAS or sharing software (MiniDLNA, Plex or Jellyfin in DLNA mode…) to the library. Mire finds these devices by itself and only reads them: it never changes anything on them, and never goes on the Internet for this."
+    },
+    "source": {
+      "name": "Home DLNA shares"
+    },
+    "settings": {
+      "discover": {
+        "label": "Look for shares on the home network",
+        "help": "Mire looks for devices that share media each time the library is scanned."
+      },
+      "addresses": {
+        "label": "Addresses of shares to add",
+        "help": "Only if a device is not found by itself. One per line: the address of its description, with its IP address (for example http://192.168.1.20:8200/rootDesc.xml). Internet addresses are refused."
+      },
+      "ignore": {
+        "label": "Shares not to add",
+        "help": "One name per line, as shown in the “Server” info of the items."
+      }
+    }
+  }
+}

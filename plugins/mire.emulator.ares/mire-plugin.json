@@ -1,0 +1,28 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.emulator.ares",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "data",
+  "contributes": {
+    "apps": [
+      {
+        "id": "ares",
+        "file": "apps/ares.json"
+      }
+    ],
+    "systems": [
+      {
+        "id": "megacd",
+        "file": "systems/megacd.json"
+      },
+      {
+        "id": "sega32x",
+        "file": "systems/sega32x.json"
+      }
+    ]
+  },
+  "i18n": "i18n/"
+}

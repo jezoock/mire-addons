@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Thème Mur d’affiches",
+      "description": "De grandes affiches en grille serrée, sur un fond sombre qui les met en valeur : on voit beaucoup de films et de jeux d’un coup."
+    },
+    "themes": {
+      "affiches": {
+        "name": "Mur d’affiches",
+        "description": "Grandes affiches en grille dense, menu en haut."
+      }
+    },
+    "palettes": {
+      "affiches": {
+        "name": "Mur d’affiches"
+      }
+    }
+  }
+}

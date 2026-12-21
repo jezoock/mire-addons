@@ -1,0 +1,28 @@
+{
+  "kind": "emulator",
+  "site": "https://xemu.app",
+  "source": {
+    "github": "xemu-project/xemu",
+    "files": {
+      "windows": "xemu-*-windows-x86_64.zip",
+      "linux": "xemu-*-x86_64.AppImage"
+    }
+  },
+  "program": {
+    "windows": "xemu.exe",
+    "linux": "*.AppImage"
+  },
+  "args": ["-full-screen", "-dvd_path", "{rom}"],
+  "consoles": [
+    {
+      "id": "xbox",
+      "libretro": "Microsoft - Xbox",
+      "folder": "Xbox",
+      "extensions": [".iso", ".xiso"]
+    }
+  ],
+  "bios": {
+    "windows": ["appData", "xemu", "xemu"],
+    "linux": ["xdgData", "xemu", "xemu"]
+  }
+}

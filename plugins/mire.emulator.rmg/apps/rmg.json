@@ -1,0 +1,29 @@
+{
+  "kind": "emulator",
+  "site": "https://github.com/Rosalie241/RMG",
+  "source": {
+    "github": "Rosalie241/RMG",
+    "files": {
+      "windows": "RMG-Portable-Windows64-v*.zip"
+    }
+  },
+  "program": {
+    "windows": "RMG.exe"
+  },
+  "args": [
+    "--fullscreen",
+    "{rom}"
+  ],
+  "consoles": [
+    {
+      "id": "n64",
+      "libretro": "Nintendo - Nintendo 64",
+      "folder": "Nintendo 64",
+      "extensions": [
+        ".n64",
+        ".z64",
+        ".v64"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "emulator",
+  "site": "https://xenia.jp",
+  "source": {
+    "github": "xenia-canary/xenia-canary-releases",
+    "files": {
+      "windows": "xenia_canary*windows*.zip"
+    }
+  },
+  "program": {
+    "windows": "xenia_canary.exe"
+  },
+  "args": [
+    "--fullscreen",
+    "{rom}"
+  ],
+  "consoles": [
+    {
+      "id": "xbox360",
+      "libretro": "Microsoft - Xbox 360",
+      "folder": "Xbox 360",
+      "extensions": [
+        ".iso",
+        ".xex",
+        ".zar"
+      ]
+    }
+  ]
+}

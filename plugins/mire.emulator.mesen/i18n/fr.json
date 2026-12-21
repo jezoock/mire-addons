@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Mesen",
+      "description": "Mesen (version communautaire MesenCE, la version d'origine n'étant plus développée) dans la boutique de Mire : installation depuis sa page GitHub officielle, consoles Nintendo, Sega, NEC et Bandai, rappel des BIOS facultatifs. Windows seulement pour l'instant. Mire ne fournit aucun BIOS, firmware ni clé."
+    },
+    "apps": {
+      "mesen": {
+        "name": "Mesen",
+        "description": "NES, Super Nintendo, Game Boy, Game Boy Color, Game Boy Advance, PC Engine, Master System, Game Gear, WonderSwan et WonderSwan Color.",
+        "bios": "Facultatif : boot ROM de Game Boy, Game Boy Color, Super Game Boy et Game Boy Advance, BIOS CD du PC Engine, et boot ROM de la WonderSwan. À indiquer dans Mesen (réglages de chaque console) ; Mire n'en fournit aucun."
+      }
+    },
+    "systems": {
+      "wonderswan": {
+        "bios": "Boot ROM facultative (bootrom.ws), tirée de votre propre console. Sans elle, Mesen saute l'écran de démarrage. Mire n'en fournit aucune."
+      },
+      "wonderswan-color": {
+        "bios": "Boot ROM facultatives (bootrom.wsc, et bootrom_sc.wsc pour la SwanCrystal), tirées de votre propre console. Sans elles, Mesen saute l'écran de démarrage. Mire n'en fournit aucune."
+      }
+    }
+  }
+}

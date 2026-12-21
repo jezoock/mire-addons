@@ -1,0 +1,38 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.source.dlna",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "privileged",
+  "contributes": {
+    "sources": [
+      {
+        "id": "src-dlna",
+        "main": "src/source.mjs"
+      }
+    ]
+  },
+  "permissions": {
+    "localNetwork": true
+  },
+  "settings": [
+    {
+      "key": "discover",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "key": "addresses",
+      "type": "list",
+      "default": []
+    },
+    {
+      "key": "ignore",
+      "type": "list",
+      "default": []
+    }
+  ],
+  "i18n": "i18n/"
+}

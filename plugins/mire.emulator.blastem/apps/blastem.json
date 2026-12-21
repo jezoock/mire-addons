@@ -1,0 +1,46 @@
+{
+  "kind": "emulator",
+  "site": "https://www.retrodev.com/blastem/",
+  "source": {
+    "page": "https://www.retrodev.com/blastem/",
+    "links": {
+      "windows": "https://www.retrodev.com/blastem/blastem-win64-*.zip"
+    }
+  },
+  "program": {
+    "windows": "blastem.exe"
+  },
+  "args": [
+    "-f",
+    "{rom}"
+  ],
+  "consoles": [
+    {
+      "id": "md",
+      "libretro": "Sega - Mega Drive - Genesis",
+      "folder": "Mega Drive",
+      "extensions": [
+        ".md",
+        ".gen",
+        ".smd",
+        ".bin"
+      ]
+    },
+    {
+      "id": "sms",
+      "libretro": "Sega - Master System - Mark III",
+      "folder": "Master System",
+      "extensions": [
+        ".sms"
+      ]
+    },
+    {
+      "id": "gg",
+      "libretro": "Sega - Game Gear",
+      "folder": "Game Gear",
+      "extensions": [
+        ".gg"
+      ]
+    }
+  ]
+}

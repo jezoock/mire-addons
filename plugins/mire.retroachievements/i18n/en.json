@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "RetroAchievements",
+      "description": "The achievements of your console games and your progress, with the game’s artwork, from RetroAchievements. Needs your RetroAchievements account: username and web API key, entered in the settings."
+    },
+    "settings": {
+      "username": {
+        "label": "RetroAchievements username",
+        "help": "The name of your account on retroachievements.org (free)."
+      },
+      "apiKey": {
+        "label": "RetroAchievements web API key",
+        "help": "On retroachievements.org, open “Settings” (account settings): the key is in the “Keys” section."
+      }
+    },
+    "retroachievements": {
+      "skipped": "games (RetroAchievements account missing)",
+      "noKey": "Add your RetroAchievements username and web API key in the RetroAchievements plugin settings to look up achievements.",
+      "keyRefused": "RetroAchievements account refused. Check the username and web API key in the RetroAchievements plugin settings.",
+      "unreachable": "Can’t reach RetroAchievements. Check your internet connection.",
+      "busy": "RetroAchievements is receiving too many requests. Try again in a moment.",
+      "status": "RetroAchievements responded with code {status}.",
+      "unknownSystemConfig": "Unknown console system: add \"system\" to its configuration.",
+      "unknownSystem": "Unknown console system: set it with \"Edit console\".",
+      "summary": "Achievements: {count} ({points} points).",
+      "progress": "Your progress: {earned} of {count} ({percent}%), {earnedPoints} points out of {points}.",
+      "hardcore": "Unlocked in hardcore mode: {hardcore}.",
+      "none": "No achievement unlocked yet.",
+      "complete": "Every achievement is unlocked. Well done!",
+      "todo": "Still to unlock: {list}.",
+      "candidate": "{console}, {count} achievements"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "kind": "emulator",
+  "site": "https://eden-emu.dev",
+  "source": {
+    "page": "https://git.eden-emu.dev/eden-emu/eden/releases",
+    "links": {
+      "windows": "https://git.eden-emu.dev/eden-emu/eden/releases/download/*/*windows*amd64*.zip",
+      "linux": "https://git.eden-emu.dev/eden-emu/eden/releases/download/*/*amd64*.AppImage"
+    }
+  },
+  "program": {
+    "windows": "eden.exe",
+    "linux": "*.AppImage"
+  },
+  "args": [
+    "-f",
+    "-g",
+    "{rom}"
+  ],
+  "consoles": [
+    {
+      "id": "switch",
+      "libretro": "Nintendo - Nintendo Switch",
+      "folder": "Switch",
+      "extensions": [
+        ".nsp",
+        ".xci",
+        ".nro",
+        ".nso",
+        ".nca"
+      ]
+    }
+  ],
+  "bios": {
+    "portable": {
+      "markers": [
+        "user"
+      ],
+      "dir": [
+        "user",
+        "keys"
+      ]
+    },
+    "windows": [
+      "appData",
+      "eden",
+      "keys"
+    ],
+    "linux": [
+      "xdgData",
+      "eden",
+      "keys"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "emulator",
+  "site": "https://rpcs3.net",
+  "source": {
+    "github": "RPCS3/rpcs3-binaries-win",
+    "files": {
+      "windows": "rpcs3-v*_win64_msvc.7z"
+    }
+  },
+  "program": {
+    "windows": "rpcs3.exe"
+  },
+  "args": ["--no-gui", "--fullscreen", "{rom}"],
+  "consoles": [
+    {
+      "id": "ps3",
+      "libretro": "Sony - PlayStation 3",
+      "folder": "PlayStation 3",
+      "extensions": [".iso"]
+    }
+  ]
+}

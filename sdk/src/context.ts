@@ -22,10 +22,17 @@ export interface HttpRequestOptions {
   maxBytes?: number;
 }
 
-/** Options de lecture d'un fichier. */
+/**
+ * Options de lecture d'un fichier. Avec `length` (P6-02), seule une partie du fichier est lue : `length` octets au plus
+ * à partir de `offset` (moins à la fin du fichier, rien au-delà) ; la taille du fichier n'est alors pas limitée.
+ */
 export interface ReadOptions {
   /** Taille maximale du fichier, en octets : 8 Mio par défaut, 64 Mio au plus (comme `HttpRequestOptions.maxBytes`). */
   maxBytes?: number;
+  /** Début de la partie lue, en octets (0 par défaut) ; seulement avec `length`. */
+  offset?: number;
+  /** Nombre d'octets lus au plus, `maxBytes` au plus. */
+  length?: number;
 }
 
 /** Réponse d'une requête HTTP. */
@@ -125,7 +132,11 @@ export interface PluginLog {
   error(message: string, ...details: unknown[]): void;
 }
 
-/** Événements de Mire qu'un plugin peut écouter. */
+/**
+ * Événements de Mire qu'un plugin peut écouter : `language` (`{ language }`, langue de l'interface changée) ;
+ * `systems` (`{ systems: [{ id, extensions }] }`, consoles ajoutées par les plugins actifs, P6-25a), envoyé au
+ * démarrage du plugin quand il y en a, puis à chaque changement.
+ */
 export interface PluginEvents {
   /** Abonnement à un événement ; rend de quoi se désabonner. */
   on(event: string, listener: (payload: unknown) => void): () => void;

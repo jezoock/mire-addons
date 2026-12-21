@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Poster wall theme",
+      "description": "Large posters in a tight grid on a dark background that makes them stand out: lots of films and games in view at once."
+    },
+    "themes": {
+      "affiches": {
+        "name": "Poster wall",
+        "description": "Large posters in a dense grid, menu at the top."
+      }
+    },
+    "palettes": {
+      "affiches": {
+        "name": "Poster wall"
+      }
+    }
+  }
+}

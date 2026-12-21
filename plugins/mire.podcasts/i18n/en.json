@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Podcasts",
+      "description": "Subscribe to your podcasts and listen to their episodes. Add a podcast’s feed address (RSS) to your library, or follow a podcast by name with Apple Podcasts’ free directory. No account or key needed. Episodes play online; downloading them for offline listening is not possible yet."
+    },
+    "source": {
+      "name": "Podcasts",
+      "status": "the feed server responded with code {status}",
+      "unreachable": "feed unreachable",
+      "elsewhere": "the feed sends you to another address: add the feed’s new address",
+      "notFeed": "this address is not a podcast feed",
+      "tooBig": "the feed is too big to be read"
+    },
+    "tags": {
+      "podcast": "Podcast"
+    },
+    "infos": {
+      "published": "Release date",
+      "duration": "Length (seconds)"
+    },
+    "settings": {
+      "shows": {
+        "label": "Podcasts to follow",
+        "help": "One per line: the podcast’s name (“Radiolab”), its Apple Podcasts link or its number, up to 10. With a name, Mire takes the first podcast found: if it is not the right one, paste its Apple Podcasts link. For an RSS feed, add its address to the library instead (Add an address)."
+      },
+      "country": {
+        "label": "Directory country",
+        "help": "Two letters (FR, BE, CA, US…). Empty: the country of Mire’s language."
+      },
+      "episodes": {
+        "label": "Episodes per podcast",
+        "options": {
+          "25": "25",
+          "50": "50",
+          "100": "100",
+          "200": "200"
+        }
+      },
+      "secureOnly": {
+        "label": "Only secure episodes",
+        "help": "Keeps the episodes whose address is https. Turn off to also list the others."
+      }
+    }
+  }
+}

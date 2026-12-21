@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "ares",
+      "description": "ares dans la boutique de Mire : installation depuis sa page GitHub officielle, consoles Sega Mega-CD et 32X, rappel des BIOS. Windows seulement pour l'instant. Mire ne fournit aucun BIOS, firmware ni clé."
+    },
+    "apps": {
+      "ares": {
+        "name": "ares",
+        "description": "Mega-CD et 32X.",
+        "bios": "Mega-CD : un BIOS par région (noms habituels : bios_CD_U.bin, bios_CD_E.bin, bios_CD_J.bin). 32X : 32X_G_BIOS.BIN, 32X_M_BIOS.BIN et 32X_S_BIOS.BIN. À tirer de vos propres consoles et à indiquer dans ares ; Mire n'en fournit aucun."
+      }
+    },
+    "systems": {
+      "megacd": {
+        "bios": "Un BIOS par région, tiré de votre propre Mega-CD. À indiquer dans l'émulateur ; Mire n'en fournit aucun."
+      },
+      "sega32x": {
+        "bios": "Les trois BIOS du 32X, tirés de votre propre console. À indiquer dans l'émulateur ; Mire n'en fournit aucun."
+      }
+    }
+  }
+}

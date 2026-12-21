@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Trakt",
+      "description": "Infos des films et séries depuis Trakt, et ce que vous y avez déjà vu. Demande votre compte Trakt et une application Trakt (identifiant et secret, créés par vous sur trakt.tv). Rien n’est envoyé à Trakt tant que vous n’activez pas la synchronisation."
+    },
+    "settings": {
+      "sync": {
+        "label": "Activer la synchronisation avec Trakt",
+        "help": "Tant que ce réglage est désactivé, Mire n’envoie rien à Trakt. Activé, le plugin relie votre compte : un code s’affiche dans « État de la connexion », à saisir sur trakt.tv/activate. Désactivé, le compte est délié."
+      },
+      "clientId": {
+        "label": "Identifiant de l’application Trakt",
+        "help": "Créez une application sur trakt.tv/oauth/applications (adresse de redirection : urn:ietf:wg:oauth:2.0:oob), puis collez ici son « Client ID »."
+      },
+      "clientSecret": {
+        "label": "Secret de l’application Trakt",
+        "help": "Le « Client Secret » de la même application. Il reste sur cet ordinateur."
+      },
+      "connection": {
+        "label": "État de la connexion",
+        "help": "Rempli par le plugin (code à saisir sur trakt.tv, compte relié…). Inutile de le modifier."
+      },
+      "language": {
+        "label": "Langue des fiches",
+        "help": "« auto » : la langue de Mire. Sinon un code comme fr, en ou fr-FR. Sans traduction, la fiche reste dans sa langue d’origine."
+      }
+    },
+    "trakt": {
+      "skipped": "films et séries (Trakt non configuré)",
+      "needSync": "Activez la synchronisation dans les réglages du plugin Trakt pour chercher les films et séries.",
+      "noKey": "Saisissez l’identifiant et le secret de votre application Trakt dans les réglages du plugin Trakt.",
+      "keyRefused": "Application Trakt refusée. Vérifiez l’identifiant et le secret dans les réglages du plugin Trakt.",
+      "unreachable": "Trakt est injoignable. Vérifiez la connexion Internet.",
+      "busy": "Trakt reçoit trop de demandes pour le moment. Réessayez dans quelques instants.",
+      "status": "Trakt a répondu avec le code {status}.",
+      "series": "Série",
+      "movie": "Film",
+      "watched": "Vu sur Trakt",
+      "connecting": "Connexion à Trakt…",
+      "enterCode": "Ouvrez {url} et saisissez le code {code} pour relier votre compte Trakt.",
+      "connected": "Compte Trakt relié.",
+      "codeExpired": "Le code a expiré. Désactivez puis réactivez la synchronisation pour en obtenir un nouveau.",
+      "codeDenied": "Autorisation refusée sur Trakt. Désactivez puis réactivez la synchronisation pour réessayer.",
+      "reconnect": "La connexion à Trakt a expiré. Désactivez puis réactivez la synchronisation pour vous reconnecter."
+    }
+  }
+}

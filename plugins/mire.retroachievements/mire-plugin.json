@@ -1,0 +1,32 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.retroachievements",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "retroachievements",
+        "main": "src/metadata.mjs",
+        "kinds": ["rom"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["retroachievements.org", "media.retroachievements.org"]
+  },
+  "settings": [
+    {
+      "key": "username",
+      "type": "text"
+    },
+    {
+      "key": "apiKey",
+      "type": "secret"
+    }
+  ],
+  "i18n": "i18n/"
+}

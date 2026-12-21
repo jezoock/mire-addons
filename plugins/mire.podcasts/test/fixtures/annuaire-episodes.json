@@ -1,0 +1,9 @@
+{
+  "resultCount": 4,
+  "results": [
+    { "wrapperType": "track", "kind": "podcast", "collectionId": 1234567890, "collectionName": "Les Voix du Soir", "artistName": "Atelier Radio", "artworkUrl600": "https://is1-ssl.mzstatic.com/image/thumb/voix/600x600bb.jpg", "primaryGenreName": "Société et culture" },
+    { "wrapperType": "podcastEpisode", "kind": "podcast-episode", "trackId": 1000000003, "trackName": "Épisode 3 : la nuit & le jour", "collectionName": "Les Voix du Soir", "collectionId": 1234567890, "episodeUrl": "https://cdn.exemple.fr/voix/ep3.mp3?token=a&b=2", "episodeContentType": "audio", "episodeFileExtension": "mp3", "description": "<p>Résumé avec <b>du HTML</b>.</p>", "releaseDate": "2026-12-08T05:00:00Z", "trackTimeMillis": 3723000, "artworkUrl160": "https://is1-ssl.mzstatic.com/image/thumb/voix/ep3-160.jpg", "artworkUrl600": "https://is1-ssl.mzstatic.com/image/thumb/voix/ep3-600.jpg", "genres": [{ "name": "Société et culture", "id": "1324" }] },
+    { "wrapperType": "podcastEpisode", "kind": "podcast-episode", "trackId": 1000000002, "trackName": "Épisode 2", "collectionName": "Les Voix du Soir", "episodeUrl": "https://cdn.exemple.fr/voix/ep2.m4a", "episodeContentType": "audio", "shortDescription": "Résumé court.", "releaseDate": "2026-12-01T05:00:00Z", "trackTimeMillis": 2400000, "genres": [{ "name": "Société et culture", "id": "1324" }] },
+    { "wrapperType": "podcastEpisode", "kind": "podcast-episode", "trackId": 1000000001, "trackName": "Sans fichier", "collectionName": "Les Voix du Soir", "releaseDate": "2026-11-24T05:00:00Z" }
+  ]
+}

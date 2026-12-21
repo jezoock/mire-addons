@@ -1,0 +1,24 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.theme.compact",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "compact",
+        "file": "theme.json"
+      }
+    ],
+    "palettes": [
+      {
+        "id": "compact",
+        "file": "palettes/compact.json"
+      }
+    ]
+  },
+  "i18n": "i18n/"
+}

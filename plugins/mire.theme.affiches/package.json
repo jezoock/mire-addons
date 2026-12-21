@@ -1,0 +1,17 @@
+{
+  "name": "mire.theme.affiches",
+  "private": true,
+  "description": "Thème Mur d’affiches (données seules)",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "palettes/",
+    "theme.json"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}

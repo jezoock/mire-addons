@@ -1,0 +1,17 @@
+{
+  "name": "mire.theme.salon",
+  "private": true,
+  "description": "Thème Salon (données seules)",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "palettes/",
+    "theme.json"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}

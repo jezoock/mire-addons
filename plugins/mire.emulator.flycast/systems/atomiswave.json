@@ -1,0 +1,10 @@
+{
+  "libretro": "Atomiswave",
+  "name": "Atomiswave",
+  "aliases": [
+    "atomiswave"
+  ],
+  "bios": [
+    "awbios.zip"
+  ]
+}
