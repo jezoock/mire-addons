@@ -25,6 +25,9 @@ export const TIMING = Object.freeze({
 /** Le guide a-t-il encore une émission qui n'est pas finie ? */
 const current = (guide, at) => !!guide && guide.lastEnd > at;
 
+/** Prochain téléchargement d'un guide reçu à `fetchedAt` : au rythme habituel, ou dès qu'il n'a plus rien à venir. */
+const nextRefresh = (guide, fetchedAt) => Math.min(fetchedAt + TIMING.refresh, Math.max(guide.lastEnd, fetchedAt + TIMING.retry));
+
 function indexed({ channels, partial }, fetchedAt) {
   let lastEnd = 0;
   for (const c of channels) for (const p of c.programmes) if (p[1] > lastEnd) lastEnd = p[1];
@@ -68,7 +71,7 @@ export default function createProvider(ctx, { now = Date.now, wait = TIMING.wait
         if (!saved || s.guide) return;
         s.guide = indexed(saved, saved.fetchedAt);
         // Gardé en partie ou dépassé : retéléchargé tout de suite.
-        s.next = saved.partial || !current(s.guide, now()) ? 0 : saved.fetchedAt + TIMING.refresh;
+        s.next = saved.partial || !current(s.guide, now()) ? 0 : nextRefresh(s.guide, saved.fetchedAt);
       })
       .catch(() => ctx.log.warn('Guide gardé illisible.'));
     return s.restored;
@@ -88,10 +91,17 @@ export default function createProvider(ctx, { now = Date.now, wait = TIMING.wait
       const read = await downloadGuide(ctx.http, s.url, { from: at, until: at + TIMING.window, language });
       // L'adresse a changé pendant le téléchargement : ce guide n'intéresse plus personne.
       if (state !== s) return;
-      s.guide = indexed(read, at);
-      const usable = current(s.guide, at);
-      s.failure = usable ? null : t('outdated');
-      s.next = at + (usable ? TIMING.refresh : TIMING.outdated);
+      const received = indexed(read, at);
+      if (!current(received, at)) {
+        // Guide vide ou dépassé : celui qu'on avait reste, s'il a encore des émissions à venir.
+        s.failure = t('outdated');
+        s.next = at + TIMING.outdated;
+        ctx.log.warn(s.failure);
+        return;
+      }
+      s.guide = received;
+      s.failure = null;
+      s.next = nextRefresh(received, at);
       // Écrit à part : la réponse n'attend pas, et un stockage plein ne fait rien perdre en mémoire.
       saveCache(ctx.storage, { source: s.source, fetchedAt: at, ...read }).catch(() => ctx.log.warn('Le guide n’a pas pu être gardé.'));
     } catch (err) {

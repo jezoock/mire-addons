@@ -75,6 +75,15 @@ describe('programme des chaînes', () => {
     late.release();
   });
 
+  it('guide court : retéléchargé dès qu’il n’a plus rien à venir, sans attendre 12 heures', async () => {
+    const { provider, calls, clock } = start();
+    await provider.guide(CHANNELS);
+    // Dernière émission gardée : minuit ; une minute après, il n'y a plus rien.
+    clock.now = at(24, 1);
+    await provider.guide(CHANNELS);
+    assert.equal(calls.length, 2);
+  });
+
   it('téléchargement trop long : « en cours » sans attendre, puis le programme à la demande suivante', async () => {
     const late = held();
     const { provider, calls } = start({ reply: late.reply, wait: 20 });
@@ -189,13 +198,16 @@ describe('échecs', () => {
     }
   });
 
-  it('après un échec, le guide précédent reste servi tant qu’il a des émissions à venir', async () => {
-    const fake = start({ reply: () => (fake.calls.length === 1 ? longGuide() : error('http-error')) });
-    await fake.provider.guide(CHANNELS);
-    fake.clock.now = NOW + TIMING.refresh + 1;
-    await fake.provider.guide(CHANNELS);
-    await settle();
-    assert.equal(titles(await fake.provider.guide(CHANNELS), fake.clock.now)[0][0], 'Longue émission');
+  it('après un échec ou un guide vide, le guide précédent reste servi tant qu’il a des émissions à venir', async () => {
+    for (const next of [() => error('http-error'), () => new TextEncoder().encode('<tv></tv>')]) {
+      const fake = start({ reply: () => (fake.calls.length === 1 ? longGuide() : next()) });
+      await fake.provider.guide(CHANNELS);
+      fake.clock.now = NOW + TIMING.refresh + 1;
+      await fake.provider.guide(CHANNELS);
+      await settle();
+      assert.equal(titles(await fake.provider.guide(CHANNELS), fake.clock.now)[0][0], 'Longue émission');
+      assert.equal(fake.calls.length, 2);
+    }
   });
 
   it('messages en anglais hors du français ; demande mal formée sans erreur', async () => {
