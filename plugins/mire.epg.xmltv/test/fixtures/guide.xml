@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tv SYSTEM "xmltv.dtd">
+<!-- Guide d'essai, forme d'un guide XMLTV habituel ; heures du 21/12/2026. -->
+<tv generator-info-name="essai">
+  <channel id="France2.fr">
+    <display-name lang="fr">France 2</display-name>
+    <display-name>France 2 HD</display-name>
+    <icon src="https://exemple.org/f2.png" />
+  </channel>
+  <channel id="Arte.fr"><display-name>Arte</display-name></channel>
+  <channel id="Vide.fr"><display-name>Chaîne sans émission</display-name></channel>
+
+  <programme start="20261221180000 +0100" stop="20261221200000 +0100" channel="France2.fr">
+    <title>Émission finie</title>
+  </programme>
+  <programme start="20261221200000 +0100" stop="20261221213000 +0100" channel="France2.fr">
+    <title lang="en">News</title>
+    <title lang="fr">Le journal &amp; la météo</title>
+    <desc lang="fr"><![CDATA[Actualités <du jour> & prévisions.]]></desc>
+    <category lang="fr">Info</category>
+    <credits><presenter>Quelqu'un</presenter></credits>
+  </programme>
+  <programme start="20261221213000 +0100" stop="20261221230000 +0100" channel="France2.fr">
+    <title>Film du soir &#233;t&#xE9;</title>
+  </programme>
+  <!-- Sans heure de fin : elle vient de l'émission suivante. -->
+  <programme start="20261221203000 +0100" channel="Arte.fr"><title>Documentaire</title></programme>
+  <programme start="20261221220000 +0100" channel="Arte.fr"><title>Magazine</title></programme>
+  <!-- Trop loin : hors de la fenêtre gardée. -->
+  <programme start="20261231200000 +0100" stop="20261231210000 +0100" channel="Arte.fr"><title>Réveillon</title></programme>
+  <!-- Chaîne sans élément <channel> : retrouvée par son identifiant seulement. -->
+  <programme start="20261221200000 +0100" stop="20261222000000 +0100" channel="Locale.fr"><title>Antenne libre</title></programme>
+</tv>

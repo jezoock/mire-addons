@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Programme TV (guide XMLTV)",
+      "description": "Montre sur la page Télévision l’émission en cours et la suivante de vos chaînes, d’après un guide des programmes au format XMLTV dont vous donnez l’adresse dans les Réglages."
+    },
+    "settings": {
+      "guide": {
+        "label": "Adresse du guide des programmes",
+        "help": "Un fichier XMLTV (.xml ou .xml.gz). L’adresse peut contenir votre clé personnelle : ne la partagez pas. Après un changement, le programme peut mettre quelques minutes à apparaître.",
+        "placeholder": "https://exemple.org/guide.xml.gz"
+      }
+    },
+    "guide": {
+      "noAddress": "Aucune adresse de guide : saisissez-la dans les Réglages.",
+      "loading": "Le guide est en cours de téléchargement.",
+      "unreachable": "Le guide est injoignable. Vérifiez la connexion et l’adresse.",
+      "status": "Le serveur du guide a répondu avec le code {status}.",
+      "redirected": "L’adresse du guide renvoie vers un autre site : saisissez l’adresse finale.",
+      "tooBig": "Le guide est trop gros.",
+      "invalid": "Cette adresse ne donne pas un guide XMLTV lisible.",
+      "declaration": "Le guide contient des définitions que Mire refuse par sécurité.",
+      "outdated": "Le guide ne contient aucune émission à venir."
+    }
+  }
+}

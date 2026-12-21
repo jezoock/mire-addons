@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "TV guide (XMLTV)",
+      "description": "Shows what is on now and next for your channels on the TV page, from an XMLTV programme guide whose address you enter in Settings."
+    },
+    "settings": {
+      "guide": {
+        "label": "Programme guide address",
+        "help": "An XMLTV file (.xml or .xml.gz). The address may contain your personal key: don’t share it. After a change, the guide can take a few minutes to appear.",
+        "placeholder": "https://example.org/guide.xml.gz"
+      }
+    },
+    "guide": {
+      "noAddress": "No guide address: enter it in Settings.",
+      "loading": "The guide is being downloaded.",
+      "unreachable": "Can't reach the guide. Check your connection and the address.",
+      "status": "The guide server responded with code {status}.",
+      "redirected": "The guide address redirects to another site: enter the final address.",
+      "tooBig": "The guide is too big.",
+      "invalid": "This address does not give a readable XMLTV guide.",
+      "declaration": "The guide contains definitions that Mire refuses for safety.",
+      "outdated": "The guide has no upcoming programmes."
+    }
+  }
+}
