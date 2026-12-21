@@ -1,0 +1,16 @@
+{
+  "name": "mire.screenscraper",
+  "private": true,
+  "description": "Infos et images des jeux rétro (ScreenScraper), avec le compte de l'utilisateur",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "src/"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}

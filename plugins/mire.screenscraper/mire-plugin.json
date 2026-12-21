@@ -1,0 +1,28 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.screenscraper",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "screenscraper",
+        "main": "src/metadata.mjs",
+        "kinds": ["rom"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["api.screenscraper.fr", "www.screenscraper.fr"]
+  },
+  "settings": [
+    { "key": "login", "type": "text" },
+    { "key": "password", "type": "secret" },
+    { "key": "devId", "type": "secret" },
+    { "key": "devPassword", "type": "secret" }
+  ],
+  "i18n": "i18n/"
+}
