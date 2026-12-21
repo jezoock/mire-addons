@@ -22,7 +22,7 @@ const NO_NUMBER = '#EXTM3U\n#EXTINF:0 tvg-logo="https://l/a.png",Chaîne locale\
 describe('manifeste et contrat', () => {
   it('code limité, `folders` pour une liste de cet ordinateur, ni hôte ni réseau local', () => {
     assert.equal(manifest.id, 'mire.tv.m3u');
-    assert.equal(manifest.version, '1.0.0');
+    assert.equal(manifest.version, '1.1.0');
     assert.equal(manifest.level, 'code');
     assert.deepEqual(manifest.permissions, { folders: true });
     assert.deepEqual(manifest.contributes, { sources: [{ id: 'tv-m3u', main: 'src/source.mjs' }] });
@@ -74,6 +74,35 @@ describe('scan', () => {
     assert.equal(e.key, 'tv:freebox|http://flux/a');
     assert.deepEqual(e.images, { logo: 'https://l/a.png' });
     assert.equal(channelKey('a|b', 3, []), 'tv:a%7Cb|3');
+  });
+
+  it('`tvg-id` de la liste gardé dans l’info `tvgId`, celui d’une variante vaut pour la chaîne ; la clé ne change pas', () => {
+    const text = [
+      '#EXTM3U',
+      '#EXTINF:0 tvg-chno="2",France 2 (standard)',
+      'http://x/2sd',
+      '#EXTINF:0 TVG-ID=" France2.fr " tvg-chno="2",France 2 (HD)',
+      'http://x/2hd',
+      '#EXTINF:0 tvg-id="autre.fr" tvg-chno="2",France 2 (bas débit)',
+      'http://x/2ld',
+      '#EXTINF:0 tvg-id="locale.fr",Chaîne locale',
+      'http://x/locale',
+      '#EXTINF:0 tvg-id="" tvg-chno="3",Sans identifiant',
+      'http://x/3',
+      `#EXTINF:0 tvg-id="${'a'.repeat(201)}" tvg-chno="4",Trop long`,
+      'http://x/4',
+      '',
+    ].join('\n');
+    const out = channelElements('box', groupChannels(parseM3U(text)), MAX_ITEMS);
+    assert.deepEqual(
+      out.map((e) => [e.key, e.infos]),
+      [
+        ['tv:box|2', { channel: 2, tvgId: 'France2.fr' }],
+        ['tv:box|3', { channel: 3 }],
+        ['tv:box|4', { channel: 4 }],
+        ['tv:box|http://x/locale', { tvgId: 'locale.fr' }],
+      ],
+    );
   });
 
   it('flux d’un autre genre écartés ; chaîne sans flux lisible omise ; deux chaînes de même clé : la première', () => {

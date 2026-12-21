@@ -24,6 +24,9 @@ export function normalizeUrl(u) {
   }
 }
 
+/** Longueur maximale d'un `tvg-id` (celle du SDK) : coupé, il ne désignerait plus rien, il est donc écarté. */
+const MAX_TVG_ID = 200;
+
 const escapePart = (s) => s.replace(/%/g, '%25').replace(/\|/g, '%7C');
 
 /** Clé d'une chaîne (`tvChannelKey` du cœur). */
@@ -38,6 +41,10 @@ export function channelElement(service, ch) {
   const variants = ch.variants.filter((v) => isStreamUrl(v.url));
   const main = pickVariant(variants);
   if (!main) return null;
+  // Numéro de la chaîne : tri de la page Télévision. `tvgId` : retrouve la chaîne dans un guide des programmes.
+  const infos = {};
+  if (ch.number !== null) infos.channel = ch.number;
+  if (ch.tvgId && ch.tvgId.length <= MAX_TVG_ID) infos.tvgId = ch.tvgId;
   return {
     key: channelKey(
       service,
@@ -47,8 +54,7 @@ export function channelElement(service, ch) {
     name: ch.name,
     open: { kind: 'stream', url: main.url, variants: variants.map((v) => ({ label: v.label || ch.name, url: v.url })) },
     tags: ['tv'],
-    // Numéro de la chaîne : tri de la page Télévision.
-    infos: ch.number === null ? {} : { channel: ch.number },
+    infos,
     images: isWebUrl(ch.logo) ? { logo: ch.logo } : {},
   };
 }
