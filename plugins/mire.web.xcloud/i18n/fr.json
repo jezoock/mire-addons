@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Xbox Cloud Gaming",
+      "description": "Xbox Cloud Gaming dans Streaming : ouvre le site de jeu en ligne dans Mire, la manette va au jeu (F9 rend la main à Mire). Un compte Microsoft est nécessaire, et un abonnement Game Pass pour la plupart des jeux."
+    }
+  }
+}

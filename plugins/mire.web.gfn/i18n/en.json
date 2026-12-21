@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "GeForce NOW",
+      "description": "GeForce NOW in Streaming: opens the online game site inside Mire and the controller goes to the game (F9 gives control back to Mire). An NVIDIA account is needed; some plans are paid."
+    }
+  }
+}
