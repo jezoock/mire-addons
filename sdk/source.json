@@ -1,26 +1,28 @@
 {
   "repository": "https://github.com/jezoock/mire",
   "path": "packages/plugin-sdk",
-  "commit": "539fa2cacfc445550f6ae20c61339dbb15226f76",
+  "commit": "086b0def31945e22803ebd9a3c14b3822df1394e",
   "version": "0.1.0",
   "files": {
     "src/cli.ts": "6d38996d56414746e3c700a9e6ab68f0df5071a791e0ef3be615effcdb232686",
-    "src/context.ts": "8dd510e04a3a5f9231e37cca46026f297ab5f3567a0a39377d90600f093c6c26",
-    "src/contributions.ts": "acacccaf0b719bc5437d6253a1be324b75058cec24ebc1816e4abc0e2dc2da36",
+    "src/context.ts": "a5a701e975889edb09340894177751a7cec7c9ccb784df92da8a49a44c7b9c2a",
+    "src/contributions.ts": "5aabc9788f168af98c8baeec72f6f5c4f298373a81b53ec5de67ebe0a54c188c",
     "src/element.ts": "5da4836451c3d398699559b22c6783ce6d08c83e794cea92d9ab669d8cf5e2c8",
     "src/i18n-tools.ts": "5cb10fe3630eca19f005d12e687e8a13d7e62981a52906437610456fcfa2a66b",
-    "src/index.ts": "85ee67079aa9ee27a4b401187c39531955565b0a5236b4e2d7836c6fd1344abf",
+    "src/index.ts": "eff576774142379382080c858e7885c71949eeb6fddbd12793b843f69b8fd3e4",
     "src/languages.ts": "6ba105593daf851e010df01d0eda08523950e001f6748466c41ceb3d20e0ed13",
-    "src/manifest.ts": "ef014c2673470519a55687a1e2366f6b0a0a615afe77d5362d9934fdbd73ab9c",
+    "src/manifest.ts": "548db4f9352148a65dfef38b339d7edc383a6a9c6ece500d2ae8bb7a9e5462dd",
     "src/semver.ts": "716addaa461664e4eb0400abb82f5923937b4e87804d053902fcfb94da990ba8",
     "src/systems.ts": "efdaf91b906fa80ddedeb5f9fe0cbdd5725791fe4dc5ae4d3e79da8bf497454e",
     "src/targets.ts": "e368ff2e164b3265e19c5f3e7f1aae3463ab3ecba44be3bce9818a302500547e",
     "src/theme-api.ts": "f663a4ac7485b22c8b5fd487571bb4f77717c7ba5bceebf3526f153f0d024f74",
     "src/theme-client.ts": "0f6f2fa6dce6b08c8bc1e8785534491dc6f112144529df418db88f9b284aab76",
-    "src/validate-dir.ts": "a3fe55c6ec73cc58dc3385cdf53764835df7acdac36daa2363eeb7fdec234861",
-    "src/validate.ts": "d639106865eeac8bcff8587be48e1408c65c0f5cae1864e44be5b55bed3bc20b",
-    "schema/mire-plugin.schema.json": "8503b074a0f8cc0fc91d83fef349120ae3d9f20109604b721e77710634aec0b9",
-    "README.md": "f148dddf44ea0e0806d4d021df707677f286d598c94582848c96930b659a8493",
-    "reference/en.json": "62a66ca0454fdef3c7a1060832716b5034223d435a7041b3b67c0461c58eedc6"
+    "src/tv-guide.ts": "52e03e4aaf7247c4e6719c0c8dcb12c1752c66c51075cf6722bb158e496f39a1",
+    "src/validate-dir.ts": "b0083ad3b6906e0cff2564b3235bdcc42f6adc67e4e58da847a0b8a75bb7a3de",
+    "src/validate.ts": "aa4088611f323429c2ef65862782ade7dee806db145b99ae5a28d7ad887d457e",
+    "src/web-apps.ts": "ec37ca29287fd86d711950284767330533715b515b4dd559f05e2913e3a53fed",
+    "schema/mire-plugin.schema.json": "71d7848892461c6a1250a7e28467d5418cde64e9dd4fb287ab4d0ec876c12c91",
+    "README.md": "8256fe5511124ccf5a3e557cd98fecac1b23bff475b0f04d7992dcd6856e0dc9",
+    "reference/en.json": "98a4eb61184be10f95ccd978e06dd3fb945da3469f2f9b1714e5a92371cb7900"
   }
 }
