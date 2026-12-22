@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Lieux des photos",
+      "description": "Ajoute la ville et le pays aux photos qui ont une position. Rien n’est envoyé tant que vous ne l’avez pas activé dans les réglages de ce plugin. La lecture de la position doit aussi être activée dans « Infos des photos ». Les grandes collections se remplissent en plusieurs fois. Données © les contributeurs d’OpenStreetMap."
+    },
+    "infos": {
+      "city": "Ville",
+      "country": "Pays"
+    },
+    "settings": {
+      "findPlaces": {
+        "label": "Trouver la ville et le pays de vos photos : leur position, arrondie à environ 1 km, est envoyée à OpenStreetMap (nominatim.openstreetmap.org)"
+      }
+    }
+  }
+}

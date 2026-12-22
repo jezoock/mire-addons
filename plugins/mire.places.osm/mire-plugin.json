@@ -1,0 +1,40 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.places.osm",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "taggers": [
+      {
+        "id": "places",
+        "main": "src/tagger.mjs",
+        "needs": ["latitude", "longitude"],
+        "infos": {
+          "city": {
+            "type": "text"
+          },
+          "country": {
+            "type": "text"
+          }
+        }
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["nominatim.openstreetmap.org"]
+  },
+  "dependencies": {
+    "mire.tags.exif": "^1.0.0"
+  },
+  "settings": [
+    {
+      "key": "findPlaces",
+      "type": "toggle",
+      "default": false
+    }
+  ],
+  "i18n": "i18n/"
+}

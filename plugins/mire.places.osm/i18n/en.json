@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Photo places",
+      "description": "Adds the city and country to photos that have a position. Nothing is sent until you turn it on in this plugin’s settings. Reading the position must also be turned on in “Photo details”. Large collections fill in over several sessions. Data © OpenStreetMap contributors."
+    },
+    "infos": {
+      "city": "City",
+      "country": "Country"
+    },
+    "settings": {
+      "findPlaces": {
+        "label": "Find the city and country of your photos: their position, rounded to about 1 km, is sent to OpenStreetMap (nominatim.openstreetmap.org)"
+      }
+    }
+  }
+}
