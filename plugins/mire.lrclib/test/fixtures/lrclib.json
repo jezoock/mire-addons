@@ -1,0 +1,108 @@
+{
+  "synced": {
+    "id": 1,
+    "name": "Aube",
+    "trackName": "Aube",
+    "artistName": "Les Essais",
+    "albumName": "Jour",
+    "duration": 201.0,
+    "instrumental": false,
+    "plainLyrics": "La lampe veille sur le quai\nLe train du soir ne revient pas",
+    "syncedLyrics": "[00:12.30] La lampe veille sur le quai\n[00:17.05] Le train du soir ne revient pas\n[00:21.00] "
+  },
+  "plain": {
+    "id": 2,
+    "name": "Aube",
+    "trackName": "Aube",
+    "artistName": "Les Essais",
+    "albumName": "Jour",
+    "duration": 201.0,
+    "instrumental": false,
+    "plainLyrics": "La lampe veille sur le quai\nLe train du soir ne revient pas",
+    "syncedLyrics": null
+  },
+  "instrumental": {
+    "id": 3,
+    "name": "Aube",
+    "trackName": "Aube",
+    "artistName": "Les Essais",
+    "albumName": "Jour",
+    "duration": 201.0,
+    "instrumental": true,
+    "plainLyrics": null,
+    "syncedLyrics": null
+  },
+  "empty": {
+    "id": 4,
+    "name": "Aube",
+    "trackName": "Aube",
+    "artistName": "Les Essais",
+    "albumName": "Jour",
+    "duration": 201.0,
+    "instrumental": false,
+    "plainLyrics": null,
+    "syncedLyrics": null
+  },
+  "notFound": {
+    "code": 404,
+    "name": "TrackNotFound",
+    "message": "Failed to find specified track"
+  },
+  "search": [
+    {
+      "id": 10,
+      "name": "Aube",
+      "trackName": "Aube",
+      "artistName": "Un Autre Groupe",
+      "albumName": "Jour",
+      "duration": 201.0,
+      "instrumental": false,
+      "plainLyrics": "Une autre chanson",
+      "syncedLyrics": "[00:01.00] Une autre chanson"
+    },
+    {
+      "id": 11,
+      "name": "Aube boréale",
+      "trackName": "Aube boréale",
+      "artistName": "Les Essais",
+      "albumName": "Jour",
+      "duration": 201.0,
+      "instrumental": false,
+      "plainLyrics": "Encore une autre",
+      "syncedLyrics": "[00:01.00] Encore une autre"
+    },
+    {
+      "id": 12,
+      "name": "Aube",
+      "trackName": "Aube",
+      "artistName": "Les Essais",
+      "albumName": "Jour (édition longue)",
+      "duration": 260.0,
+      "instrumental": false,
+      "plainLyrics": "Paroles de la version longue",
+      "syncedLyrics": "[00:40.00] Paroles de la version longue"
+    },
+    {
+      "id": 13,
+      "name": "Aube (Remastered 2011)",
+      "trackName": "Aube (Remastered 2011)",
+      "artistName": "Les Essais",
+      "albumName": "Rééditions",
+      "duration": 202.4,
+      "instrumental": false,
+      "plainLyrics": "La lampe veille sur le quai\nLe train du soir ne revient pas",
+      "syncedLyrics": null
+    },
+    {
+      "id": 14,
+      "name": "AUBE",
+      "trackName": "AUBE",
+      "artistName": "les essais",
+      "albumName": "Jour",
+      "duration": 200.0,
+      "instrumental": false,
+      "plainLyrics": "La lampe veille sur le quai\nLe train du soir ne revient pas",
+      "syncedLyrics": "[00:12.30] La lampe veille sur le quai\n[00:17.05] Le train du soir ne revient pas\n[00:21.00] "
+    }
+  ]
+}

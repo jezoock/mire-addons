@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Lyrics (LRCLIB)",
+      "description": "Shows the lyrics of the song you are listening to, following the music when possible. They come from LRCLIB, a free service with no account, which only receives the song’s title, artist, album and length."
+    },
+    "lrclib": {
+      "unreachable": "Can’t reach LRCLIB. Check your internet connection.",
+      "busy": "LRCLIB is receiving too many requests right now. Try again in a moment.",
+      "status": "LRCLIB responded with code {status}."
+    }
+  }
+}
