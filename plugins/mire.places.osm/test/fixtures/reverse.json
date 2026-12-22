@@ -1,0 +1,33 @@
+{
+  "_origine": "Réponses écrites à la main au format « jsonv2 » de Nominatim (géocodage inverse, zoom=10, addressdetails et namedetails) : le service n'était pas accessible depuis l'environnement d'écriture. À remplacer par des réponses enregistrées après un essai réel.",
+  "48.86,2.35": {
+    "addresstype": "city",
+    "name": "Paris",
+    "address": { "city": "Paris", "state": "Île-de-France", "country": "France", "country_code": "fr" },
+    "namedetails": { "name": "Paris", "name:fr": "Paris", "name:en": "Paris" }
+  },
+  "35.66,139.70": {
+    "addresstype": "city",
+    "name": "渋谷区",
+    "address": { "city": "渋谷区", "country": "日本", "country_code": "jp" },
+    "namedetails": { "name": "渋谷区", "name:en": "Shibuya", "name:fr": "Arrondissement de Shibuya" }
+  },
+  "51.51,-0.13": {
+    "addresstype": "city",
+    "name": "London",
+    "address": { "city": "London", "country": "United Kingdom", "country_code": "gb" },
+    "namedetails": { "name": "London", "name:fr": "Londres", "name:en": "London" }
+  },
+  "46.00,7.75": {
+    "addresstype": "county",
+    "name": "Visp",
+    "address": { "village": "Zermatt", "county": "Visp", "country": "Schweiz/Suisse/Svizzera/Svizra", "country_code": "ch" },
+    "namedetails": { "name": "Visp", "name:fr": "District de Viège" }
+  },
+  "24.00,10.00": {
+    "addresstype": "country",
+    "name": "Algérie ⵍⵣⵣⴰⵢⴻⵔ الجزائر",
+    "address": { "country": "Algérie ⵍⵣⵣⴰⵢⴻⵔ الجزائر", "country_code": "dz" }
+  },
+  "0.00,-30.00": { "error": "Unable to geocode" }
+}
