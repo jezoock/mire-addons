@@ -1,0 +1,22 @@
+{
+  "$schema": "../../sdk/schema/mire-plugin.schema.json",
+  "id": "mire.lrclib",
+  "version": "1.0.0",
+  "engines": {
+    "mire": "^1.0.0"
+  },
+  "level": "code",
+  "contributes": {
+    "metadata": [
+      {
+        "id": "lrclib",
+        "main": "src/metadata.mjs",
+        "kinds": ["track"]
+      }
+    ]
+  },
+  "permissions": {
+    "hosts": ["lrclib.net"]
+  },
+  "i18n": "i18n/"
+}

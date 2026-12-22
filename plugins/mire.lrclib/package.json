@@ -1,0 +1,16 @@
+{
+  "name": "mire.lrclib",
+  "private": true,
+  "description": "Paroles synchronisées du morceau écouté (LRCLIB)",
+  "files": [
+    "mire-plugin.json",
+    "i18n/",
+    "src/"
+  ],
+  "scripts": {
+    "validate": "mire-plugin validate . --official"
+  },
+  "devDependencies": {
+    "@mire/plugin-sdk": "0.1.0"
+  }
+}

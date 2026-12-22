@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "app": "1.0.0"
+  },
+  "messages": {
+    "plugin": {
+      "name": "Paroles (LRCLIB)",
+      "description": "Affiche les paroles du morceau écouté, qui suivent la musique quand c’est possible. Elles viennent de LRCLIB, un service gratuit et sans compte, qui reçoit seulement le titre, l’artiste, l’album et la durée du morceau."
+    },
+    "lrclib": {
+      "unreachable": "LRCLIB est injoignable. Vérifiez la connexion Internet.",
+      "busy": "LRCLIB reçoit trop de demandes en ce moment. Réessayez dans un instant.",
+      "status": "LRCLIB a répondu avec le code {status}."
+    }
+  }
+}
