@@ -4,6 +4,10 @@
  * retrouvent. Le nom suit la forme d'un nom de fichier (« Film (2001) », « Série S01E03 - Titre », « 01 - Titre »),
  * que lisent les tags automatiques des films, des séries et de la musique ; le dossier d'un morceau est
  * « Artiste - Album », que lit celui de la musique.
+ *
+ * Ce que le serveur sait d'une fiche (titre, série, saison, épisode…) est marqué sûr (`sure`, P7-04 de Mire) : les tags
+ * automatiques, qui devinent d'après le nom, ne le changent pas. Une vidéo porte elle-même `movie` ou `series`, et ces
+ * deux tags sont sûrs : une émission rangée par année (saison 2024) n'est plus classée en film.
  */
 import { addressOf } from './api.mjs';
 
@@ -18,6 +22,9 @@ export const SECTIONS = {
 const NAME_MAX = 500;
 const OVERVIEW_MAX = 1000;
 const GENRES_MAX = 20;
+
+/** Tags dont Plex sait s'ils conviennent à une vidéo : sa bibliothèque dit si c'est un film ou une série. */
+const VIDEO_TAGS = ['movie', 'series'];
 
 const text = (v, max = NAME_MAX) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const int = (v) => (Number.isInteger(v) && v >= 0 ? v : null);
@@ -38,14 +45,16 @@ const genresOf = (meta) =>
 const unsplit = (s) => s.replace(/\s+-\s+/g, ' – ');
 const musicFolder = (artist, album, section) => (artist && album ? `${unsplit(artist)} - ${album}` : unsplit(album || artist || section));
 
-/** Nom, infos et images (chemins du serveur) d'une fiche, selon sa bibliothèque. */
+/** Nom, tags, infos, infos et tags sûrs, images (chemins du serveur) d'une fiche, selon sa bibliothèque. */
 const DESCRIBE = {
   movie(meta, section) {
     const title = text(meta.title);
     const year = int(meta.year);
     return {
       name: title && year ? `${title} (${year})` : title,
+      tags: ['movie'],
       infos: { title, year, genres: genresOf(meta), overview: text(meta.summary, OVERVIEW_MAX), folder: section },
+      sure: { infos: ['title', 'year', 'genres', 'overview'], tags: VIDEO_TAGS },
       images: { poster: meta.thumb, background: meta.art },
     };
   },
@@ -58,7 +67,9 @@ const DESCRIBE = {
     const mark = season !== null && season < 100 && episode !== null && episode < 1000 ? ` S${pad(season)}E${pad(episode)}` : '';
     return {
       name: [`${series}${mark}`.trim(), title].filter(Boolean).join(' - '),
+      tags: ['series'],
       infos: { title, series, season, episode, year: int(meta.year), overview: text(meta.summary, OVERVIEW_MAX), folder: series || section },
+      sure: { infos: ['title', 'series', 'season', 'episode', 'year', 'overview'], tags: VIDEO_TAGS },
       images: { poster: meta.grandparentThumb || meta.parentThumb || meta.thumb, background: meta.grandparentArt || meta.art },
     };
   },
@@ -71,6 +82,7 @@ const DESCRIBE = {
     return {
       name: title && track ? `${pad(track)} - ${title}` : title,
       infos: { title, artist, album, track: track || null, year: int(meta.parentYear) ?? int(meta.year), folder: musicFolder(artist, album, section) },
+      sure: { infos: ['title', 'artist', 'album', 'track', 'year'] },
       images: { poster: meta.parentThumb || meta.grandparentThumb || meta.thumb, background: meta.grandparentArt || meta.art },
     };
   },
@@ -107,7 +119,7 @@ export function addElements(meta, { base, sort, section, t }, out, seen, max) {
   if (!meta || typeof meta !== 'object' || meta.deletedAt) return;
   const files = filesOf(meta, base);
   if (!files.length) return;
-  const { name, infos, images } = DESCRIBE[sort](meta, section);
+  const { name, tags = [], infos, sure, images } = DESCRIBE[sort](meta, section);
   const art = compact(Object.fromEntries(Object.entries(images).map(([k, v]) => [k, addressOf(base, v)])));
   files.forEach((url, i) => {
     const key = `remote:${url}`;
@@ -118,9 +130,11 @@ export function addElements(meta, { base, sort, section, t }, out, seen, max) {
       key,
       name: files.length > 1 ? `${label} - ${t('part', { n: i + 1 })}` : label,
       open: { kind: 'file', path: url },
-      tags: ['remote'],
+      tags: ['remote', ...tags],
       // `mediaType` : type de l'élément si l'extension du fichier n'est pas reconnue.
       infos: compact({ ...infos, server: base.host, mediaType: SECTIONS[sort].kind }),
+      // Mire ne garde que les infos sûres que l'élément donne vraiment (une année absente n'est pas garantie).
+      ...(sure ? { sure } : {}),
       images: { ...art },
     });
   });
