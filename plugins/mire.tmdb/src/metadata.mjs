@@ -21,15 +21,17 @@ export default function createMetadata(ctx) {
   const { t } = tmdb;
   const get = (pathname, params) => tmdb.get(pathname, params, { timeout: TIMEOUT });
 
-  // Listes des genres, lues une fois par langue ; pas gardées si TMDB n'a pas répondu.
+  // Listes des genres, lues une fois par langue ; pas gardées si TMDB n'a pas répondu en entier, ou vides.
   const genreMaps = new Map();
   function genres(lang) {
     if (!genreMaps.has(lang)) {
       if (genreMaps.size >= MEMORY) genreMaps.clear();
       const load = Promise.all([get('/genre/movie/list', { language: lang }).catch(() => null), get('/genre/tv/list', { language: lang }).catch(() => null)]).then(
         ([movies, series]) => {
-          if (!movies && !series) genreMaps.delete(lang);
-          return new Map([...(movies?.genres || []), ...(series?.genres || [])].map((g) => [g.id, g.name]));
+          const map = new Map([...(movies?.genres || []), ...(series?.genres || [])].map((g) => [g.id, g.name]));
+          // Une liste en échec ou vide (TMDB injoignable) n'est pas gardée : nouvel essai à la fiche suivante.
+          if (!movies || !series || !map.size) genreMaps.delete(lang);
+          return map;
         },
       );
       genreMaps.set(lang, load);
@@ -184,5 +186,10 @@ export default function createMetadata(ctx) {
     scrape: (item, override) => orFailure(() => scrape(item, override ?? undefined)),
     byId: (pick) => orFailure(() => byId(pick)),
     candidates: (query) => orFailure(() => candidates(query)),
+    // « Effacer les infos » (P7-01) : genres et séries déjà lus sont oubliés.
+    reset: () => {
+      genreMaps.clear();
+      series.clear();
+    },
   };
 }

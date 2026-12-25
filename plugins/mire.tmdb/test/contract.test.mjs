@@ -14,7 +14,7 @@ const manifest = read('mire-plugin.json');
 
 test('manifeste : identifiant de la règle P5-15, niveau code, seuls les hôtes TMDB', () => {
   assert.equal(manifest.id, 'mire.tmdb');
-  assert.equal(manifest.version, '1.0.0');
+  assert.equal(manifest.version, '1.1.0');
   assert.equal(manifest.level, 'code');
   assert.deepEqual(manifest.permissions, { hosts: ['api.themoviedb.org', 'image.tmdb.org'] });
   assert.deepEqual(manifest.contributes.metadata, [{ id: 'tmdb', main: 'src/metadata.mjs', kinds: ['video'] }]);

@@ -56,6 +56,32 @@ test('série : une seule recherche pour les épisodes traités ensemble, même a
   assert.equal(calls.filter((c) => c.url.includes('/search/tv')).length, 1);
 });
 
+test('effacer les infos (reset) : séries et genres déjà lus sont oubliés', async () => {
+  const { provider, calls } = setup();
+  const ep = (n) => ({ path: `/v/S01E0${n}`, name: `S01E0${n}`, dir: '/v/Le Bureau des légendes/Saison 1' });
+  await provider.scrape(ep(1));
+  await provider.scrape(ep(2));
+  const count = (part) => calls.filter((c) => c.url.includes(part)).length;
+  assert.equal(count('/search/tv'), 1);
+  assert.equal(count('/genre/tv/list'), 1);
+  await provider.reset();
+  await provider.scrape(ep(3));
+  assert.equal(count('/search/tv'), 2);
+  assert.equal(count('/genre/tv/list'), 2);
+});
+
+test('genres : une liste en échec ou vide n’est pas gardée, nouvel essai à la fiche suivante', async () => {
+  const url = `https://api.themoviedb.org/3/genre/movie/list?${Q}`;
+  let down = true;
+  const { provider, calls } = setup({ [url]: () => (down ? { status: 500, json: {} } : loadRoutes('tmdb')[url]) });
+  const film = { path: '/v/a.mkv', name: 'Le.Fabuleux.Destin.2001.1080p', dir: '/v' };
+  // Seule la liste des séries a répondu : genres incomplets, liste pas gardée.
+  assert.notEqual((await provider.scrape(film)).genre, 'Comédie, Romance');
+  down = false;
+  assert.equal((await provider.scrape(film)).genre, 'Comédie, Romance');
+  assert.equal(calls.filter((c) => c.url === url).length, 2);
+});
+
 test('erreur de TMDB : rendue { failure } (texte du plugin), la recherche de série n’est pas gardée', async () => {
   const url = `https://api.themoviedb.org/3/search/tv?query=Panne&${Q}`;
   const { provider, calls } = setup({ [url]: { status: 500, json: {} } });
