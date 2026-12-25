@@ -19,9 +19,9 @@ describe(ID, () => {
   const fr = lire('i18n/fr.json');
   const en = lire('i18n/en.json');
 
-  it('est un plugin de données sans permission, en 1.0.0, avec un émulateur', () => {
+  it('est un plugin de données sans permission, en 1.1.0, avec un émulateur', () => {
     assert.equal(manifeste.id, ID);
-    assert.equal(manifeste.version, '1.0.0');
+    assert.equal(manifeste.version, '1.1.0');
     assert.equal(manifeste.level, 'data');
     assert.equal(manifeste.permissions, undefined);
     assert.equal(manifeste.main, undefined);
@@ -39,6 +39,11 @@ describe(ID, () => {
     assert.deepEqual(Object.keys(emu.program), ['windows']);
     for (const m of [...Object.values(motifs), ...Object.values(emu.program)]) assert.ok(motifSimple(m), m);
     if (s.page) for (const m of Object.values(s.links)) assert.ok(new URL(m.replaceAll('*', 'x')).hostname.endsWith(new URL(s.page).hostname.replace(/^www\./, '')), m);
+  });
+
+  it('déclare son .exe de Windows comme une archive auto-extractible (extraite par Mire, jamais lancée)', () => {
+    assert.equal(emu.selfExtracting, true);
+    assert.match(emu.source.files.windows, /\.exe$/);
   });
 
   it('lance le jeu avec {rom}, une seule fois, sans autre variable', () => {
