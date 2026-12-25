@@ -173,7 +173,7 @@ describe('éléments', () => {
       key: `remote:${url}`,
       name: 'Amélie (2001)',
       open: { kind: 'file', path: url },
-      tags: ['remote'],
+      tags: ['remote', 'movie'],
       infos: {
         title: 'Amélie',
         year: 2001,
@@ -183,6 +183,7 @@ describe('éléments', () => {
         server: '192.168.1.10:32400',
         mediaType: 'video',
       },
+      sure: { infos: ['title', 'year', 'genres', 'overview'], tags: ['movie', 'series'] },
       images: { poster: `${BASE}/library/metadata/101/thumb/1700000001`, background: `${BASE}/library/metadata/101/art/1700000001` },
     });
   });
@@ -214,10 +215,15 @@ describe('éléments', () => {
       server: '192.168.1.10:32400',
       mediaType: 'video',
     });
+    assert.deepEqual(ep.tags, ['remote', 'series']);
+    assert.deepEqual(ep.sure, { infos: ['title', 'series', 'season', 'episode', 'year', 'overview'], tags: ['movie', 'series'] });
     assert.deepEqual(ep.images, { poster: `${BASE}/library/metadata/200/thumb/1700000005`, background: `${BASE}/library/metadata/200/art/1700000005` });
     // Émission rangée par année : pas de mention « S2024E01 ».
     const daily = names['Le Journal - Le 1er mai'];
     assert.equal(daily.infos.season, 2024);
+    // Série sûre : le tag automatique des films ne la classe pas en film d'après son nom.
+    assert.deepEqual(daily.tags, ['remote', 'series']);
+    assert.deepEqual(daily.sure.tags, ['movie', 'series']);
     assert.deepEqual(daily.images, { poster: `${BASE}/library/metadata/202/thumb/1700000006` });
   });
 
@@ -237,6 +243,8 @@ describe('éléments', () => {
       server: '192.168.1.10:32400',
       mediaType: 'audio',
     });
+    assert.deepEqual(elements[0].tags, ['remote']);
+    assert.deepEqual(elements[0].sure, { infos: ['title', 'artist', 'album', 'track', 'year'] });
     assert.deepEqual(elements[0].images, { poster: `${BASE}/library/metadata/300/thumb/1700000007`, background: `${BASE}/library/metadata/299/art/1700000007` });
     // Un « - » dans le nom de l'artiste ne le coupe pas en deux.
     assert.equal(elements[1].infos.folder, 'Artistes – Variés - Compilation');
@@ -246,8 +254,8 @@ describe('éléments', () => {
   it('photos : nom, album, sans affiche', async () => {
     const { elements } = await scan({ kinds: ['image'] });
     assert.deepEqual(
-      elements.map((e) => [e.name, e.open.path, e.infos, e.images]),
-      [['IMG_0042', part(41, 1700000009, 'jpg'), { year: 2023, folder: 'Vacances', server: '192.168.1.10:32400', mediaType: 'image' }, {}]],
+      elements.map((e) => [e.name, e.open.path, e.infos, e.images, e.tags, e.sure]),
+      [['IMG_0042', part(41, 1700000009, 'jpg'), { year: 2023, folder: 'Vacances', server: '192.168.1.10:32400', mediaType: 'image' }, {}, ['remote'], undefined]],
     );
   });
 

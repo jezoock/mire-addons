@@ -52,7 +52,7 @@ export function fakeContext({ granted = [BASE], pages = PAGES, locale = 'fr', do
       return { status: 200, headers: { 'content-type': 'application/json' }, text: JSON.stringify(paged(page, options.headers)) };
     },
   };
-  return { ctx: { id: 'mire.source.plex', version: '1.0.0', locale, http, log: { info() {}, warn() {}, error() {} } }, asked };
+  return { ctx: { id: 'mire.source.plex', version: '1.1.0', locale, http, log: { info() {}, warn() {}, error() {} } }, asked };
 }
 
 export const location = (url = BASE, kinds = ['video', 'audio', 'image'], protocol = 'plex') => ({ location: url, url, protocol, network: false, kinds });
