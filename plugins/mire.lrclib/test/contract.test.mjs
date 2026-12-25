@@ -12,7 +12,7 @@ const manifest = read('mire-plugin.json');
 
 test('manifeste : niveau code, seul l’hôte de LRCLIB, contribution track seule, ni réglage ni clé', () => {
   assert.equal(manifest.id, 'mire.lrclib');
-  assert.equal(manifest.version, '1.0.0');
+  assert.equal(manifest.version, '1.1.0');
   assert.equal(manifest.level, 'code');
   assert.deepEqual(manifest.permissions, { hosts: ['lrclib.net'] });
   assert.deepEqual(manifest.contributes, { metadata: [{ id: 'lrclib', main: 'src/metadata.mjs', kinds: ['track'] }] });

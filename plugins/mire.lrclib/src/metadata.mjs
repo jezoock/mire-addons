@@ -30,8 +30,11 @@ export default function createMetadata(ctx) {
     return fromSearch(records, track);
   }
 
+  // L'artiste du morceau, quand Mire le donne (P7-03 : compilation, invité), sinon celui de l'album.
+  const artistOf = (item) => (knownArtist(text(item?.trackArtist)) ? text(item.trackArtist) : text(item?.artist));
+
   async function scrape(item) {
-    const track = { title: text(item?.title), artist: text(item?.artist), album: text(item?.album), duration: seconds(item?.duration) };
+    const track = { title: text(item?.title), artist: artistOf(item), album: text(item?.album), duration: seconds(item?.duration) };
     if (!track.title || !knownArtist(track.artist)) return undefined;
     try {
       const found = await find(track);
