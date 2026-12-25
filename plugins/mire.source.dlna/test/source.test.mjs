@@ -84,8 +84,8 @@ describe('manifeste et contrat', () => {
     assert.equal(asked.length, 0);
   });
 
-  it('le budget de temps tient dans la minute que Mire laisse à une source sans emplacement, et les requêtes dans ses 8', () => {
-    assert.ok(SCAN_BUDGET <= 50000);
+  it('le budget de temps tient dans les dix minutes que Mire laisse à une analyse, et les requêtes dans ses 8', () => {
+    assert.ok(SCAN_BUDGET <= 8 * 60000);
     assert.ok(MAX_REQUESTS <= 8);
   });
 });
@@ -432,8 +432,8 @@ describe('analyse', () => {
     const control = (id) =>
       id === '0' ? browseResponse(many) : browseResponse([item(`${id}$1`, `Film ${id}`, { url: `http://${NAS}:8200/m/${id}.mkv` })]);
     const servers = { [NAS_DESC]: description(), [NAS_CONTROL]: control };
-    // Chaque requête « dure » 4 s : le budget de 45 s ne suffit pas aux 31 requêtes (3 à la fois).
-    const f = fakeContext({ servers, tick: 4000 });
+    // Chaque requête « dure » 4/45 du budget (4 s pour 45 s) : il ne suffit pas aux 31 requêtes (3 à la fois).
+    const f = fakeContext({ servers, tick: Math.round((SCAN_BUDGET * 4) / 45) });
     const s = createSource(f.ctx, { dgram: nasNetwork().dgram, os: fakeOs(), searchWindow: WINDOW, now: () => f.clock.t });
     const first = await s.scan(null);
     assert.ok(first.length > 0 && first.length < 30, String(first.length));

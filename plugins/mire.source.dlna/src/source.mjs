@@ -10,7 +10,7 @@
  * réseau local ; ce plugin refuse en plus toute adresse qui n'est pas une adresse IP privée de la machine du serveur.
  *
  * Contrat du cœur (`src/main/plugins/bridges.ts`) : cette source n'accepte aucun emplacement de la bibliothèque ; elle
- * est analysée sans emplacement (`scan(null)`), en une minute au plus, et une erreur levée à cette analyse
+ * est analysée sans emplacement (`scan(null)`), en dix minutes au plus (une minute avant P7-05), et une erreur levée à cette analyse
  * désactiverait le plugin : `scan` ne lève jamais. Un serveur éteint garde les éléments de sa dernière analyse (pendant
  * que Mire tourne) ; un parcours coupé par le temps reprend à l'analyse suivante.
  */
@@ -23,8 +23,12 @@ import { discover, MAX_SERVERS } from './ssdp.mjs';
 
 /** Nombre maximal d'éléments d'une analyse (borne du cœur). */
 export const MAX_ITEMS = 150000;
-/** Temps donné à une analyse (millisecondes) : Mire en laisse 60 000 à une source sans emplacement. */
-export const SCAN_BUDGET = 45000;
+/**
+ * Temps donné à une analyse (millisecondes). Mire en laisse dix minutes ; les éléments n'arrivent qu'à la fin de
+ * l'analyse, et « analyser la bibliothèque » l'attend : cinq minutes laissent voir les premiers résultats plus tôt,
+ * et un gros serveur se termine à l'analyse suivante.
+ */
+export const SCAN_BUDGET = 5 * 60000;
 /** Délai de lecture d'une description. */
 export const DESCRIPTION_TIMEOUT = 5000;
 /** Requêtes en cours au plus, tous serveurs confondus (Mire en permet 8 par plugin). */
