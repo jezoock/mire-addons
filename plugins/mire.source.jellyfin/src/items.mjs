@@ -6,6 +6,10 @@
  * conteneur annoncé : le lecteur choisit d'après elle (intégré, mpv ou VLC). La clé de l'élément est celle que lui
  * donnait le cœur, `remote:<adresse normalisée>` (`src/main/catalog/keys.ts`, `remoteFileKey`) : listes, reprise de
  * lecture, fiches et tags la retrouvent.
+ *
+ * Ce que le serveur sait d'un élément (titre, série, saison, épisode…) est marqué sûr (`sure`, P7-04 de Mire) : les
+ * tags automatiques, qui devinent d'après le nom, ne le changent pas. Un film porte lui-même `movie`, un épisode
+ * `series`, et ces deux tags sont sûrs : une émission rangée par année (saison 2024) n'est plus classée en film.
  */
 import { extensionOf } from './formats.mjs';
 
@@ -25,6 +29,17 @@ export const remoteFileKey = (url) => `remote:${normalizeUrl(url)}`;
 
 /** Types de média de Mire d'après le type d'élément du serveur. */
 const KIND_OF_TYPE = { Movie: 'video', Episode: 'video', Video: 'video', MusicVideo: 'video', Audio: 'audio' };
+
+/** Tags d'un film ou d'un épisode : le serveur dit lequel des deux il est (pas pour une vidéo perso ou un clip). */
+const VIDEO_TAGS = ['movie', 'series'];
+const TAG_OF_TYPE = { Movie: 'movie', Episode: 'series' };
+
+/** Infos que le serveur garantit, selon le type d'élément. */
+const SURE_INFOS = {
+  Movie: ['title', 'year'],
+  Episode: ['title', 'series', 'season', 'episode', 'year'],
+  Audio: ['title', 'artist', 'album', 'track', 'year'],
+};
 
 /** Sous-titres en texte proposés au plus par vidéo. */
 export const MAX_SUBTITLES = 8;
@@ -103,19 +118,25 @@ export function elementOf(item, { root, prefix, kinds, host }) {
   const base = `${root}${prefix}`;
   const path = `${base}/${kind === 'video' ? 'Videos' : 'Audio'}/${encodeURIComponent(id)}/stream${ext}?static=true`;
   const artist = text(item.Artists?.[0]) || text(item.AlbumArtist);
+  const title = text(item.Name);
+  const year = int(item.ProductionYear);
   const infos =
     kind === 'audio'
-      ? compact({ artist, album: text(item.Album), track: int(item.IndexNumber), year: int(item.ProductionYear), folder: text(item.Album), server: host })
+      ? { title, artist, album: text(item.Album), track: int(item.IndexNumber), year, folder: text(item.Album), server: host }
       : item.Type === 'Episode'
-        ? compact({ series: text(item.SeriesName), season: int(item.ParentIndexNumber), episode: int(item.IndexNumber), folder: text(item.SeriesName), server: host })
-        : compact({ year: int(item.ProductionYear), server: host });
+        ? { title, series: text(item.SeriesName), season: int(item.ParentIndexNumber), episode: int(item.IndexNumber), year, folder: text(item.SeriesName), server: host }
+        : { ...(item.Type === 'Movie' ? { title } : {}), year, server: host };
   const subtitles = kind === 'video' ? subtitlesOf(source, id, base) : [];
+  const tag = TAG_OF_TYPE[item.Type];
+  const sure = SURE_INFOS[item.Type];
   return {
     key: remoteFileKey(path),
     name,
     open: { kind: 'file', path },
-    tags: ['remote'],
+    tags: tag ? ['remote', tag] : ['remote'],
     infos: compact({ ...infos, subtitles }),
+    // Mire ne garde que les infos sûres que l'élément donne vraiment (une année absente n'est pas garantie).
+    ...(sure ? { sure: { infos: sure, ...(tag ? { tags: VIDEO_TAGS } : {}) } } : {}),
     images: imagesOf(item, `${base}`),
   };
 }
