@@ -7,7 +7,7 @@
   "messages": {
     "plugin": {
       "name": "Trakt",
-      "description": "Info on movies and series from Trakt, and what you have already watched there. Needs your Trakt account and a Trakt app (ID and secret, created by you on trakt.tv). Nothing is sent to Trakt until you turn synchronisation on."
+      "description": "Info on movies and series from Trakt, and what you have already watched there. Needs your Trakt account and a Trakt app (ID and secret, created by you on trakt.tv). Nothing is sent to Trakt until you turn synchronisation on. If you allow it in Mire, the movies and episodes you finish watching are added to your Trakt history."
     },
     "settings": {
       "sync": {

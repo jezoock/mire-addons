@@ -6,15 +6,16 @@
  * synchronisation activée, le plugin relie le compte (code d'appareil, `account.mjs`) ; les titres déjà vus sur Trakt
  * (`/sync/watched`) sont alors signalés (« Vu sur Trakt ») dans la liste des fiches proposées au choix.
  *
- * Ce que Mire ne permet pas encore (SDK 0.1.0) : aucun événement de lecture n'est donné aux plugins (`ctx.events`
- * n'annonce que la langue) et une fiche n'a pas de champ « vu » ; le plugin n'envoie donc rien à Trakt de ce que
- * l'utilisateur regarde dans Mire.
+ * Ce que l'utilisateur finit de regarder dans Mire est ajouté à son historique Trakt (`history.mjs`), seulement s'il
+ * l'a accepté dans Mire (permission `playback`) et que la synchronisation est activée. Une fiche n'a pas de champ
+ * « vu » : ce que Trakt sait déjà n'est montré que dans la liste des fiches proposées.
  *
  * Contrat du cœur (`src/main/plugins/bridges.ts`) : un échec attendu (application refusée, Trakt injoignable) est rendu
  * `{ failure: "<message>" }`. Trakt ne sert aucune image : les fiches n'en ont pas. Titres et résumés : dans la langue
  * choisie quand Trakt la connaît, sinon dans celle d'origine.
  */
 import { createAccount } from './account.mjs';
+import { createHistory } from './history.mjs';
 import { bestMatch, fold, parseVideo, plainText, rankByTitle } from './text.mjs';
 import { createTrakt, orFailure, TraktFailure } from './trakt.mjs';
 
@@ -164,6 +165,13 @@ export default function createMetadata(ctx, options) {
     if (!found && year) found = await match(await search('movie', { query: title }), title, year);
     return found ? factsOf('movie', found.media, {}, found.tr) : null;
   }
+
+  /** Numéro Trakt du film ou de la série qui correspond au titre, ou `null` (historique, `history.mjs`). */
+  async function traktNumber(type, title) {
+    const best = await match(await search(type, { query: title }), title, '');
+    return best ? Number(traktId(best.media)) : null;
+  }
+  createHistory(ctx, api, account, { find: traktNumber, now: clock });
 
   async function scrape(item, override) {
     const parsed = override ? { type: override.type === 'tv' ? 'tv' : 'movie', title: override.title, year: override.year || '' } : parseVideo(item ?? {});
