@@ -24,6 +24,16 @@ test('morceau exact : une seule requête, paroles synchronisées telles que Mire
   assert.equal(calls[0].options.timeout, 10000);
 });
 
+test('compilation : l’artiste du morceau (trackArtist) remplace « Various Artists »', async () => {
+  const item = track({ artist: 'Various Artists', trackArtist: 'Les Essais' });
+  const { found, calls } = await run({ get: { json: fx.synced } }, item);
+  assert.equal(found.source, 'LRCLIB');
+  assert.equal(calls[0].url, 'https://lrclib.net/api/get?track_name=Aube&artist_name=Les+Essais&album_name=Jour&duration=201');
+  // Un artiste du morceau inconnu ne remplace pas celui de l'album.
+  const other = await run({ get: { json: fx.synced } }, track({ trackArtist: 'Unknown Artist' }));
+  assert.equal(other.calls[0].params.artist_name, 'Les Essais');
+});
+
 test('seuls le titre, l’artiste, l’album et la durée partent : ni le nom du fichier, ni un chemin, ni en-tête ajouté', async () => {
   const item = track({ name: 'fichier-prive.mp3', path: '/home/moi/Musique/fichier-prive.mp3' });
   const { calls } = await run({ search: { json: [] } }, item);
