@@ -95,8 +95,9 @@ describe('vidéos', () => {
       key: `remote:${film}`,
       name: 'Amélie (2001)',
       open: { kind: 'file', path: film },
-      tags: ['remote'],
-      infos: { year: 2001, server: HOST, subtitles: [`${BASE}/Videos/${AMELIE}/${AMELIE}/Subtitles/2/Stream.vtt`] },
+      tags: ['remote', 'movie'],
+      infos: { title: 'Amélie', year: 2001, server: HOST, subtitles: [`${BASE}/Videos/${AMELIE}/${AMELIE}/Subtitles/2/Stream.vtt`] },
+      sure: { infos: ['title', 'year'], tags: ['movie', 'series'] },
       images: {
         poster: `${BASE}/Items/${AMELIE}/Images/Primary?tag=aaaa1111&maxHeight=720`,
         background: `${BASE}/Items/${AMELIE}/Images/Backdrop/0?tag=bbbb2222&maxHeight=1080`,
@@ -104,14 +105,19 @@ describe('vidéos', () => {
     });
     const [, episode, sansNumero, vacances] = elements;
     assert.equal(episode.open.path, `${BASE}/Videos/${EPISODE}/stream.mov?static=true`);
-    assert.deepEqual(episode.infos, { series: 'Friends', season: 1, episode: 4, folder: 'Friends', server: HOST });
+    assert.deepEqual(episode.infos, { title: 'Le titre & l’épisode', series: 'Friends', season: 1, episode: 4, folder: 'Friends', server: HOST });
+    assert.deepEqual(episode.tags, ['remote', 'series']);
+    assert.deepEqual(episode.sure, { infos: ['title', 'series', 'season', 'episode', 'year'], tags: ['movie', 'series'] });
     assert.deepEqual(episode.images, {
       poster: `${BASE}/Items/${SERIE}/Images/Primary?tag=cccc3333&maxHeight=720`,
       background: `${BASE}/Items/${SERIE}/Images/Backdrop/0?tag=eeee5555&maxHeight=1080`,
     });
-    assert.deepEqual(sansNumero.infos, { series: 'Friends', folder: 'Friends', server: HOST });
+    assert.deepEqual(sansNumero.infos, { title: 'Épisode sans numéro', series: 'Friends', folder: 'Friends', server: HOST });
     assert.match(sansNumero.open.path, /\/stream\.avi\?static=true$/);
+    // Vidéo perso : ni film ni série, rien de sûr ; les tags automatiques en décident.
     assert.deepEqual(vacances.infos, { server: HOST });
+    assert.deepEqual(vacances.tags, ['remote']);
+    assert.equal(vacances.sure, undefined);
     assert.deepEqual(vacances.images, {});
   });
 
@@ -152,10 +158,11 @@ describe('musique', () => {
       name: 'Début',
       open: { kind: 'file', path: debut },
       tags: ['remote'],
-      infos: { artist: 'Les Exemples', album: 'Premier album', track: 3, year: 2019, folder: 'Premier album', server: HOST },
+      infos: { title: 'Début', artist: 'Les Exemples', album: 'Premier album', track: 3, year: 2019, folder: 'Premier album', server: HOST },
+      sure: { infos: ['title', 'artist', 'album', 'track', 'year'] },
       images: { poster: `${BASE}/Items/92a4b5c6d7e8f9012a3b4c5d6e7f8091/Images/Primary?tag=ffff6666&maxHeight=720` },
     });
-    assert.deepEqual(elements[1].infos, { artist: 'Les Exemples', server: HOST });
+    assert.deepEqual(elements[1].infos, { title: 'Sans pochette', artist: 'Les Exemples', server: HOST });
     assert.match(elements[1].open.path, /\/Audio\/.*\/stream\.mp3\?static=true$/);
     assert.equal(new URL(asked[0].url).searchParams.get('IncludeItemTypes'), 'Audio');
   });

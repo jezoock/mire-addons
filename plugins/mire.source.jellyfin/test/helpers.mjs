@@ -44,7 +44,7 @@ export function fakeContext({ granted = [], answer, locale = 'fr', keyAccepted =
       return { status: r.status ?? 200, headers: {}, text: typeof r.body === 'string' ? r.body : JSON.stringify(r.body ?? {}) };
     },
   };
-  return { ctx: { id: 'mire.source.jellyfin', version: '1.0.0', locale, http, log: { info() {}, warn() {}, error() {} } }, asked };
+  return { ctx: { id: 'mire.source.jellyfin', version: '1.1.0', locale, http, log: { info() {}, warn() {}, error() {} } }, asked };
 }
 
 export const location = (url, kinds = ['video'], protocol = 'jellyfin') => ({ location: url, url, protocol, network: false, kinds });
