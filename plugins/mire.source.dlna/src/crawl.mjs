@@ -6,7 +6,7 @@
  * date »…) : un fichier n'est gardé qu'une fois, d'après l'adresse de sa ressource ; on retient la vue la plus profonde
  * (d'ordinaire le vrai dossier) pour l'info `folder`.
  *
- * Mire ne laisse qu'une minute à l'analyse d'une source sans emplacement : le parcours s'arrête à l'heure dite
+ * L'analyse a un temps borné (`SCAN_BUDGET`, sous les dix minutes que Mire laisse) : le parcours s'arrête à l'heure dite
  * (`deadline`) et reprend où il en était à l'analyse suivante (`crawl`, gardé en mémoire), le dossier coupé compris.
  */
 import { browseBody, browseHeaders, kindOf, MAX_RESPONSE, PAGE_SIZE, parseBrowseResponse, parseDidl } from './browse.mjs';
