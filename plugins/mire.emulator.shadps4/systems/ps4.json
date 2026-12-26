@@ -19,5 +19,6 @@
     "libScePngEnc.sprx",
     "libSceRtc.sprx",
     "libSceXml.sprx"
-  ]
+  ],
+  "folderGame": { "markers": ["eboot.bin"], "launch": "file" }
 }
