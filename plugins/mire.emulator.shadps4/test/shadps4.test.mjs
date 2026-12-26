@@ -17,9 +17,9 @@ describe(ID, () => {
   const fr = lire('i18n/fr.json');
   const en = lire('i18n/en.json');
 
-  it('est un plugin de données sans permission, en 1.0.0, avec un émulateur et une console', () => {
+  it('est un plugin de données sans permission, en 1.1.0, avec un émulateur et une console', () => {
     assert.equal(manifeste.id, ID);
-    assert.equal(manifeste.version, '1.0.0');
+    assert.equal(manifeste.version, '1.1.0');
     assert.equal(manifeste.level, 'data');
     assert.equal(manifeste.permissions, undefined);
     assert.equal(manifeste.main, undefined);
@@ -68,5 +68,9 @@ describe(ID, () => {
       assert.ok(c.messages.systems.ps4.bios && !/[<>]|https?:/.test(c.messages.systems.ps4.bios));
       assert.ok(c.messages.plugin.name && c.messages.plugin.description);
     }
+  });
+
+  it('jeux rangés en dossier (P7-10 de Mire) : repères de la console, l’émulateur reçoit le fichier repère', () => {
+    assert.deepEqual(ps4.folderGame, { markers: ['eboot.bin'], launch: 'file' });
   });
 });
