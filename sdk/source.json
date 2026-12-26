@@ -1,18 +1,18 @@
 {
   "repository": "https://github.com/jezoock/mire",
   "path": "packages/plugin-sdk",
-  "commit": "d03be9d426d06ff6dbea8e28c42e06116a714d27",
+  "commit": "a5500c0545068c6e3e54109b31e4c8ded374efcf",
   "version": "0.1.0",
   "files": {
     "src/cli.ts": "6d38996d56414746e3c700a9e6ab68f0df5071a791e0ef3be615effcdb232686",
-    "src/context.ts": "f927a80c2d120e271c7a0a1c97d77f4f3e90b82f34ed87b1c5fab0c645dbc689",
+    "src/context.ts": "3ff8df43573e94646600b82938e854c03f8d870e7e615f33b56aef328de29631",
     "src/contributions.ts": "449b2533e9ba6c47272b275212a1fa0bb53fd824c89e3307422404c7ec71e864",
     "src/element.ts": "06d27920cb694b33fe3e199a29c5251c2c61f9f801b2090fa6d0d21a64dd43a4",
     "src/i18n-tools.ts": "5cb10fe3630eca19f005d12e687e8a13d7e62981a52906437610456fcfa2a66b",
     "src/index.ts": "6148cd2aebd11f41b6c03f88a1ebc22483954dc6be26d095544aaf4bc6e8c3ff",
     "src/languages.ts": "6ba105593daf851e010df01d0eda08523950e001f6748466c41ceb3d20e0ed13",
     "src/lyrics.ts": "5a63ee7cc94061ed5ca8e36752797d534b7a46e0472cc5abf69f23d454dfe01a",
-    "src/manifest.ts": "ba9647287d568ef3ce8cf569c754b6384d62d7dc5fe25681a18be10479b2abf9",
+    "src/manifest.ts": "7131661ede2bdbce637db2470307524c1a985e308c7eb6dd93299bd9c59f646a",
     "src/semver.ts": "716addaa461664e4eb0400abb82f5923937b4e87804d053902fcfb94da990ba8",
     "src/systems.ts": "efdaf91b906fa80ddedeb5f9fe0cbdd5725791fe4dc5ae4d3e79da8bf497454e",
     "src/targets.ts": "e368ff2e164b3265e19c5f3e7f1aae3463ab3ecba44be3bce9818a302500547e",
@@ -22,8 +22,8 @@
     "src/validate-dir.ts": "b0083ad3b6906e0cff2564b3235bdcc42f6adc67e4e58da847a0b8a75bb7a3de",
     "src/validate.ts": "338d26cd876e6d857b0b3cac6f661767a7f3350f8897b3b225e58328bd8e782e",
     "src/web-apps.ts": "ec37ca29287fd86d711950284767330533715b515b4dd559f05e2913e3a53fed",
-    "schema/mire-plugin.schema.json": "36d65ca5e2419cafac186b1204082e53f2b9536830eb03d4aa592fb862bf847a",
-    "README.md": "36a54dae4919b8b069629c3f0751ed4315b60777f475fc4aaf382cd133b9cd5e",
-    "reference/en.json": "c5762b36305b169a62fb66b9cfed036cffc31403f139efa6c50e517e866dac33"
+    "schema/mire-plugin.schema.json": "a10d5133ad1bf56db9e858fc9cf173b56f27cced1a0eebdedc17395c97caf75b",
+    "README.md": "2e12e992781f737a198ecfd78317f986d3576385c13203427ee4c926842f51f8",
+    "reference/en.json": "20a1e42b383470211220911601f54bd669ecf4c10c5854b4b3012fd6edce27c1"
   }
 }
