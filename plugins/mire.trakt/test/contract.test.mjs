@@ -13,7 +13,7 @@ const manifest = read('mire-plugin.json');
 test('manifeste : niveau code, un seul hôte (api.trakt.tv), application en réglages secrets, synchronisation éteinte par défaut', () => {
   assert.equal(manifest.id, 'mire.trakt');
   assert.equal(manifest.level, 'code');
-  assert.deepEqual(manifest.permissions, { hosts: ['api.trakt.tv'] });
+  assert.deepEqual(manifest.permissions, { hosts: ['api.trakt.tv'], playback: true });
   assert.deepEqual(manifest.contributes, { metadata: [{ id: 'trakt', main: 'src/metadata.mjs', kinds: ['video'] }] });
   const byKey = Object.fromEntries(manifest.settings.map((s) => [s.key, s]));
   assert.deepEqual(Object.keys(byKey), ['sync', 'clientId', 'clientSecret', 'connection', 'language']);

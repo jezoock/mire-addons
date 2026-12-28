@@ -36,12 +36,13 @@ export function fakeContext({ routes = {}, settings = {}, locale = 'fr', stored 
   const calls = [];
   const logs = [];
   const data = new Map(Object.entries(stored));
+  const subscribers = [];
   const changed = (key) => {
     for (const l of listeners) l(key);
   };
   const ctx = {
     id: 'mire.trakt',
-    version: '1.0.0',
+    version: '1.1.0',
     locale,
     http: {
       async request(url, options = {}) {
@@ -84,7 +85,13 @@ export function fakeContext({ routes = {}, settings = {}, locale = 'fr', stored 
       warn: (...a) => logs.push(a),
       error: (...a) => logs.push(a),
     },
-    events: { on: () => () => {} },
+    events: {
+      on(name, listener) {
+        const entry = { name, listener };
+        subscribers.push(entry);
+        return () => subscribers.splice(subscribers.indexOf(entry), 1);
+      },
+    },
     files: {},
   };
   /** Changement d'un réglage par l'utilisateur. */
@@ -92,7 +99,9 @@ export function fakeContext({ routes = {}, settings = {}, locale = 'fr', stored 
     values[key] = value;
     changed(key);
   };
-  return { ctx, calls, logs, change, values, data };
+  /** Événement de Mire (`ctx.events`) : rend ce que rendent les écouteurs (promesses comprises). */
+  const emit = (name, payload) => subscribers.filter((s) => s.name === name).map((s) => s.listener(payload));
+  return { ctx, calls, logs, change, values, data, emit };
 }
 
 /** Laisse les promesses lancées sans attente (démarrage, changement de réglage) se terminer. */
