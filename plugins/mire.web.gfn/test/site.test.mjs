@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
-import { readWebAppGamepad } from '../../../sdk/src/web-apps.ts';
+import { readWebAppGamepad, readWebAppPermissions } from '../../../sdk/src/web-apps.ts';
 
 const ID = 'mire.web.gfn';
 const SITE = 'gfn';
@@ -13,9 +13,9 @@ describe(ID, () => {
   const manifeste = lire('mire-plugin.json');
   const app = lire('app/site.json');
 
-  it('est un plugin de données sans permission, en 1.0.0', () => {
+  it('est un plugin de données sans permission, en 1.1.0', () => {
     assert.equal(manifeste.id, ID);
-    assert.equal(manifeste.version, '1.0.0');
+    assert.equal(manifeste.version, '1.1.0');
     assert.equal(manifeste.level, 'data');
     assert.equal(manifeste.permissions, undefined);
     assert.equal(manifeste.main, undefined);
@@ -23,7 +23,7 @@ describe(ID, () => {
   });
 
   it('décrit un service de la forme que lit Mire', () => {
-    const permis = ['name', 'url', 'color', 'search', 'providers', 'background', 'category', 'gamepad'];
+    const permis = ['name', 'url', 'color', 'search', 'providers', 'background', 'category', 'gamepad', 'permissions'];
     for (const k of Object.keys(app)) assert.ok(permis.includes(k), k);
     assert.ok(app.name && app.name.length <= 80 && !/[<>]/.test(app.name));
     assert.match(app.color, /^#[0-9A-Fa-f]{6}$/);
@@ -48,6 +48,13 @@ describe(ID, () => {
   it('demande la manette, reconnue par le SDK', () => {
     assert.equal(app.gamepad, 'site');
     assert.deepEqual(readWebAppGamepad(app.gamepad), { gamepad: 'site', issue: null });
+  });
+
+  it('demande la souris, le clavier et le micro, pour le dépôt officiel seulement', () => {
+    const toutes = ['pointerLock', 'keyboardLock', 'media'];
+    assert.deepEqual(app.permissions, toutes);
+    assert.deepEqual(readWebAppPermissions(app.permissions, { official: true }), { permissions: toutes, issue: null });
+    assert.equal(readWebAppPermissions(app.permissions).issue.code, 'reserved-permissions');
   });
 
   it('a un nom et une description en français et en anglais', () => {
