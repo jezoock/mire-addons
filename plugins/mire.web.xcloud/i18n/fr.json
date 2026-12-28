@@ -7,7 +7,7 @@
   "messages": {
     "plugin": {
       "name": "Xbox Cloud Gaming",
-      "description": "Xbox Cloud Gaming dans Streaming : ouvre le site de jeu en ligne dans Mire, la manette va au jeu (F9 rend la main à Mire). Un compte Microsoft est nécessaire, et un abonnement Game Pass pour la plupart des jeux."
+      "description": "Xbox Cloud Gaming dans Streaming : ouvre le site de jeu en ligne dans Mire, la manette va au jeu (F9 rend la main à Mire). Un compte Microsoft est nécessaire, et un abonnement Game Pass pour la plupart des jeux. La souris et le clavier vont aussi au jeu (tenir Échap les libère) ; le micro, pour discuter en jeu, est demandé avant d'être utilisé."
     }
   }
 }
