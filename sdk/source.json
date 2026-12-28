@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/jezoock/mire",
   "path": "packages/plugin-sdk",
-  "commit": "b077e0d4da79264c292823dd988251fc846b6463",
+  "commit": "e68e4d88301ee0b6c39af69c7079577e632f7e36",
   "version": "0.1.0",
   "files": {
     "src/cli.ts": "6d38996d56414746e3c700a9e6ab68f0df5071a791e0ef3be615effcdb232686",
@@ -19,11 +19,11 @@
     "src/theme-api.ts": "a5e5b9fb4529c049c55d13bb0afab1f0d2021137050aee35beab8013422adf86",
     "src/theme-client.ts": "86111b75df55f141410ef638f8fdbcd23063159f7d9636159bf0494b2c3a303d",
     "src/tv-guide.ts": "52e03e4aaf7247c4e6719c0c8dcb12c1752c66c51075cf6722bb158e496f39a1",
-    "src/validate-dir.ts": "b0083ad3b6906e0cff2564b3235bdcc42f6adc67e4e58da847a0b8a75bb7a3de",
+    "src/validate-dir.ts": "ed3100c30efffd3f6d8b5b0cd3a226fb040e2f5ce1603543514fc3b2a5a598c1",
     "src/validate.ts": "338d26cd876e6d857b0b3cac6f661767a7f3350f8897b3b225e58328bd8e782e",
-    "src/web-apps.ts": "ec37ca29287fd86d711950284767330533715b515b4dd559f05e2913e3a53fed",
+    "src/web-apps.ts": "b06c2344a0f0c540ea5df19bbdf39029cf7cb178d8140499f13bf15e7824d9ff",
     "schema/mire-plugin.schema.json": "a10d5133ad1bf56db9e858fc9cf173b56f27cced1a0eebdedc17395c97caf75b",
-    "README.md": "57103b965f64d0ef93b0cceb0d1a9119d6528767776b8c91ebfbc17fe69c9a84",
-    "reference/en.json": "d62521cc0c94c3d131450724c5940820dc1fd35c8e49d265804a89ebcbb194de"
+    "README.md": "a78b0c3cfcd8df616d9de04ec6606e866ac00f8e65cfb54527a208373723d16a",
+    "reference/en.json": "65ad461c502c4fece68e6ed007af0be4058686ab2f732219cb2e9e25f5a39991"
   }
 }
