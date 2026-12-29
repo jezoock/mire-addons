@@ -3,5 +3,6 @@
   "url": "https://www.xbox.com/play",
   "color": "#107C10",
   "category": "games",
-  "gamepad": "site"
+  "gamepad": "site",
+  "permissions": ["pointerLock", "keyboardLock", "media"]
 }

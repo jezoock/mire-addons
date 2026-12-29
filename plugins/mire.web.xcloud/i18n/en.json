@@ -7,7 +7,7 @@
   "messages": {
     "plugin": {
       "name": "Xbox Cloud Gaming",
-      "description": "Xbox Cloud Gaming in Streaming: opens the online game site inside Mire and the controller goes to the game (F9 gives control back to Mire). A Microsoft account is needed, and a Game Pass subscription for most games."
+      "description": "Xbox Cloud Gaming in Streaming: opens the online game site inside Mire and the controller goes to the game (F9 gives control back to Mire). A Microsoft account is needed, and a Game Pass subscription for most games. Mouse and keyboard go to the game too (hold Esc to free them); the microphone, for voice chat, is asked for before use."
     }
   }
 }
