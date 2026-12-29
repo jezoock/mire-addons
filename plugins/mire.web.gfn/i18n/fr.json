@@ -7,7 +7,7 @@
   "messages": {
     "plugin": {
       "name": "GeForce NOW",
-      "description": "GeForce NOW dans Streaming : ouvre le site de jeu en ligne dans Mire, la manette va au jeu (F9 rend la main à Mire). Un compte NVIDIA est nécessaire ; certaines offres sont payantes."
+      "description": "GeForce NOW dans Streaming : ouvre le site de jeu en ligne dans Mire, la manette va au jeu (F9 rend la main à Mire). Un compte NVIDIA est nécessaire ; certaines offres sont payantes. La souris et le clavier vont aussi au jeu (tenir Échap les libère) ; le micro, pour discuter en jeu, est demandé avant d'être utilisé."
     }
   }
 }

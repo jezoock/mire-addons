@@ -7,7 +7,7 @@
   "messages": {
     "plugin": {
       "name": "GeForce NOW",
-      "description": "GeForce NOW in Streaming: opens the online game site inside Mire and the controller goes to the game (F9 gives control back to Mire). An NVIDIA account is needed; some plans are paid."
+      "description": "GeForce NOW in Streaming: opens the online game site inside Mire and the controller goes to the game (F9 gives control back to Mire). An NVIDIA account is needed; some plans are paid. Mouse and keyboard go to the game too (hold Esc to free them); the microphone, for voice chat, is asked for before use."
     }
   }
 }
